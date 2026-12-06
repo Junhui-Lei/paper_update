@@ -31,6 +31,14 @@ keywords:
         query: '(all:VPR OR all:"Visual Place Recognition" OR all:"Visual Place Retrieval") AND (all:robot OR all:robots OR all:robotic OR all:robotics)'
     "Sensor Calibration":
         filters: ["Sensor Calibration", "Camera Calibration", "IMU Calibration", "LiDAR Calibration", "Extrinsic Calibration", "Hand-Eye Calibration", "Intrinsic Calibration"]
+    "几何退化与可观测性":
+        query: >-
+            (all:degeneracy OR all:degenerate OR all:observability OR all:"weakly observable" OR all:"unobservable direction")
+            AND (all:SLAM OR all:odometry OR all:"scan matching" OR all:"point cloud registration" OR all:"inertial navigation")
+    "气压辅助导航与高度估计":
+        query: >-
+            (all:barometer OR all:barometric OR all:altimeter OR all:"pressure sensor" OR all:"altitude estimation" OR all:"height estimation" OR all:"vertical drift" OR all:"altitude drift")
+            AND (all:odometry OR all:SLAM OR all:"inertial navigation" OR all:"indoor localization" OR all:"pedestrian dead reckoning" OR all:"robot localization")
 
 # GitHub organizations to monitor
 github_orgs:
