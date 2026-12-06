@@ -151,7 +151,7 @@ def get_paper_summary(title: str, abstract: str) -> str:
     )
 
     # 3. 带重试机制的API请求
-    logging.info(f"调用 Messages API: {ANTHROPIC_API_URL}, model: {ANTHROPIC_MODEL}, key前缀: {ANTHROPIC_API_KEY[:8]}...")
+    logging.info(f"调用 Messages API: {ANTHROPIC_API_URL}, model: {ANTHROPIC_MODEL}")
     for attempt in range(MAX_RETRIES):
         try:
             logging.info(f"Messages API 请求中 (尝试 {attempt+1}/{MAX_RETRIES})")
