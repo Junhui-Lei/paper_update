@@ -3612,9 +3612,12 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆揭示棒分数差异与核球集中度和盘尺度相关：TNG100高n核球偏少且大质量盘更延展，TNG50高n核球偏多。
 ◆量化了棒长定义的系统偏差，发现外椭圆率下降估计R0.85max系统大于椭圆率峰值估计。
 ◆强调观测条件、样本选择和棒识别方法对棒分数与棒长推断的影响，并指出SDSS分辨率可能低估棒分数。</td></tr>
-<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>本文验证了联邦学习可支撑多站点3D诊断条件潜在扩散模型用于脑MRI合成，且无需集中原始数据。研究在数据保留于各站点的联邦设置下训练3D条件潜在扩散模型，并与将所有数据集中到单站点的集中式训练进行对比。评估覆盖条件保真度（生成MRI的分类表现）、多样性（MultiScale-SSIM匹配真实分布）和真实性（FID接近真实图像）。结果显示联邦训练在三项指标上与集中式训练表现相似，表明其是可落地的多站点生成模型开发路径。
-◆ 提出并验证了面向诊断条件3D脑MRI合成的联邦训练范式，在保护数据隐私的同时达到集中式训练效果。
-◆ 构建了涵盖条件保真度、多样性和真实性的多维度评估，系统比较联邦与集中式训练的生成质量。</td></tr>
+<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>论文核心贡献是证明在数据保留于各站点的联邦学习设置下，训练3D诊断条件潜在扩散模型进行脑MRI合成，其性能可与集中式训练相近。
+◆ 在隐私保护前提下实现多站点3D条件潜在扩散模型的联邦训练，避免原始MRI数据集中共享。
+◆ 实证表明联邦训练在条件保真度、生成多样性和图像真实性三个指标上与集中式训练效果相当。
+◆ 采用分类任务评估条件保真度，并用MultiScale-SSIM和FID分别评估多样性与真实性，形成较系统的评价方案。
+◆ 为稀缺和不均衡神经影像数据下的多站点生成模型开发提供了可复现的联邦学习路径。
+总体而言，该研究表明联邦学习是构建多站点脑MRI生成模型的一种可行方案。</td></tr>
 <tr><td>2026-11-05</td><td>USB Gym: A Gymnasium Testbed for Closed-Loop Ultrasound View Matching<br><a href='http://arxiv.org/pdf/2611.08352'>论文</a></td><td>论文提出USB Gym，用于闭环超声视图匹配的标准化测试平台，旨在检验将已发表方法组合成完整引导流程后是否足够有效。  
 ◆ 构建基于公开患者CT及标签驱动纹理网络的超声仿真引擎，统一模拟并评估探头移动到目标视图的闭环引导。  
 ◆ 将引导流程拆分为器官分割器、控制器和奖励三个可替换槽位，在同一60个episode、6名留出患者上公平接入20种已发表方法，仅在可检测更优时替换原方法。  
@@ -13731,22 +13734,21 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 构建EM框架，将建图过程解耦为连续的M步（流形自适应）与概念性的E步（最优锚点选择准则）。
 
 ◆ 在NCLT数据集的100米超稀疏锚点间隔及极端季节变化场景下均实现显著的定位性能提升。</td></tr>
-<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种融合视觉嵌入与前馈三维几何模型的自顶度量自动驾驶定位框架，用概率视觉位置识别提供紧凑且抗外观变化的地点线索，并用FF3D模型补足度量精度。  
-◆ 提出离线自动建图工具，学习并建模场景不同区域的拓扑-度量位姿与外观交互关系。  
-◆ 设计在线粒子滤波，以里程计和地点信念控制FF3D推理，将神经度量估计嵌入概率外观定位。  
-◆ 框架保持描述子提取器与FF3D模型可互换，并在三个基准上显著优于现有外观定位方法。  
-实验表明序列信念能有效缓解感知混叠导致的严重定位失败。  
-该方法兼顾可扩展性、外观鲁棒性与度量精度，为自动驾驶定位提供了模块化新方案。</td></tr>
+<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种融合视觉嵌入与前端三维几何模型的拓扑度量定位框架，将概率视觉地点识别与FF3D度量位姿估计在受控图像集中迭代结合，从而兼顾地图紧凑性、外观鲁棒性与度量精度。
+◆ 提出自动离线建图工具，学习并建模场景不同区域中拓扑位姿与外观的交互关系。
+◆ 设计在线粒子滤波，利用里程计和地点信念选择FF3D推理，把神经度量估计融入概率外观定位。
+◆ 框架模块化，视觉描述子提取器与FF3D模型均可替换。
+在三个公开基准上实验表明，该方法显著优于现有外观定位方法；分析还表明序列信念能缓解感知混叠导致的严重失败。</td></tr>
 <tr><td>2026-07-27</td><td>SLAM: Structured and Localized Analytic Manifold Adaptation for Forgetting-Immune and Domain-Robust Lifelong VPR<br><a href='http://arxiv.org/pdf/2607.04764'>论文</a></td><td>针对长期VPR中ACIL虽具O(1)无遗忘适应却易受非线性域偏移影响的问题，论文提出ACIL-Domain以锁定自相关状态并构建规范不变特征流形。
 ◆ 提出解耦域对齐D-DA，将潜在特征分离为ACIL-D内的不变语义与可变风格向量，并进行方向投影。
 ◆ 揭示递归ACIL更新与EKF协方差传播的代数同构，建立控制论框架SLAM，实现结构化、局部化流形适应。
 ◆ 融合动态温度缩放GMM隔离拓扑非线性、无迹扰动传播抑制特征变化，并用极小极大H∞准则约束最坏噪声累积。
 在非平稳NCLT数据集上，完整SLAM取得27.7%全类准确率，U+H变体达29.0%，并保证完全遗忘免疫。</td></tr>
-<tr><td>2026-07-15</td><td>Visual Place Recognition Using Rate-Encoded Spiking Neural Networks with Discrete STDP Learning<br><a href='http://arxiv.org/pdf/2607.13584'>论文</a></td><td>本文提出一种基于PyTorch与snnTorch的离散、张量化STDP-SNN视觉位置识别流程，并在Nordland 100地点数据集上用15个独立训练网络评估。
-◆采用闭式确定性张量流水线完成神经元分配，较标准argmax显著提高R@100P，并单独度量了与连续时间模型实现差异带来的增益。
-◆证明每次查询后执行状态重置可独立改善R@100P，且不受神经元分配方式影响。
-◆提出速度补偿的k帧滑动窗口聚合，在k=5时恒速遍历达到R@100P=100.00%，仅增加0.20ms延迟。
-这些结果表明推理阶段设计决策对STDP-SNN-VPR的召回精度影响显著，但各机制与实现差异的独立贡献尚未完全解耦，仍需进一步研究。</td></tr>
+<tr><td>2026-07-15</td><td>Visual Place Recognition Using Rate-Encoded Spiking Neural Networks with Discrete STDP Learning<br><a href='http://arxiv.org/pdf/2607.13584'>论文</a></td><td>本文提出基于PyTorch与snnTorch的离散、张量原生STDP-SNN视觉位置识别流水线，并在Nordland 100-place数据集上用15个独立训练网络评估推理阶段设计对R@100P的影响。
+◆ 采用闭式、确定性的张量流水线完成神经元分配，较标准argmax显著提升R@100P，并独立测量了部分增益来自与先前连续时间模型的实现差异。
+◆ 每次查询后执行状态重置可提升R@100P，且该增益不依赖于神经元分配方式。
+◆ 对连续k帧采用速度补偿滑动窗口聚合，在匀速遍历且k=5时达到R@100P=100.00%，仅增加0.20 ms延迟。
+研究表明推理阶段设计决策对STDP-SNN-VPR的召回精度具有重要影响，但各机制贡献与实现差异尚未完全解耦，仍需进一步研究。</td></tr>
 <tr><td>2026-07-07</td><td>From Open Waters to Enclosed Cabins: ProteusVPR for Cross-Scene Visual Place Recognition in Maritime Perception and Cabin Inspection<br><a href='http://arxiv.org/pdf/2606.24234'>论文</a></td><td>论文聚焦海事感知与舱室巡检中开放甲板到封闭舱室的跨场景视觉位置识别难题，提出ProteusVPR。
 ◆ 构建XHZ船载8K全景数据集，覆盖多层舱室、甲板过渡区，并严格分离查询与数据库以支持严谨评测。
 ◆ 提出两阶段检索-精化框架，第一阶段用标准VPR模型初始检索，第二阶段进行几何-视觉联合精化。
