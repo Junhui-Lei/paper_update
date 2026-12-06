@@ -11,6 +11,8 @@
 <li><a href='#image-matching'>Image Matching</a></li>
 <li><a href='#sensor-calibration'>Sensor Calibration</a></li>
 <li><a href='#robot-vpr'>Robot VPR</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性</a></li>
+<li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计</a></li>
 <li><a href='#archive'>归档</a></li>
 </ol>
 </details>
@@ -396,6 +398,176 @@ MATLAB多环境多噪声实验表明其估计精度和一致性优于EKF方法�
 ◆ 在真实图像基准上取得最高聚合检索精度，在 CARLA 基准上保持竞争力，延迟约为所评估 SOTA VPR 方法的二到三分之一。
 ◆ 在多个数据集族和在线实验中，HuMemSLAM 较 ORB-SLAM3 原生检索显著提升 integrated Recall@1，并减少提交给几何后端的候选提议。
 总体而言，该方法在鲁棒性、精度与效率之间取得了良好平衡。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div align='right'><a href='#top'>↑ 返回顶部</a></div>
+
+<h2 id='几何退化与可观测性'>几何退化与可观测性</h2>
+
+<div class="table-container">
+<table>
+<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td>2026-12-03</td><td>Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes<br><a href='http://arxiv.org/pdf/2612.06255'>论文</a></td><td>论文针对弱纹理和几何退化场景中3DGS SLAM相机跟踪不可靠，以及Hessian只反映约束强度而非可靠性、残差相关时易过度自信的问题，提出CR-GS SLAM。
+◆构建联合跟踪器，以Gauss-Newton联合优化鲁棒G-ICP残差、地图到帧光度项和恒速运动先验。
+◆不直接信任各项Hessian，而用图像块上的cluster-robust sandwich估计器校正信息矩阵，降低相关残差影响方向的置信度。
+◆通过配准估计与运动先验间的innovation检验处理全帧共享误差，使各信息源按估计的方向可靠性贡献约束。
+在TUM RGB-D和OpenLORIS上，该方法在无结构及自相似环境中降低ATE RMSE，OpenLORIS走廊较GS-ICP SLAM和Spectral GS-SLAM分别最多降69%和21%，ANEES约降2.3倍，并在笔记本GPU上达27 FPS。</td></tr>
+<tr><td>2026-12-03</td><td>CoKIO: Command-Conditioned Kinematic-Inertial Odometry with Visual Fusion for Quadruped Robots<br><a href='http://arxiv.org/pdf/2612.04854'>论文</a></td><td>论文提出CoKIO，一种面向四足机器人的命令条件运动学-惯性里程计框架，用于在接触不可靠和视觉退化条件下提升定位可靠性。
+◆将运动命令积分提供的度量平移先验与陀螺仪积分提供的旋转先验结合，并利用学习到的残差修正执行相关偏差。
+◆设计循环网络以关节观测和近期运动历史为条件递归修正，逐步组合完整6自由度轨迹。
+◆把CoKIO的相对平移和旋转估计构建为视觉束调整中的运动因子，为单目尺度提供锚定并补充约束以降低VO和VIO漂移。
+在GrandTour和Go2上取得先进KIO性能，且与VO、VIO后端融合显著提升轨迹精度。</td></tr>
+<tr><td>2026-12-02</td><td>VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction<br><a href='http://arxiv.org/pdf/2612.04142'>论文</a> | <a href='https://rcl-robotics.github.io/VIStream/'>代码</a></td><td>VIStream提出一种将流式三维模型与视觉惯性估计器紧耦合的系统，用于鲁棒位姿估计和实时度量尺度稠密重建。
+◆ 设计无特征视觉惯性初始化方法，在短观测窗口内从预测几何与惯性测量稳健估计最小初始状态。
+◆ 引入模型派生因子，在统一图优化框架中紧融合模型预测与传感器测量。
+◆ 提出由共享几何对齐和逐帧深度尺度组成的模型自适应参数，以应对模型预测漂移与尺度变化。
+◆ 采用混合关键帧架构与异步CPU-GPU执行，实现估计与流式模型推理并行实时运行。
+实验表明其在室内外、多运动模式及视觉退化条件下均具准确里程计和精细度量重建，Oxford Spires ATE降13%，KITTI-360平均相对平移误差降32%，10cm稠密重建F1由0.16升至0.45，UMA-VI退化场景成功率最高。</td></tr>
+<tr><td>2026-12-02</td><td>Inverse Density Weighting for Degeneracy-Robust Point Cloud Registration in Information Imbalance Scenarios<br><a href='http://arxiv.org/pdf/2612.03804'>论文</a></td><td>在结构化环境中，各向异性表面法向分布会使点面配准的信息矩阵病态，密集方向压过稀疏弱方向，本文据此提出逆密度加权IDW。IDW通过双向软投票估计水平法向密度，并以归一化逆密度权重重新平衡方向贡献，无需辅助传感器或额外几何约束，同时直接作用于点面信息度量，统一了最小二乘优化IDW-LIO-O与信息形式滤波IDW-LIO-F，并为后者设计子体素统计法向估计器以稳定方向密度估计。
+◆ 提出逆密度加权机制，用双向软投票和归一化逆密度权重缓解信息失衡导致的退化。
+◆ 在点面信息度量上统一优化式与滤波式两种配准实现。
+◆ 设计子体素统计法向估计器，提升滤波实现中方向密度估计的稳定性。
+16个公开及自采序列实验表明，在弱方向仍有稀疏非零支撑时，该方法改善水平信息条件与轨迹精度，并在平衡场景保持精度和实时性。</td></tr>
+<tr><td>2026-12-02</td><td>GyroViBA: Gyroscope-Guided Correspondence and Differentiable Bundle Adjustment for Visual Odometry<br><a href='http://arxiv.org/pdf/2612.03749'>论文</a></td><td>本文提出GyroViBA，一种陀螺仪引导的自监督视觉里程计框架，利用互补旋转信息应对剧烈旋转和运动模糊导致的视觉观测丢失问题。
+◆前端将陀螺仪帧间旋转投影到图像平面预测特征位置，并用视觉匹配细化，以提升模糊条件下的特征对应。
+◆利用预测残差和传播的陀螺仪不确定性自适应调整搜索半径、图像金字塔和图像块大小。
+◆后端通过可微BA联合优化陀螺仪旋转约束与视觉重投影因子，使几何梯度无需真值位姿或对应标注即可监督特征学习。
+在UZH-FPV和VCU-RVI Motion上，该方法显著降低ATE和ARE，并在自采GoPro序列上验证了高角运动下陀螺仪辅助对应预测与旋转约束学习的有效性。</td></tr>
+<tr><td>2026-12-02</td><td>AdaVGGT: Self-Supervised Test-Time Adaptation of VGGT<br><a href='http://arxiv.org/pdf/2612.03732'>论文</a> | <a href='https://github.com/shaoyaoqw/AdaVGGT'>代码</a></td><td>AdaVGGT提出一种面向VGGT的自监督在线测试时适配方法，在不改动预训练主干的情况下提升视频三维重建精度与一致性。
+◆ 冻结VGGT骨干，仅在推理时联合优化深度头与相机位姿头中的轻量LoRA参数，实现场景特定在线适配。
+◆ 直接以输入视频的多视角光度重投影和跨帧深度一致性作为自监督信号，无需离线训练、辅助数据集或外部光流。
+◆ 针对长视频按时间顺序处理重叠片段，并跨片段传递适配参数与优化器动量，保持长期一致性。
+◆ 在五类真实与合成视频基准上稳定改善相机跟踪和深度估计，KITTI Odometry跟踪误差从18.09米降至6.15米（降66%），优于经典vSLAM与现有测试时优化方法。</td></tr>
+<tr><td>2026-12-02</td><td>DALIO: Degeneracy-Aware, Efficient LiDAR-Inertial Odometry with Adaptive Multi-Resolution Mapping<br><a href='http://arxiv.org/pdf/2611.40511'>论文</a></td><td>DALIO提出一种退化感知且高效的多分辨率LiDAR-惯性里程计框架，旨在复杂环境中实现鲁棒定位并显著降低计算复杂度。◆ 引入退化感知批选择模块，根据实时环境约束评估动态调整扫描配准所用点数，体现“按需计算”思想。◆ 设计退化抑制方法，过滤弱约束方向测量影响，避免退化模式噪声污染状态更新并提升估计稳定性。◆ 提出MultiMap自适应多分辨率建图策略，在保留关键原始点数据的同时选择性细化地图分辨率，降低内存并兼顾大小尺度定位。在公开数据集、多种无人机平台和资源受限嵌入式系统上的实验表明，DALIO保持有竞争力精度，相较FAST-LIO2运行时间最多降低68%，并在多种硬件上保持实时性能。</td></tr>
+<tr><td>2026-12-01</td><td>RACE: Real-Time Adaptive Camera Calibration via Control Theory<br><a href='http://arxiv.org/pdf/2612.02807'>论文</a></td><td>本文提出RACE，一个基于控制理论、直接从流式视觉观测连续在线标定相机内参的框架，用于应对热效应、机械扰动、变焦对焦及出厂标定误差导致的内参漂移。
+◆ 将在线相机标定建模为自适应估计问题，设计Lyapunov稳定的自适应更新律，在已知几何、无噪声和持续激励条件下保证全局指数收敛并恢复真实参数。
+◆ 无需训练数据、Bundle Adjustment或微调，区别于批优化、启发式自标定和学习型方法，可直接处理流式数据实现实时在线校准。
+◆ 将RACE与ORB-SLAM3耦合为RACE+VSLAM系统，并用小增益输入输出分析刻画耦合系统稳定性。
+在仿真及EuRoC、TUM RGB-D、EuRoC-Raw等公开基准上验证了快速收敛、对内在参数漂移的鲁棒性和持续实时校准能力。
+在EuRoC上，相比基线，初始扰动下中位ATE最多降低23.58%，飞行中扰动下最多降低47.18%，展示长期自主运行无需人工重标定的潜力。</td></tr>
+<tr><td>2026-12-01</td><td>PhysMap: Online Gaussian Splatting Mapping of Physical Parameters for Interactive Scenes<br><a href='http://arxiv.org/pdf/2612.01495'>论文</a> | <a href='https://github.com/Lab-of-AI-and-Robotics/PhysMap'>代码</a></td><td>PhysMap是一种在线高斯泼溅SLAM系统，可在建图同时估计场景中每个物体的密度、杨氏模量和泊松比，使在线三维地图不仅能回答开放词汇查询，还能支持交互响应预测。
+◆ 它利用同时服务开放词汇查询的DINOv3特征逐物体估计物理参数，并为外观估计附加标准差、与识别类别的先验融合，从而在模糊和局部视角下保持可靠。
+◆ 它将交互测得的物理值视为像相机帧一样的地图观测，通过高斯过程传播到相似物体，并由该过程选择下一个待测物体。
+◆ 它把物理参数估计嵌入在线SLAM流程，在保持底层跟踪精度最高15 FPS的同时实现每场景2秒内完成物理建图。
+在Replica和ScanNet上，其密度误差比外观方法降低一半以上、刚度误差至少降低20%，速度显著快于26秒至70分钟的对比方法，并在ABO-500和真实称重物体上取得最低质量误差；每场景仅测3个GP选择物体即可使其余物体密度和刚度误差再降25%以上。</td></tr>
+<tr><td>2026-11-30</td><td>Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking<br><a href='http://arxiv.org/pdf/2611.40248'>论文</a></td><td>论文提出Holosoma-Tracker，一个面向Unitree G1人形机器人的开放、可复现、可部署全身运动跟踪器。  
+◆ 开放：仅用五个公开数据集约850小时运动数据训练，并公开代码、检查点和评估协议。  
+◆ 可复现：以单一固定协议在相同条件下评测自身跟踪器和九个已发布基线。  
+◆ 可部署：在真实机器人上开展动捕和跨操作者、跨任务遥操作实验，Holosoma-Local实现高吞吐、高成功率遥操作。  
+◆ 全局增强：Holosoma-Global引入机器人世界位姿，在硬件上将根漂移用动捕降低约10倍、用激光惯性里程计降低约5倍。  
+其训练配方具有通用性，除PPO外还可训练FastSAC和基于世界模型的SuperMimic。</td></tr>
+<tr><td>2026-11-28</td><td>Subterra: An Open-Source Validated Benchmark for GNSS-Denied Tunnel Navigation<br><a href='http://arxiv.org/pdf/2611.38817'>论文</a></td><td>本文提出Subterra，一个面向GNSS拒止隧道导航的开源、经真实数据验证的基准环境，核心贡献在于让基准难度继承真实隧道几何而非人工设计。
+
+◆ 基于GEODE真实LiDAR重建351米扫掠隧道，并发布为MuJoCo环境与Gymnasium兼容POMDP接口。
+◆ 集成带噪平面LiDAR、漂移里程计和Unitree B2四足机器人，形成可学习的退化观测导航任务。
+◆ 提供可复现的18类199项指标评测套件，重建全局保真度达97.1%，合成LiDAR表面对真实参考误差仅2.46厘米。
+◆ 用PPO端到端训练在五个随机种子上取得90.02%±0.01%平均滚动覆盖率，验证基准虽难但可学习。</td></tr>
+<tr><td>2026-11-28</td><td>Double-Bounce Multi-Type Landmarks Batch Radio SLAM via MCMC and Graph-Based Optimization<br><a href='http://arxiv.org/pdf/2611.38662'>论文</a></td><td>本文针对现有无线电SLAM多忽略双跳路径、仅建模单一反射类型且难以聚合跨扫描间歇观测的问题，提出双跳多类型批处理无线电SLAM框架。
+◆在随机有限集理论下建立统一多径观测模型与批联合后验，并推导遮挡地标的几何可识别条件。
+◆设计预聚类初始化的两阶段MCMC采样器，联合处理跨扫描数据关联与地标类型不确定性。
+◆将采样器与含双跳约束的条件GraphSLAM交替优化，联合估计轨迹和耦合地标，并通过跨样本边缘化输出全局轨迹与多类型PMB地图。
+实验表明该方法在射线追踪和60GHz室内测量中优于快照双跳、单跳批处理和顺序双跳滤波基线，深遮挡下接近CRLB，并能恢复被单跳遮挡的地标。</td></tr>
+<tr><td>2026-11-27</td><td>SDF-BA: Geometric Bundle Adjustment in Signed Distance Fields for LiDAR SLAM<br><a href='http://arxiv.org/pdf/2611.38137'>论文</a></td><td>本文提出SDF-BA，一种在LiDAR SLAM中以截断符号距离场（TSDF）为地图表示的几何光束法平差方法，联合优化机器人位姿与TSDF值，以缓解位姿误差被固化到重建几何中的问题。
+◆ 利用符号距离、场梯度与表面位置间的几何关系，在SDF域直接构建位姿依赖的观测—地图约束，解决局部观测符号距离与全局SDF不一致的建模难题。
+◆ 将距离观测统一为非线性最小二乘目标，同时约束机器人轨迹、零水平面及离面TSDF值，使地图从固定参考转变为可联合优化的几何变量。
+◆ 设计紧凑的TSDF优化状态以保持计算可行性，并集成到基于子图的SLAM框架中，通过直接SDF图优化对齐子图以支持大规模环境。
+在公开LiDAR数据集上的实验表明，该方法在轨迹精度和重建质量上优于代表性先进方法，消融实验验证了联合位姿—地图优化及超越零水平面几何约束的有效性。</td></tr>
+<tr><td>2026-11-27</td><td>Localization Is Sufficient for GPS-Denied Aerial Navigation<br><a href='http://arxiv.org/pdf/2611.37888'>论文</a></td><td>◆论文将无GPS无人机仅凭序列观测与预获取参考地图、无路线/无惯性里程计定位链/无训练到达已知目标的闭环导航形式化为连续POMDP，突破既有依赖规定航迹与当前场景地图的设定。
+◆推导有限样本信念集中界，表明集中速率由地形可区分性与参考地图陈旧性之差决定，控制器仅通过选择边界采样位置影响该速率。
+◆给出匹配下界：在可到达区域边界近均匀时，信息寻求绕行最多带来地图决定倍数的改善；陈旧性主导时绕行无效，并指出边界剧变区可能获益而现有基准未隔离。
+◆提出以现成基础模型描述子加权粒子滤波、直接指向目标引导的零样本定位导航方案，在SwissView与xBD上达到0.91/0.60成功率，优于最强RL与SLAM+A。
+◆实验表明定位是约束瓶颈，且随地图变旧优势扩大；四种主动定位机制在两基准上无增益且常损效率。</td></tr>
+<tr><td>2026-11-27</td><td>Geometry-Aware Keyframe Selection for Efficient Gaussian Splatting SLAM<br><a href='http://arxiv.org/pdf/2611.37444'>论文</a></td><td>针对高斯泼溅SLAM中冗余关键帧增加存储与优化开销、现有插入策略常忽略候选观测与参考关键帧几何关系的问题，本文提出参考相对的关键帧选择框架。
+◆联合几何一致性、相对相机运动和旋转补偿图像位移三类线索评估候选观测，并将稀疏SuperPoint-LightGlue对应经两视图几何验证后的内点率作为几何一致性度量。
+◆将上述线索组合为效用准则，选择同时具有足够几何一致性和视角变化的关键帧，而非依赖时间采样或单一运动判据。
+◆通过消融对比仅运动选择与所提多线索准则，验证了多线索融合对关键帧选择的有效作用。
+在ReplicaMultiagent和AriaMultiagent上，相比Coko-SLAM存储最高降低71.0%、端到端运行时间最高降低42.8%，渲染质量具竞争力，Replica上平均跟踪ATE降低21.2%至57.9%。
+结果表明该策略能在保持竞争性跟踪与渲染性能的同时显著降低计算与存储开销。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div align='right'><a href='#top'>↑ 返回顶部</a></div>
+
+<h2 id='气压辅助导航与高度估计'>气压辅助导航与高度估计</h2>
+
+<div class="table-container">
+<table>
+<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td>2026-11-25</td><td>CADENCE: Sensor-GroundedWorld-Consistent Gaussian SLAM for Collaborative Mobile Reconstruction<br><a href='http://arxiv.org/pdf/2611.34549'>论文</a></td><td>CADENCE是面向消费级手机协同室内重建的协作高斯SLAM系统，核心是将“发现跨设备匹配”与“决定是否及如何用对等观测更新地图”分离。  
+◆提出传感器锚定的区域记忆，综合外观、相对位姿、重力、气压高度和观测质量排序候选区域，实现更可靠的跨设备匹配。  
+◆引入确定性几何验证和可选物理检查，在匹配被采纳前过滤错误关联，将假链接率控制在0.5%以下。  
+◆采用基于线索的分离置信度，分别控制观测对位姿约束、几何、外观和记忆的贡献，使颜色不可靠时仍有用的深度能参与建图。  
+◆保持本地跟踪与建图、验证和联网过程隔离，降低单个差贡献者或错误匹配对共享高斯地图的破坏。  
+实验在8个未参与记忆训练的Matterport3D房屋上取得0.95至0.97的AUROC，将八种退化下的平均PSNR损失从2.66降至1.05 dB，并在12个留出iPhone扫描上实现6.98 cm平均绝对轨迹误差，精化地图渲染质量优于基线。</td></tr>
+<tr><td>2026-11-18</td><td>Proprioceptive Simultaneous Base and Terrain Elevation Estimation for Legged Robot Locomotion<br><a href='http://arxiv.org/pdf/2611.24310'>论文</a></td><td>针对视觉退化环境下腿足机器人仅靠本体感知时垂直漂移严重、全局位置与偏航不可观的问题，论文提出将地形本身作为持久性本体感知地标，用足端高度测量锚定垂直轴。
+◆ 提出实时开源框架SBEE，将浮动基座估计的LI-EKF与栅格高程图双向耦合，形成以地形高程替代路标的类SLAM闭环。
+◆ 稳定足接触以不确定性感知方式插入高度样本，已映射栅格再作为不确定性加权垂直伪测量反馈，起到类似回环约束的作用。
+◆ LI-EKF采用运动学速度测量而非逐腿接触模型增广状态，使状态维数与机器人腿数无关。
+◆ 在MuJoCo四足、双足平台及ANYmal-D GrandTour约296米数据上验证，绝对轨迹误差较三种先进本体感知估计器中的最佳结果降低22.1%。</td></tr>
+<tr><td>2026-11-17</td><td>Pressure Drop: Gravity Vector Estimation from a Distributed Barometric Pressure Sensor Array<br><a href='http://arxiv.org/pdf/2611.23120'>论文</a></td><td>本文提出利用分布式气压高度计阵列的测高数据直接观测重力向量方向，为SLAM中的重力约束提供新思路。作者从理论上分析估计噪声，并通过大量实验验证传感器间距对重力向量估计的影响。系统在半静态场景下实现倾斜估计中位误差0.87°。与先进IMU方法相比，高动态场景性能相近，并在加速度计饱和的特定情况下更优。最后通过集成到ICP算法展示其在机器人系统中的应用潜力。
+◆提出基于分布式气压高度计阵列直接估计重力向量方向的方法
+◆给出估计噪声的理论分析及传感器间距影响的实验评估
+◆验证半静态0.87°中位误差，并在高动态和加速度计饱和场景展示优势及ICP集成潜力...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-11-14</td><td>Long-Horizon Causal Inertial Odometry in Multistory Buildings<br><a href='http://arxiv.org/pdf/2611.19387'>论文</a></td><td>本文针对多层建筑内电梯/扶梯长时巡航导致步态激励消失、瞬时速度短窗不可观测及垂直位移系统性低估的问题，提出长时因果惯性里程计框架。
+◆提出Local-Token Causal Attention（LTCA），将每1 s惯性窗口压缩为1 Hz运动token，并在有界60 s因果缓存中持续保持起始事件建立的运动状态。
+◆设计可插拔气压计分支，在线时以局部差分高度观测为垂直通道提供直接高程约束。
+◆采用在线/回退成对条件训练，使气压计在训练中正则化两种推理模式共享的表示。
+◆构建MSIO九个建筑基准并验证：在线气压下RoNIN/TLIO在Seen/Unseen的ATE-3D为2.83/4.18 m与2.44/5.12 m；禁用气压回退纯惯性为3.24/4.28 m与2.64/5.23 m，仍低于所有原生短窗基线。
+◆在公开RoNIN和TLIO基准上进一步验证框架有效性。</td></tr>
+<tr><td>2026-11-04</td><td>Reflection-Robust Stereo Visual-Inertial Odometry via Kalman-Filtered Ground-Height Estimation<br><a href='http://arxiv.org/pdf/2611.05938'>论文</a></td><td>本文提出一种面向特征法双目视觉惯性里程计的轻量级反射感知前端，核心是在不抑制全部地面特征的前提下，实时估计地面高度并仅剔除推断三维位置低于该高度的特征候选。
+◆ 利用地面区域掩码将验证限制在易反射区域，避免对非反射区域特征的过度干预。
+◆ 结合双目高度不确定性与位姿不确定性构造帧级地面高度测量，为高度估计提供可靠观测。
+◆ 采用带归一化新息平方门控的标量卡尔曼滤波，获得稳定且能应对实际地面高度变化的高度估计。
+◆ 设计不确定性感知的安全裕度，实现选择性剔除地下虚拟特征，在反射抑制与有效特征保留间取得平衡。
+真实反射地板室内序列实验表明，该方法在反射主导环境中总体提升轨迹精度，同时保持地面高度估计准确并能从地面高度变化中恢复。</td></tr>
+<tr><td>2026-11-02</td><td>A Tightly Coupled Magnetic-Inertial SLAM System for Field Robots<br><a href='http://arxiv.org/pdf/2611.03106'>论文</a></td><td>论文提出MISLAM，一种面向野外机器人的紧耦合磁惯性SLAM系统，仅使用IMU和九磁强计阵列，不依赖外部里程计或平台特定运动假设。
+◆ 将惯性导航模型与局部多项式磁场模型结合，用于短时运动估计。
+◆ 引入全局高斯过程磁场模型，并通过误差状态卡尔曼滤波进行漂移校正。
+◆ 实现磁惯性紧耦合SLAM框架，可在GNSS拒止及视觉、激光退化条件下提供不依赖可见性的定位补充。
+◆ 在三个室内手持数据集上验证，总端点闭合误差较磁惯性里程计降低45.7%至78.0%。
+在弱光条件下视觉惯性里程计失效后，MISLAM仍能维持跟踪，水平闭合误差为0.332米，但垂直漂移仍是局限。</td></tr>
+<tr><td>2026-10-27</td><td>SVIn+: Multi-Modal Framework for Robust Underwater State Estimation using 3D Sonar, Visual-Inertial, Water-Pressure, and DVL<br><a href='http://arxiv.org/pdf/2610.36454'>论文</a> | <a href='https://cmburgul.github.io/projects/svin+/'>代码</a></td><td>本文提出SVIn+，一个面向AUV鲁棒状态估计的多传感器融合框架，集成IMU、相机、水压传感器、DVL与紧凑型3D声纳。
+◆ 在开源视觉惯性SLAM系统SVIn基础上，将水压与DVL测量紧耦合引入非线性优化，提升状态估计精度与鲁棒性。
+◆ 针对3D声纳提出层次化架构，将KISS-ICP解耦前端输出作为相对位姿因子接入因子图，在利用声学结构信息的同时保持计算效率。
+◆ 通过沉船与珊瑚礁现场部署验证了漂移抑制和全局一致性，并公开代码与数据集以促进水下多模态融合研究。</td></tr>
+<tr><td>2026-10-04</td><td>GR-LIO: A Local Ground-Aware LiDAR-Inertial Odometry System Using Body-to-Ground Height<br><a href='http://arxiv.org/pdf/2610.05546'>论文</a></td><td>本文提出一种基于滤波的局部地面感知LiDAR-惯性里程计框架，将局部地平面几何显式引入状态估计以提升定位精度与计算效率。
+◆ 采用机器人朝向与body-to-ground高度参数化局部地平面，并在滤波状态估计中连续传播该B-G几何模型。
+◆ 利用传播的局部地平面实现高效可靠的地面分割，并将地面点通过点到面几何约束融入滤波更新，提升状态估计精度与效率。
+◆ 引入平面运动更新，将传播的局部地平面作为额外几何约束，有效抑制垂直漂移并增强估计鲁棒性。
+◆ 针对初始未知的B-G高度设计高效初始化策略，并提出在线校准过程持续细化该高度参数。
+在多个公开基准和自采真实场景数据集上实验表明，该方法在定位精度和计算效率上均稳定优于代表性LIO方法。</td></tr>
+<tr><td>2026-09-18</td><td>Contact-Constrained Lower-Limb Joint-Offset Calibration for Humanoid Robots<br><a href='http://arxiv.org/pdf/2609.02306'>论文</a></td><td>本文提出一种仅用机载关节编码器和骨盆IMU、在静态双支撑接触下标定人形机器人下肢关节零偏的自包含框架。
+◆ 创新点：利用双脚固定时正运动学足间变换应恒定，将12维零偏标定转化为最小化姿态相关离散度的非线性最小二乘。
+◆ 创新点：用Hessian特征结构揭示平行俯仰轴旋转耦合及方向残差仅观测俯仰零偏和的可观测性机理，并在A3顺序下以髋roll/yaw激励降低髋pitch耦合、用膝先验锚定弱俯仰链。
+◆ 创新点：仿真和实机注入测试验证恢复一致性，足高RMS在A3由4.26降至2.20 mm、A2由8.03降至1.43 mm，并用LiDAR-惯性参考校验俯仰耦合通道。
+移除注入俯仰零偏后腿里程计垂直漂移回归LiDAR轨迹。
+结果表明少量静态双支撑姿态即可提供接触一致校正，但弱俯仰链中的个体零偏仍依赖先验。</td></tr>
+<tr><td>2026-07-14</td><td>Attitude Estimation Using Inertial and Barometric Measurements<br><a href='http://arxiv.org/pdf/2607.13254'>论文</a></td><td>本文针对GNSS拒止和强加速飞行中IMU难以区分重力与惯性加速度、辅助速度传感器可能不可用或退化的问题，提出一种利用气压高度测量提供垂直运动互补信息的姿态估计架构。该方法将气压计信息融入SO(3)上的非线性观测器，以增强姿态估计的准确性和鲁棒性。
+◆ 设计确定性Riccati观测器与互补滤波器级联的结构，在一致可观测条件下实现几乎全局渐近稳定，并保持姿态动力学的几何结构。
+◆ 提出在SO(3)×R2上演化的非线性观测器，将IMU作为输入、气压计和磁力计作为输出统一建模，在放宽的一致可观测条件下保证局部指数稳定。
+作者通过仿真和真实飞行数据验证了所提方法。结果表明，气压计辅助估计是一种轻量、可靠且有效的互补传感方式，适用于最小传感配置，并可替代传统速度测量不可用或退化时的姿态估计方案。</td></tr>
+<tr><td>2026-06-12</td><td>ForestBack: Breadcrumb-Based Pedestrian Dead Reckoning for Infrastructure-Free Return Navigation<br><a href='http://arxiv.org/pdf/2606.14421'>论文</a></td><td>本文提出ForestBack，一种无需GPS、Wi-Fi、蓝牙信标或预装基础设施的行人返回导航框架，通过面包屑式PDR记录行走路线并生成反向路径引导。
+◆融合加速度步态检测、自适应步长估计、磁力计辅助航向估计、气压高度校正和双向面包屑路径重建，形成基础设施无关的返回导航方法。
+◆将用户行走路线编码为可逆的面包屑节点序列，支持反向路径生成与路线保持引导。
+◆面向室内避障场景构建包含36次试验、42474个时序样本的数据集，涵盖IMU、磁力计、气压、转向标签、真值轨迹和功耗等数据。
+◆实验表明该方法将平均RMSE从1.129米降至0.965米，提升15.76%，终点误差从1.781米降至1.388米，转向事件检测一致性约99.90%。
+论文还发布数据集与分析笔记，支持无基础设施PDR返回导航的可复现研究与基准测试。</td></tr>
+<tr><td>2026-06-02</td><td>MARIO: Motion-Augmented Real-Time Multi-Sensor Inertial Odometry<br><a href='http://arxiv.org/pdf/2606.02996'>论文</a></td><td>论文提出MARIO，将惯性里程计与人体运动学结合，通过IMU推断的姿态先验为运动跟踪提供物理一致的约束。
+◆ 创新性地学习IMU推断的人体姿态先验，并将其嵌入现有惯性里程计架构，以显式建模人体运动动力学并抑制漂移。
+◆ 在规模约为先前工作5倍的Nymeria数据集上，该方法将位置漂移最多降低36%，提升了复杂日常活动下的泛化能力。
+◆ 提出融合磁力计、气压计和次级IMU等商用AR眼镜轻量传感器的框架，将长期位置漂移最多降低42%，增强鲁棒性与跨运动条件泛化。
+总体而言，MARIO统一了人体运动学与多模态轻量传感，为无相机、实时且鲁棒的人体运动跟踪建立了新范式与基准。</td></tr>
+<tr><td>2026-05-23</td><td>Elevator-LIO: Robust LiDAR-Inertial Odometry for Multi-Floor Navigation under Elevator-Induced Non-Inertial Motion<br><a href='http://arxiv.org/pdf/2605.24495'>论文</a> | <a href='https://xiaofan4122.github.io/Elevator_LIO_Page/'>代码</a></td><td>本文提出Elevator-LIO，一种面向电梯内非惯性运动、支持机器人跨楼层连续定位的LiDAR-惯性里程计框架。  
+◆ 建立解耦状态估计模型，分别建模机器人相对电梯运动与电梯自身运动，并嵌入模式依赖的迭代误差状态卡尔曼滤波，在普通环境退化为传统LIO，在电梯环境实现电梯状态传播与约束更新。  
+◆ 设计电梯模式管理器，利用LiDAR测距统计和估计状态检测进梯、出梯事件。  
+◆ 在电梯停靠时引入事件触发的零速度与零加速度更新，抑制累计垂直漂移。  
+◆ 采用自适应体素降采样策略，在环境尺度显著变化时保持有效点数量稳定。  
+在20个真实序列、79次电梯乘坐及Hilti 2022/2023数据集上的实验表明，该方法保持连续定位精度，17个序列终端高度误差低于1 cm，并在标准室内场景中具竞争力。</td></tr>
 </tbody>
 </table>
 </div>
