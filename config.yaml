@@ -24,15 +24,9 @@ md_wechat_path: './docs/wechat.md'
 keywords:
     "SLAM": 
         filters: ["SLAM", "Visual Odometry"]
-    "SFM":
-        filters: ["SFM", "Structure from Motion"]
     "Image Matching":
         filters: ["Image Matching", "Keypoint Matching",
                   "Line Segment Detection", "Local Feature Matching"]
-    "Robot VLM":
-        query: '(all:VLM OR all:"Vision-Language Model" OR all:"Vision Language Model") AND (all:robot OR all:robots OR all:robotic OR all:robotics)'
-    "Robot Visual Semantic Recognition":
-        query: '(all:"Visual Semantic Recognition" OR all:"Semantic Perception" OR all:"Semantic Segmentation" OR all:"Semantic Scene Understanding") AND (all:robot OR all:robots OR all:robotic OR all:robotics)'
     "Robot VPR":
         query: '(all:VPR OR all:"Visual Place Recognition" OR all:"Visual Place Retrieval") AND (all:robot OR all:robots OR all:robotic OR all:robotics)'
     "Sensor Calibration":
