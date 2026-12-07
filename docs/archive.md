@@ -1,32 +1,38 @@
-# 历史论文归档 (2026.12.06)
+# 历史论文归档 (2026.12.07)
 
 > 所有历史论文完整归档，按分类展示
 
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (404篇)</a></li>
+<li><a href='#slam'>SLAM (405篇)</a></li>
 <li><a href='#sfm'>SFM (177篇)</a></li>
 <li><a href='#image-matching'>Image Matching (85篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
 <li><a href='#navigation'>Navigation (210篇)</a></li>
 <li><a href='#motion-planning'>Motion Planning (313篇)</a></li>
-<li><a href='#sensor-calibration'>Sensor Calibration (146篇)</a></li>
+<li><a href='#sensor-calibration'>Sensor Calibration (147篇)</a></li>
 <li><a href='#vlm'>VLM (20篇)</a></li>
 <li><a href='#robot-vlm'>Robot VLM (564篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (72篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (28篇)</a></li>
-<li><a href='#几何退化与可观测性'>几何退化与可观测性 (15篇)</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性 (16篇)</a></li>
 <li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (13篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (404篇)</h2>
+<h2 id='slam'>SLAM (405篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-03</td><td>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM<br><a href='http://arxiv.org/pdf/2612.06509'>论文</a></td><td>提出OmniSVIn，首个全向水下视觉惯性SLAM系统，面向低能见度、浑浊、颜色失真、动态光照和纹理不足等挑战。
+◆ 采用双球面模型直接处理双对向鱼眼运动相机原始图像，保留360度覆盖且无需重映射或损失视场。
+◆ 引入延迟地标晋升与有限地标保留策略，提升不确定水下观测中的地标持续性和系统鲁棒性。
+◆ 设计对向鱼眼跟踪、关键帧选择及跨相机回环，利用互补视图实现稳定跟踪和全向重访，增强全局地图一致性。
+◆ 构建OmniAqua，首个水下全向视觉惯性SLAM数据集，包含数小时级挑战性洞穴和沉船序列。
+在OmniAqua上，系统保持不间断跟踪并生成全局一致轨迹与地标地图，证明紧凑轻量低成本的全向运动相机可实现鲁棒水下SLAM。</td></tr>
 <tr><td>2026-12-03</td><td>Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes<br><a href='http://arxiv.org/pdf/2612.06255'>论文</a></td><td>针对弱纹理或几何退化场景中3DGS SLAM跟踪不可靠、Hessian分析可能过度自信的问题，论文提出CR-GS SLAM。该方法在Gauss-Newton框架下联合优化鲁棒G-ICP残差、地图到帧光度项和匀速运动先验来估计相机位姿。
 ◆ 采用基于图像分块的聚类鲁棒三明治估计器校正各信息项，降低相关残差影响方向上的置信度。
 ◆ 通过配准估计与运动先验之间的新息检验处理整帧共享误差，避免分块统计漏检。
@@ -3614,7 +3620,9 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆揭示棒分数差异与核球集中度和盘尺度相关：TNG100高n核球偏少且大质量盘更延展，TNG50高n核球偏多。
 ◆量化了棒长定义的系统偏差，发现外椭圆率下降估计R0.85max系统大于椭圆率峰值估计。
 ◆强调观测条件、样本选择和棒识别方法对棒分数与棒长推断的影响，并指出SDSS分辨率可能低估棒分数。</td></tr>
-<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>本文核心贡献是验证联邦学习可在不共享数据的前提下训练三维诊断条件潜扩散模型，用于脑MRI合成。作者将联邦训练与集中训练进行对比，各站点数据始终保留在本地。◆ 验证了联邦训练三维条件潜扩散模型用于诊断条件脑MRI合成的可行性。◆ 证明联邦训练在条件保真度、多样性和真实性三项指标上与集中训练表现相近。◆ 为隐私约束下利用多站点数据开发脑MRI生成模型提供了实证依据。结果表明，联邦训练是构建多站点脑MRI生成模型的可行路径。</td></tr>
+<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>该论文研究在数据不便共享的多站点场景下，能否用联邦学习训练3D诊断条件潜在扩散模型来合成脑MRI。作者将数据保留在各站点的联邦训练与集中式训练进行对比，任务为诊断条件脑MRI生成。评估涵盖条件保真度（生成图像用于分类的效果）、多样性（MultiScale-SSIM匹配真实分布）和真实性（Fréchet Inception Distance接近真实图像）。结果显示联邦训练在三项指标上与集中式训练表现相似，表明其是多站点脑MRI生成模型的可行路径。
+◆ 验证了联邦训练3D诊断条件潜在扩散模型可达到与集中式训练相近的脑MRI合成效果。
+◆ 从条件保真度、多样性和真实性三个维度提供了联邦与集中式训练的对比评估证据。</td></tr>
 <tr><td>2026-11-05</td><td>USB Gym: A Gymnasium Testbed for Closed-Loop Ultrasound View Matching<br><a href='http://arxiv.org/pdf/2611.08352'>论文</a></td><td>论文提出USB Gym，用于闭环超声视图匹配的标准化测试平台，旨在检验将已发表方法组合成完整引导流程后是否足够有效。  
 ◆ 构建基于公开患者CT及标签驱动纹理网络的超声仿真引擎，统一模拟并评估探头移动到目标视图的闭环引导。  
 ◆ 将引导流程拆分为器官分割器、控制器和奖励三个可替换槽位，在同一60个episode、6名留出患者上公平接入20种已发表方法，仅在可检测更优时替换原方法。  
@@ -8901,12 +8909,23 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sensor-calibration'>Sensor Calibration (146篇)</h2>
+<h2 id='sensor-calibration'>Sensor Calibration (147篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-03</td><td>Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints<br><a href='http://arxiv.org/pdf/2612.06487'>论文</a></td><td>论文提出一种面向多指机器人手的关节力矩传感器自主原位校准方法，无需拆卸系统或依赖专用外部测量硬件，仅通过多种构型下的指尖两两接触即可在数分钟内完成整手校准，加入一次外部参考测量后还能恢复正确的度量尺度。
+
+◆ 利用低维接触力旋量对相关手指关节力矩形成的自一致性约束，在完全不知道力旋量真实值的情况下完成校准。
+
+◆ 建立完整的贝叶斯校准框架，显式处理传感器不确定性和接触模型不确定性，并可融合可选的外部测量信息。
+
+◆ 给出系统的可观测性分析，为校准构型选择、外部参考需求及参数可辨识性提供理论依据。
+
+在DLR Hand II上的实验表明，该自动校准流程达到了与需拆卸手部的手动基准相当的精度，指尖力误差仅为0.39 N。
+
+该工作显著降低了多指手力矩传感校准的成本与门槛，并为仿真学习和 sim-to-real 迁移所需的可靠力矩感知提供了实用方案。</td></tr>
 <tr><td>2026-12-03</td><td>Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion<br><a href='http://arxiv.org/pdf/2612.06050'>论文</a></td><td>论文提出MEMS-HEC，用日常机器人运动实现无标靶多眼多尺度手眼标定，解决短运动片段尺度独立未知、难以单独标定的问题。
 ◆ 将多眼多尺度短片段汇聚到相对位姿图中联合估计，实现无需标定靶标的常规运动标定。
 ◆ 设计旋转半正定松弛、平移与尺度精确凸规划的两阶段求解器，并在每阶段检查最优性。
@@ -13731,21 +13750,22 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 构建EM框架，将建图过程解耦为连续的M步（流形自适应）与概念性的E步（最优锚点选择准则）。
 
 ◆ 在NCLT数据集的100米超稀疏锚点间隔及极端季节变化场景下均实现显著的定位性能提升。</td></tr>
-<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种结合视觉嵌入与前馈神经三维几何（FF3D）模型的拓扑度量定位框架，通过迭代融合概率视觉位置识别与FF3D度量位姿估计实现顺序外观定位。
-◆ 提出自动离线建图工具，在不同场景区域建模拓扑位姿与外观之间的交互关系。
-◆ 设计在线粒子滤波，利用里程计和地点信念选择FF3D推理，将神经度量估计嵌入概率外观定位。
-◆ 框架具有模块化特性，描述子提取器与FF3D模型均可替换。
-在三个公开基准上验证，较现有外观方法显著提升，并表明顺序信念可缓解感知别名导致的严重失败。</td></tr>
+<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种面向自动驾驶的拓扑度量定位框架，将概率视觉地点识别与前馈神经三维几何模型的度量位姿估计迭代结合，以兼顾地图紧凑性和度量精度。
+◆ 设计自动离线建图工具，建模场景不同区域中拓扑度量位姿与外观的交互关系。
+◆ 构建在线粒子滤波，利用里程计和地点信念选取受控图像集进行FF3D推理，将神经度量估计融入概率外观定位。
+◆ 在三个公开基准上验证，较现有外观定位方法取得显著提升。
+◆ 框架保持模块化，描述子提取器与前馈三维几何模型均可替换。
+◆ 分析表明序列信念能够缓解感知混叠导致的严重定位失败。</td></tr>
 <tr><td>2026-07-27</td><td>SLAM: Structured and Localized Analytic Manifold Adaptation for Forgetting-Immune and Domain-Robust Lifelong VPR<br><a href='http://arxiv.org/pdf/2607.04764'>论文</a></td><td>针对长期VPR中ACIL虽具O(1)无遗忘适应却易受非线性域偏移影响的问题，论文提出ACIL-Domain以锁定自相关状态并构建规范不变特征流形。
 ◆ 提出解耦域对齐D-DA，将潜在特征分离为ACIL-D内的不变语义与可变风格向量，并进行方向投影。
 ◆ 揭示递归ACIL更新与EKF协方差传播的代数同构，建立控制论框架SLAM，实现结构化、局部化流形适应。
 ◆ 融合动态温度缩放GMM隔离拓扑非线性、无迹扰动传播抑制特征变化，并用极小极大H∞准则约束最坏噪声累积。
 在非平稳NCLT数据集上，完整SLAM取得27.7%全类准确率，U+H变体达29.0%，并保证完全遗忘免疫。</td></tr>
-<tr><td>2026-07-15</td><td>Visual Place Recognition Using Rate-Encoded Spiking Neural Networks with Discrete STDP Learning<br><a href='http://arxiv.org/pdf/2607.13584'>论文</a></td><td>论文提出一种基于PyTorch与snnTorch的离散、张量原生STDP-SNN视觉位置识别流水线，并在Nordland 100地点数据集上用15个独立训练网络评估其R@100P性能。
-◆采用闭式确定性张量流程完成神经元分配，显著提高R@100P，但部分增益源于与既往连续时间模型的实现差异，论文对此进行了独立测量。
-◆消融表明每次查询后重置状态可在不同神经元分配方式下独立提升R@100P。
-◆对连续k帧做速度补偿滑窗聚合，在恒定速度遍历且k=5时达到100.00%的R@100P，仅增加0.20 ms延迟。
-总体而言，这些结果揭示了推理阶段设计决策对STDP-SNN-VPR召回率与精度平衡的重要影响，但各机制贡献与实现差异尚未完全解耦，仍需进一步研究。</td></tr>
+<tr><td>2026-07-15</td><td>Visual Place Recognition Using Rate-Encoded Spiking Neural Networks with Discrete STDP Learning<br><a href='http://arxiv.org/pdf/2607.13584'>论文</a></td><td>本文提出基于PyTorch与snnTorch的离散、张量化STDP-SNN视觉位置识别流水线，并在Nordland 100地点数据集上用15个独立训练网络评估。
+◆ 采用闭式、确定性的张量流水线完成神经元分配，其R@100P显著高于标准argmax方法，并测算了部分增益来自与先前连续时间模型的实现差异。
+◆ 每次查询后执行状态重置，可在不同神经元分配方式下稳定提升R@100P。
+◆ 对连续k帧进行速度补偿滑动窗口聚合，在匀速遍历且k=5时达到R@100P=100.00%，仅增加0.20 ms延迟。
+这些结果表明推理阶段设计决策对STDP-SNN-VPR的召回率-精度平衡具有重要影响，但各机制贡献与实现差异仍需进一步解耦研究。</td></tr>
 <tr><td>2026-07-07</td><td>From Open Waters to Enclosed Cabins: ProteusVPR for Cross-Scene Visual Place Recognition in Maritime Perception and Cabin Inspection<br><a href='http://arxiv.org/pdf/2606.24234'>论文</a></td><td>论文聚焦海事感知与舱室巡检中开放甲板到封闭舱室的跨场景视觉位置识别难题，提出ProteusVPR。
 ◆ 构建XHZ船载8K全景数据集，覆盖多层舱室、甲板过渡区，并严格分离查询与数据库以支持严谨评测。
 ◆ 提出两阶段检索-精化框架，第一阶段用标准VPR模型初始检索，第二阶段进行几何-视觉联合精化。
@@ -13813,12 +13833,18 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='几何退化与可观测性'>几何退化与可观测性 (15篇)</h2>
+<h2 id='几何退化与可观测性'>几何退化与可观测性 (16篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-03</td><td>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM<br><a href='http://arxiv.org/pdf/2612.06509'>论文</a></td><td>本文提出OmniSVIn，据称首个全向水下视觉惯性SLAM系统，面向低能见度、浑浊、色偏、动态光照和纹理不足等挑战。
+◆采用双球模型直接处理双对置鱼眼动作相机原始图像，保持360度覆盖且无需重映射或视场损失。
+◆引入延迟地标提升与有限地标保留机制，提升不确定水下观测中的地标持续性和鲁棒性。
+◆设计对置鱼眼跟踪、关键帧选择策略及跨相机回环，利用互补视野实现稳定跟踪与全周围重访，提高全局地图一致性。
+◆发布OmniAqua，首个水下全向视觉惯性SLAM数据集，包含数小时级洞穴和沉船挑战序列。
+在OmniAqua上系统保持不间断跟踪并输出全局一致轨迹与地标地图，证明紧凑轻量低成本全向动作相机可实现鲁棒水下SLAM。</td></tr>
 <tr><td>2026-12-03</td><td>Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes<br><a href='http://arxiv.org/pdf/2612.06255'>论文</a></td><td>论文针对弱纹理和几何退化场景中3DGS SLAM相机跟踪不可靠，以及Hessian只反映约束强度而非可靠性、残差相关时易过度自信的问题，提出CR-GS SLAM。
 ◆构建联合跟踪器，以Gauss-Newton联合优化鲁棒G-ICP残差、地图到帧光度项和恒速运动先验。
 ◆不直接信任各项Hessian，而用图像块上的cluster-robust sandwich估计器校正信息矩阵，降低相关残差影响方向的置信度。
@@ -13918,10 +13944,12 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 稳定足接触以不确定性感知方式插入高度样本，已映射栅格再作为不确定性加权垂直伪测量反馈，起到类似回环约束的作用。
 ◆ LI-EKF采用运动学速度测量而非逐腿接触模型增广状态，使状态维数与机器人腿数无关。
 ◆ 在MuJoCo四足、双足平台及ANYmal-D GrandTour约296米数据上验证，绝对轨迹误差较三种先进本体感知估计器中的最佳结果降低22.1%。</td></tr>
-<tr><td>2026-11-17</td><td>Pressure Drop: Gravity Vector Estimation from a Distributed Barometric Pressure Sensor Array<br><a href='http://arxiv.org/pdf/2611.23120'>论文</a></td><td>本文提出利用分布式气压高度计阵列的测高数据直接观测重力向量方向，为SLAM中的重力约束提供新思路。作者从理论上分析估计噪声，并通过大量实验验证传感器间距对重力向量估计的影响。系统在半静态场景下实现倾斜估计中位误差0.87°。与先进IMU方法相比，高动态场景性能相近，并在加速度计饱和的特定情况下更优。最后通过集成到ICP算法展示其在机器人系统中的应用潜力。
-◆提出基于分布式气压高度计阵列直接估计重力向量方向的方法
-◆给出估计噪声的理论分析及传感器间距影响的实验评估
-◆验证半静态0.87°中位误差，并在高动态和加速度计饱和场景展示优势及ICP集成潜力...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-11-17</td><td>Pressure Drop: Gravity Vector Estimation from a Distributed Barometric Pressure Sensor Array<br><a href='http://arxiv.org/pdf/2611.23120'>论文</a></td><td>本文提出利用分布式气压传感器阵列的高度测量直接观测重力向量方向，而非依赖惯性等间接估计。  
+◆ 建立了重力向量估计噪声的理论分析，并通过大量实验数据验证。  
+◆ 评估了传感器间距对重力向量估计精度的影响。  
+◆ 在半静态场景中实现了倾斜估计中位误差0.87度的结果。  
+◆ 与基于IMU的先进方法对比，在高动态场景中性能相近，并在加速度计饱和的特定情况下更优。  
+◆ 通过集成到ICP算法中，展示了该方法在机器人系统中的潜在应用价值。</td></tr>
 <tr><td>2026-11-14</td><td>Long-Horizon Causal Inertial Odometry in Multistory Buildings<br><a href='http://arxiv.org/pdf/2611.19387'>论文</a></td><td>本文针对多层建筑内电梯/扶梯长时巡航导致步态激励消失、瞬时速度短窗不可观测及垂直位移系统性低估的问题，提出长时因果惯性里程计框架。
 ◆提出Local-Token Causal Attention（LTCA），将每1 s惯性窗口压缩为1 Hz运动token，并在有界60 s因果缓存中持续保持起始事件建立的运动状态。
 ◆设计可插拔气压计分支，在线时以局部差分高度观测为垂直通道提供直接高程约束。
@@ -13984,4 +14012,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.06
+> 更新于: 2026.12.07
