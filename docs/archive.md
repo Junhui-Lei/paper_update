@@ -5,7 +5,7 @@
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (407篇)</a></li>
+<li><a href='#slam'>SLAM (412篇)</a></li>
 <li><a href='#sfm'>SFM (177篇)</a></li>
 <li><a href='#image-matching'>Image Matching (85篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
@@ -15,18 +15,44 @@
 <li><a href='#vlm'>VLM (20篇)</a></li>
 <li><a href='#robot-vlm'>Robot VLM (564篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (72篇)</a></li>
-<li><a href='#robot-vpr'>Robot VPR (28篇)</a></li>
-<li><a href='#几何退化与可观测性'>几何退化与可观测性 (19篇)</a></li>
+<li><a href='#robot-vpr'>Robot VPR (29篇)</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性 (22篇)</a></li>
 <li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (13篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (407篇)</h2>
+<h2 id='slam'>SLAM (412篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-07</td><td>FootAnchor: Gait-Grounded Metric Scale Refinement for Online 3D Mesh Recovery<br><a href='http://arxiv.org/pdf/2612.11369'>论文</a> | <a href='https://github.com/AdaptiveMotorControlLab/FootAnchor'>代码</a></td><td>本文针对单目视频在线世界坐标人体网格恢复中SLAM尺度初始化固定、早期误差持续的问题，提出FootAnchor与MotionAdapter。
+◆利用步态支撑相脚跟和脚前掌短暂静止的特性，构建脚部预测度量运动应抵消相机位移的尺度约束。
+◆设计免训练FootAnchor模块，在短因果窗口内将约束转化为闭式尺度估计并在线融合，无需重跑深度或修正历史输出。
+◆提出MotionAdapter，以姿态条件图像特征和紧凑递归部件状态细化逐帧姿态，在恒定内存下保持身体与脚部几何时序连贯。
+实验表明FootAnchor在EMDB-2上将世界坐标系关节误差降低31%、轨迹误差降低41%，并在多种管线、相机及四足场景中一致有效；完整方法在3DPW、EMDB-1和EMDB-2上优于OnlineHMR。</td></tr>
+<tr><td>2026-12-07</td><td>RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations<br><a href='http://arxiv.org/pdf/2612.11255'>论文</a> | <a href='https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project'>代码</a></td><td>本文针对RGB SLAM中3DGS方法因缺少深度、有限内存下高斯不足以及室内外鲁棒性差而限制渲染与位姿估计的问题，提出融合深度光流先验和逐像素平面高斯的RGB SLAM框架。其核心思路是在跟踪阶段利用预训练光流先验估计深度图与相机位姿，在建图阶段学习逐像素平面高斯函数以实现高保真新视角合成。
+◆采用预训练光流先验在跟踪中联合估计深度和相机位姿，增强无深度输入下的位姿估计与场景适应能力。
+◆以逐像素平面高斯表示进行建图，在有限内存下提升渲染保真度，并用光流先验深度桥接跟踪与建图且高度并行化以提高效率。
+在常用基准上的数值与视觉对比表明，该方法在精度和鲁棒性上优于现有先进方法，并验证了设计选择的有效性。</td></tr>
+<tr><td>2026-12-07</td><td>TSDF Surface Verification in Stereo SLAM<br><a href='http://arxiv.org/pdf/2612.11133'>论文</a></td><td>本文系统评估可见性过滤对被动双目SLAM中TSDF地图首个返回深度的影响，并在统一测量、位姿和查询射线条件下比较五种融合变体。
+◆提出完整交叉验证机制，利用校正交叉法线和保守表面圆盘投影界定表面可见性，显著提高深度落在5厘米参考范围内的比例。
+◆设计支撑感知自由空间门控，将自由空间证据与表面支撑结合，以较小精度和覆盖代价减少过早命中。
+◆在合成场景、ETH3D、EuRoC及S2M2/HITNet对比中验证方法可提升神经立体地图，并揭示收益与覆盖代价随场景和前端变化。
+实验表明该门控贡献主要增益，注册位姿下ETH3D分数由9.80%升至29.16%、3.47%升至13.56%，EuRoC验证地图达13.77%和16.82%且覆盖98.37%和94.90%。
+总体而言，论文为立体SLAM中的TSDF表面验证提供了可复现评测框架和有效过滤策略。</td></tr>
+<tr><td>2026-12-07</td><td>ROLLER: Unlocking 3D SLAM for Underwater Robots with a Rotating Forward Looking Sonar<br><a href='http://arxiv.org/pdf/2612.10819'>论文</a></td><td>本文提出ROLLER，一种仅用前视声纳实现精确高效三维SLAM的新方法，核心是以主动横滚运动突破二维声呐图像的三维重建限制。
+◆ 提出类似断层扫描的主动横滚重建策略，从二维FLS图像中恢复散射体仰角。
+◆ 利用受控横滚产生互补仰角弧约束，并补偿单次扫描期间的残余车辆运动。
+◆ 基于投影角多样性过滤弱约束体素，提取可配准的伪前视子图以校正漂移。
+◆ 将子图融入位姿图和TSDF地图表示，实现在线三维SLAM与单FLS建图。
+仿真、测试水箱和户外采石场实验表明，ROLLER能有效校正INS漂移，对齐后轨迹误差至多11厘米、绝对误差低于0.6米，支持水下结构安全检测。</td></tr>
+<tr><td>2026-12-06</td><td>EgoMax3D: Evidence-Guided Correction of High-Uncertainty Joints for Egocentric Full-Body 3D Reconstruction<br><a href='http://arxiv.org/pdf/2612.09386'>论文</a></td><td>EgoMax3D面向头戴多视角鱼眼相机的第一视角全身三维重建，旨在解决严重自遮挡、强透视缩短及罕见姿态欠表示等难题。  
+◆提出由粗到细的纠错框架，先回归全身姿态、姿态类别和逐关节不确定性，再集中修正高不确定性关节。  
+◆设计姿态感知重采样以强化罕见姿态学习，并利用流匹配先验和二维关节检测、SLAM重力对齐地面进行证据引导重采样，同时用保持项保护已准确部分。  
+◆构建MaxFullBody真实第一视角数据集，含289万帧、两类头戴设备、十类姿态标签、动捕SMPL-X真值及零地面SLAM。  
+实验表明该方法在MaxFullBody多指标上稳定优于现有方法，并在EMHI上验证了设计有效性。</td></tr>
 <tr><td>2026-12-04</td><td>Benchmarking Radio-Frequency Rendering with Large-Scale Multi-Band Real-World Measurements<br><a href='http://arxiv.org/pdf/2612.08298'>论文</a> | <a href='https://radio-atlas.github.io/benchmark/'>代码</a></td><td>本文针对RF渲染方法因数据集有限、设置异构和指标不一致而难以比较的问题，构建了统一的大规模多频段多模态真实世界基准。
 ◆ 首次将NIST未公开的28.5 GHz采集与60.5 GHz、83.5 GHz数据整合，形成跨频段可复现评测平台。
 ◆ 基准同时提供RF测量、原始RGB图像、LiDAR扫描、接收端位姿和精化三维模型等多模态真实数据。
@@ -3548,11 +3574,16 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
-<tr><td>2026-12-04</td><td>Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection<br><a href='http://arxiv.org/pdf/2612.05684'>论文</a></td><td>Punctum针对AI生成视频检测中稠密读出处理全token网格会混入冗余场景内容、抬高下游成本并稀释判别证据的问题，提出可接入多种预训练图像/视频骨干的选择性token提取与证据适配框架。
+<tr><td>2026-12-07</td><td>Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection<br><a href='http://arxiv.org/pdf/2612.05684'>论文</a></td><td>Punctum针对AI生成视频检测中稠密读出处理全token网格会混入冗余场景内容、抬高下游成本并稀释判别证据的问题，提出可接入多种预训练图像/视频骨干的选择性token提取与证据适配框架。
 ◆设计时空token选择模块，利用相邻时间片局部特征匹配后的大残差定位并优先选取信息量高的token，以缓解空间位移影响。
 ◆设计上下文引导证据适应模块，精炼被选特征并借助全局视频上下文指导其跨编码层融合，从而强化时序线索。
 ◆在融合特征空间中用标注源视频学习视频表示并引入真实参考评分，将相对真实训练表示的局部偏差视为生成证据。
 实验表明Punctum仅用1.4%的token进行下游读出，即可超过全token读出和同预算均匀采样，并在多种预训练视觉编码器上稳定提升检测性能。</td></tr>
+<tr><td>2026-12-07</td><td>Mock Observations: Morphological Analysis of Galactic Bars in IllustrisTNG Simulations<br><a href='http://arxiv.org/pdf/2611.19884'>论文</a></td><td>论文利用IllustrisTNG的TNG100/TNG50生成匹配SDSS观测条件的合成r波段图像，并以统一的源分割、形态分类和等相椭圆拟合流程比较z~0.1星系棒的统计与性质。结果显示SDSS、TNG100、TNG50全局棒分数约为26.68%、24.96%、13.42%，TNG100在约10^10至10^11.2太阳质量与SDSS较一致但更高质量偏高，TNG50多数质量段偏低。
+◆构建了从模拟图像、观测条件匹配到统一形态测量的可比框架，系统比较模拟与SDSS的星系棒。
+◆揭示棒分数差异与核球集中度和盘尺度相关：TNG100高n核球偏少且大质量盘更延展，TNG50高n核球偏多。
+◆量化了棒长定义的系统偏差，发现外椭圆率下降估计R0.85max系统大于椭圆率峰值估计。
+◆强调观测条件、样本选择和棒识别方法对棒分数与棒长推断的影响，并指出SDSS分辨率可能低估棒分数。</td></tr>
 <tr><td>2026-12-02</td><td>MicroGlue: Local Feature Matching and Translation Estimation for Stitching Materials Micrographs<br><a href='http://arxiv.org/pdf/2612.03910'>论文</a></td><td>针对材料显微图像拼接中通用匹配器不适配、重复或弱纹理及光度差异易导致误匹配的问题，论文提出MicroGlue框架，用于相邻图块局部特征匹配与相对平移估计，以支撑大视野拼接和后续三维重建与定量表征。
 ◆ 将SuperPoint特征提取、经监督微调的LightGlue匹配器与位移分箱估计相结合，专门面向以平移为主的材料显微图块配准。
 ◆ 构建由普通COCO图像和材料显微图像生成的平移图像对，并用dark增强引入光度退化、用micro增强模拟显微成像暗角，提升训练数据对真实退化的适应性。
@@ -3628,15 +3659,10 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 通过patch尺度消融及肺、软组织、骨区域评估，验证局部频带功率匹配的有效性。  
 实验表明，在220张测试切片上，LBW-NPS使64×64评估窗内相关局部谱差距较池化频带加权NPS降低31.9%，PSNR无统计显著变化，并在未参与损失的平均NPS频率和GLCM指标上降低均匀软组织误差。  
 因此，其核心贡献是提升区域纹理一致性而不牺牲去噪架构与整体保真度。</td></tr>
-<tr><td>2026-11-15</td><td>Mock Observations: Morphological Analysis of Galactic Bars in IllustrisTNG Simulations<br><a href='http://arxiv.org/pdf/2611.19884'>论文</a></td><td>论文利用IllustrisTNG的TNG100/TNG50生成匹配SDSS观测条件的合成r波段图像，并以统一的源分割、形态分类和等相椭圆拟合流程比较z~0.1星系棒的统计与性质。结果显示SDSS、TNG100、TNG50全局棒分数约为26.68%、24.96%、13.42%，TNG100在约10^10至10^11.2太阳质量与SDSS较一致但更高质量偏高，TNG50多数质量段偏低。
-◆构建了从模拟图像、观测条件匹配到统一形态测量的可比框架，系统比较模拟与SDSS的星系棒。
-◆揭示棒分数差异与核球集中度和盘尺度相关：TNG100高n核球偏少且大质量盘更延展，TNG50高n核球偏多。
-◆量化了棒长定义的系统偏差，发现外椭圆率下降估计R0.85max系统大于椭圆率峰值估计。
-◆强调观测条件、样本选择和棒识别方法对棒分数与棒长推断的影响，并指出SDSS分辨率可能低估棒分数。</td></tr>
-<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>本文验证了在诊断条件脑MRI合成中，联邦学习训练3D条件潜在扩散模型可达到与集中式训练相近的性能。作者在数据保留于各站点的前提下比较联邦与集中训练，并用条件保真度、多样性和真实性三类指标评估生成质量。结果表明联邦训练是开发多站点脑MRI生成模型的可行路径，可在隐私约束下利用多中心数据。
-◆ 将联邦学习用于3D诊断条件潜在扩散模型的脑MRI合成，并证明其性能可与集中式训练相媲美。
-◆ 构建了涵盖条件保真度、分布多样性和真实性的多维评估框架，分别采用分类表现、MultiScale-SSIM和FID衡量生成质量。
-◆ 提出并验证了不共享数据即可开发多站点脑MRI生成模型的可行路线，有助于缓解神经影像数据稀缺和不平衡问题。</td></tr>
+<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>本文验证了在数据保留于各站点的情况下，使用联邦学习训练面向诊断条件脑MRI合成的3D条件潜在扩散模型，其性能可与集中式训练相当。研究采用条件保真度、生成多样性和真实性三类指标，分别评估生成MRI的分类表现、MultiScale-SSIM分布匹配和FID真实性。结果表明，联邦训练是开发多站点脑MRI生成模型的可行路线，可缓解数据共享困难以及数据稀缺和不平衡问题。
+◆ 在联邦学习框架下训练3D条件潜在扩散模型，实现诊断条件脑MRI合成且无需共享原始数据
+◆ 系统比较联邦与集中式训练，并从条件保真度、多样性和真实性三个维度验证两者性能相近
+◆ 证明联邦训练可作为多站点脑MRI生成模型的可行路径，为隐私受限场景下的数据增强和多中心研究提供依据...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-11-05</td><td>USB Gym: A Gymnasium Testbed for Closed-Loop Ultrasound View Matching<br><a href='http://arxiv.org/pdf/2611.08352'>论文</a></td><td>论文提出USB Gym，用于闭环超声视图匹配的标准化测试平台，旨在检验将已发表方法组合成完整引导流程后是否足够有效。  
 ◆ 构建基于公开患者CT及标签驱动纹理网络的超声仿真引擎，统一模拟并评估探头移动到目标视图的闭环引导。  
 ◆ 将引导流程拆分为器官分割器、控制器和奖励三个可替换槽位，在同一60个episode、6名留出患者上公平接入20种已发表方法，仅在可检测更优时替换原方法。  
@@ -13656,12 +13682,18 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='robot-vpr'>Robot VPR (28篇)</h2>
+<h2 id='robot-vpr'>Robot VPR (29篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-06</td><td>Precision-Weighted Visual-Language Reranking for Visual Place Recognition: A Controlled Evaluation<br><a href='http://arxiv.org/pdf/2612.09360'>论文</a></td><td>本文系统评估面向视觉地点识别的精度加权视觉语言重排PWF，核心贡献是提出并受控检验一种无需学习融合网络的源校准自适应加权方法。
+◆提出PWF，从视觉统计不确定性与语言不确定性推导查询特定视觉语言权重，在视觉候选集内重排检索结果。
+◆设计严格受控评估协议，仅在MSLS-val校准后冻结参数，并在MSLS held-out、AmsterTime和Nordland-aligned上跨EigenPlaces与CosPlace骨干验证。
+◆引入语言不确定性LU并检验其与语言排序误差的关系，同时分析候选集正样本数的混杂影响。
+◆使用target-oracle常量权重包络诊断自适应加权收益，发现多数自适应结果可由数据集特定常量权重匹配或接近。
+实验表明PWF仅在部分设置提升检索，不能稳定优于源调常量融合或调优sigmoid门控基线，LU的预测关联也不跨数据集一致，因而未证实不确定性自适应加权具有一致优势。</td></tr>
 <tr><td>2026-11-27</td><td>Localization Is Sufficient for GPS-Denied Aerial Navigation<br><a href='http://arxiv.org/pdf/2611.37888'>论文</a></td><td>论文将无GPS无人机闭环导航形式化为连续POMDP，在未知起点、无预设航线、定位链无惯性里程计且无训练条件下，仅凭序列观测和预获取参考图到达已知目标。
 ◆提出有限样本信念集中界，揭示定位精度由地形显著性与参考图陈旧性之差决定，控制器只能通过选择裕度采样位置影响收敛速率。
 ◆给出匹配下界，证明裕度近均匀时绕行收益受地图决定因子限制、陈旧性主导时绕行完全无效，并指出裕度剧变区间可能受益但现有基准未覆盖。
@@ -13770,12 +13802,11 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 构建EM框架，将建图过程解耦为连续的M步（流形自适应）与概念性的E步（最优锚点选择准则）。
 
 ◆ 在NCLT数据集的100米超稀疏锚点间隔及极端季节变化场景下均实现显著的定位性能提升。</td></tr>
-<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>论文提出一种结合视觉嵌入与前馈三维几何模型的拓扑度量自主车定位框架，通过迭代融合概率VPR与FF3D度量位姿估计实现序列外观定位。  
-◆ 提出自动离线建图工具，建模场景不同区域的拓扑度量位姿与外观交互关系。  
-◆ 设计在线粒子滤波，利用里程计和地点信念选择FF3D推理，将神经度量估计融入概率外观定位。  
-◆ 框架模块化，描述子提取器与FF3D模型均可替换，便于扩展和组合。  
-◆ 序列信念可有效缓解感知歧义下的严重定位失败。  
-在三个公开基准上实验表明，该方法相较现有外观定位方法取得显著提升。</td></tr>
+<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种结合视觉嵌入与前馈三维几何模型的拓扑度量自主车辆定位框架，将概率视觉位置识别与FF3D度量位姿估计在序列图像中迭代融合。该方法兼顾地图紧凑性、外观变化鲁棒性与度量精度，并在三个公开基准上显著优于现有基于外观的方法。
+◆ 设计自动离线建图工具，建模场景不同区域的拓扑-度量位姿与外观交互关系。
+◆ 构建在线粒子滤波，利用里程计和地点信念选择FF3D推理，实现神经度量估计与概率外观定位的融合。
+◆ 保持描述子提取器与FF3D模型可互换的模块化结构，提升框架通用性。
+◆ 利用序列信念缓解感知别名导致的严重定位失败。</td></tr>
 <tr><td>2026-07-27</td><td>SLAM: Structured and Localized Analytic Manifold Adaptation for Forgetting-Immune and Domain-Robust Lifelong VPR<br><a href='http://arxiv.org/pdf/2607.04764'>论文</a></td><td>针对长期VPR中ACIL虽具O(1)无遗忘适应却易受非线性域偏移影响的问题，论文提出ACIL-Domain以锁定自相关状态并构建规范不变特征流形。
 ◆ 提出解耦域对齐D-DA，将潜在特征分离为ACIL-D内的不变语义与可变风格向量，并进行方向投影。
 ◆ 揭示递归ACIL更新与EKF协方差传播的代数同构，建立控制论框架SLAM，实现结构化、局部化流形适应。
@@ -13853,12 +13884,26 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='几何退化与可观测性'>几何退化与可观测性 (19篇)</h2>
+<h2 id='几何退化与可观测性'>几何退化与可观测性 (22篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-07</td><td>FootAnchor: Gait-Grounded Metric Scale Refinement for Online 3D Mesh Recovery<br><a href='http://arxiv.org/pdf/2612.11369'>论文</a> | <a href='https://github.com/AdaptiveMotorControlLab/FootAnchor'>代码</a></td><td>论文针对在线世界坐标人体网格恢复中SLAM尺度初始化固定、早期误差持续的问题，指出支撑相脚跟与前脚短暂静止，可令脚相对相机的预测运动抵消相机位移，从而提供步态尺度参考。
+◆ 提出training-free的FootAnchor模块，将步态静止约束转化为短因果窗口内的闭式尺度估计并在线融合，无需重跑深度或修改历史输出。
+◆ 设计MotionAdapter，利用姿态条件图像特征和紧凑循环部件状态，以恒定内存细化逐帧姿态，获得时序连贯的身体与脚部几何。
+◆ 在EMDB-2上世界坐标关节误差降低31%、轨迹误差降低41%，并在多管线、相机和四足场景中一致增益，完整方法在3DPW、EMDB-1和EMDB-2上优于OnlineHMR。
+实验表明该方案可即插即用地提升在线HMR的度量尺度与轨迹精度。</td></tr>
+<tr><td>2026-12-07</td><td>Position Matters in the Overlap: Analyzing Chunk Alignment for Long RGB Sequences<br><a href='http://arxiv.org/pdf/2612.10353'>论文</a></td><td>论文针对长RGB序列分块重建中重叠对齐决定全局质量的问题，定量分析不同重叠位置诱导的对齐与全重叠对齐的关系。作者发现存在一致的随位置变化残差模式，残差方向在整个重叠区均有信息，而可靠幅度估计集中在内部位置。据此提出BIRD，将重叠分解为逐位置对齐，聚合全重叠方向并从内部位置估计幅度，组合为单个Sim(3)校正以精化全重叠对齐，且无需额外前馈推理。
+◆系统刻画重叠位置对块对齐的影响，揭示位置相关残差规律。
+◆提出方向全重叠聚合、幅度内部估计的BIRD校正机制。
+◆在VGGT-Long和SwiftVGGT上验证，KITTI ATE分别降低18.7%和9.7%，并提升多数据集轨迹精度。</td></tr>
+<tr><td>2026-12-07</td><td>Keep the Geometry, Update the Certificate: Recoverable Free-Space Mapping under Relative Pose Uncertainty<br><a href='http://arxiv.org/pdf/2612.10264'>论文</a></td><td>里程计漂移会偏移已观测障碍的表观位置，使占据空间看似自由并增加碰撞风险，因此建图必须显式处理机器人位姿不确定性。本文提出“保持几何、更新证书”的可恢复自由空间建图思路，保留源关联的自由空间几何，并基于当前帧与各历史源之间的相对位姿不确定性及其位姿估计交叉协方差计算净空证书。
+◆ 避免对历史观测进行逐步递归收缩，减少保守性累积。
+◆ 在定位更新后支持对历史自由空间重新认证，而非仅依赖过去收缩结果。
+◆ 将当前帧与每个历史源直接关联计算证书，并考虑源与当前位姿估计间的交叉协方差。
+仿真和户外轨迹实验表明，该方法比递归收缩认证更多自由空间，与导航规划器集成后能利用更多已认证空间实现安全高效探索。</td></tr>
 <tr><td>2026-12-05</td><td>Diffraction effects in a light-pulse atom interferometer<br><a href='http://arxiv.org/pdf/2612.08786'>论文</a></td><td>论文面向标量场暗能量搜索的原子干涉仪，数值模拟激光经孔径的衍射并评估其对干涉相位的影响。  
 ◆针对远场Fraunhofer和近场Fresnel近似均不适用，提出超越近轴近似的数值衍射计算方法。  
 ◆通过原子轨迹揭示波前像差与非均匀AC Stark频移会引入干涉仪相位系统偏移。  
