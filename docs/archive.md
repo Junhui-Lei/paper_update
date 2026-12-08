@@ -1,32 +1,45 @@
-# 历史论文归档 (2026.12.07)
+# 历史论文归档 (2026.12.08)
 
 > 所有历史论文完整归档，按分类展示
 
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (405篇)</a></li>
+<li><a href='#slam'>SLAM (407篇)</a></li>
 <li><a href='#sfm'>SFM (177篇)</a></li>
 <li><a href='#image-matching'>Image Matching (85篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
 <li><a href='#navigation'>Navigation (210篇)</a></li>
 <li><a href='#motion-planning'>Motion Planning (313篇)</a></li>
-<li><a href='#sensor-calibration'>Sensor Calibration (147篇)</a></li>
+<li><a href='#sensor-calibration'>Sensor Calibration (148篇)</a></li>
 <li><a href='#vlm'>VLM (20篇)</a></li>
 <li><a href='#robot-vlm'>Robot VLM (564篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (72篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (28篇)</a></li>
-<li><a href='#几何退化与可观测性'>几何退化与可观测性 (16篇)</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性 (19篇)</a></li>
 <li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (13篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (405篇)</h2>
+<h2 id='slam'>SLAM (407篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-04</td><td>Benchmarking Radio-Frequency Rendering with Large-Scale Multi-Band Real-World Measurements<br><a href='http://arxiv.org/pdf/2612.08298'>论文</a> | <a href='https://radio-atlas.github.io/benchmark/'>代码</a></td><td>本文针对RF渲染方法因数据集有限、设置异构和指标不一致而难以比较的问题，构建了统一的大规模多频段多模态真实世界基准。
+◆ 首次将NIST未公开的28.5 GHz采集与60.5 GHz、83.5 GHz数据整合，形成跨频段可复现评测平台。
+◆ 基准同时提供RF测量、原始RGB图像、LiDAR扫描、接收端位姿和精化三维模型等多模态真实数据。
+◆ 在统一指标下系统评测物理模型、神经场和Gaussian方法对RSSI等空间频谱与信道属性的预测。
+◆ 揭示场景、采样密度、空间泛化和频率对性能的显著影响，并发现简单最近邻插值在某些情形可优于复杂模型。
+◆ 展示几何感知方法对局部峰值和主到达方向的预测优势，并说明基准可扩展至RF成像、定位、RF-SLAM和感知。
+这些贡献为RF渲染提供了可比较、可扩展的评测基础并指出未来方向。</td></tr>
+<tr><td>2026-12-04</td><td>EventGS-SLAM: Event-Guided RGB-D Gaussian Splatting SLAM under Motion Blur and Low Illumination<br><a href='http://arxiv.org/pdf/2612.06921'>论文</a></td><td>EventGS-SLAM提出事件引导的RGB-D高斯SLAM系统，面向运动模糊与低光照场景联合提升跟踪和建图。
+◆ 采用事件-图像重建网络估计潜在亮度，并将其作为共享结构观测。
+◆ 高斯建图解耦亮度与色度监督，以重建亮度约束渲染亮度、RGB提供色度、深度约束几何。
+◆ 通过事件引导训练基础模型跟踪网络，并用当前高斯子图上的亮度、色度和深度残差精化相机运动。
+◆ 构建增量帧级位姿图融合里程计、多基线约束和跨子图回环，并在轨迹校正后重搜重验回环，再以校正位姿驱动子图内高斯重优化。
+实验表明该方法在运动模糊和低光序列上提升了轨迹精度与稠密重建质量。</td></tr>
 <tr><td>2026-12-03</td><td>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM<br><a href='http://arxiv.org/pdf/2612.06509'>论文</a></td><td>提出OmniSVIn，首个全向水下视觉惯性SLAM系统，面向低能见度、浑浊、颜色失真、动态光照和纹理不足等挑战。
 ◆ 采用双球面模型直接处理双对向鱼眼运动相机原始图像，保留360度覆盖且无需重映射或损失视场。
 ◆ 引入延迟地标晋升与有限地标保留策略，提升不确定水下观测中的地标持续性和系统鲁棒性。
@@ -3535,7 +3548,7 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
-<tr><td>2026-12-03</td><td>Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection<br><a href='http://arxiv.org/pdf/2612.05684'>论文</a></td><td>Punctum针对AI生成视频检测中稠密读出处理全token网格会混入冗余场景内容、抬高下游成本并稀释判别证据的问题，提出可接入多种预训练图像/视频骨干的选择性token提取与证据适配框架。
+<tr><td>2026-12-04</td><td>Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection<br><a href='http://arxiv.org/pdf/2612.05684'>论文</a></td><td>Punctum针对AI生成视频检测中稠密读出处理全token网格会混入冗余场景内容、抬高下游成本并稀释判别证据的问题，提出可接入多种预训练图像/视频骨干的选择性token提取与证据适配框架。
 ◆设计时空token选择模块，利用相邻时间片局部特征匹配后的大残差定位并优先选取信息量高的token，以缓解空间位移影响。
 ◆设计上下文引导证据适应模块，精炼被选特征并借助全局视频上下文指导其跨编码层融合，从而强化时序线索。
 ◆在融合特征空间中用标注源视频学习视频表示并引入真实参考评分，将相对真实训练表示的局部偏差视为生成证据。
@@ -3620,9 +3633,10 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆揭示棒分数差异与核球集中度和盘尺度相关：TNG100高n核球偏少且大质量盘更延展，TNG50高n核球偏多。
 ◆量化了棒长定义的系统偏差，发现外椭圆率下降估计R0.85max系统大于椭圆率峰值估计。
 ◆强调观测条件、样本选择和棒识别方法对棒分数与棒长推断的影响，并指出SDSS分辨率可能低估棒分数。</td></tr>
-<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>该论文研究在数据不便共享的多站点场景下，能否用联邦学习训练3D诊断条件潜在扩散模型来合成脑MRI。作者将数据保留在各站点的联邦训练与集中式训练进行对比，任务为诊断条件脑MRI生成。评估涵盖条件保真度（生成图像用于分类的效果）、多样性（MultiScale-SSIM匹配真实分布）和真实性（Fréchet Inception Distance接近真实图像）。结果显示联邦训练在三项指标上与集中式训练表现相似，表明其是多站点脑MRI生成模型的可行路径。
-◆ 验证了联邦训练3D诊断条件潜在扩散模型可达到与集中式训练相近的脑MRI合成效果。
-◆ 从条件保真度、多样性和真实性三个维度提供了联邦与集中式训练的对比评估证据。</td></tr>
+<tr><td>2026-11-05</td><td>Federated training performs as well as centralized for 3D Latent Diffusion for Diagnosis-Conditioned Brain MRI Synthesis<br><a href='http://arxiv.org/pdf/2611.08771'>论文</a></td><td>本文验证了在诊断条件脑MRI合成中，联邦学习训练3D条件潜在扩散模型可达到与集中式训练相近的性能。作者在数据保留于各站点的前提下比较联邦与集中训练，并用条件保真度、多样性和真实性三类指标评估生成质量。结果表明联邦训练是开发多站点脑MRI生成模型的可行路径，可在隐私约束下利用多中心数据。
+◆ 将联邦学习用于3D诊断条件潜在扩散模型的脑MRI合成，并证明其性能可与集中式训练相媲美。
+◆ 构建了涵盖条件保真度、分布多样性和真实性的多维评估框架，分别采用分类表现、MultiScale-SSIM和FID衡量生成质量。
+◆ 提出并验证了不共享数据即可开发多站点脑MRI生成模型的可行路线，有助于缓解神经影像数据稀缺和不平衡问题。</td></tr>
 <tr><td>2026-11-05</td><td>USB Gym: A Gymnasium Testbed for Closed-Loop Ultrasound View Matching<br><a href='http://arxiv.org/pdf/2611.08352'>论文</a></td><td>论文提出USB Gym，用于闭环超声视图匹配的标准化测试平台，旨在检验将已发表方法组合成完整引导流程后是否足够有效。  
 ◆ 构建基于公开患者CT及标签驱动纹理网络的超声仿真引擎，统一模拟并评估探头移动到目标视图的闭环引导。  
 ◆ 将引导流程拆分为器官分割器、控制器和奖励三个可替换槽位，在同一60个episode、6名留出患者上公平接入20种已发表方法，仅在可检测更优时替换原方法。  
@@ -8909,12 +8923,18 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sensor-calibration'>Sensor Calibration (147篇)</h2>
+<h2 id='sensor-calibration'>Sensor Calibration (148篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-04</td><td>Cross-Calibration of the Effective Area of XRISM Instruments with NuSTAR, NICER, Swift, XMM-Newton, and Chandra Observatories Using PKS 2155-304 and G21.5-0.9<br><a href='http://arxiv.org/pdf/2612.07189'>论文</a></td><td>本文系统开展XRISM仪器有效面积的在轨交叉校准，以PKS 2155-304点源和G21.5-0.9延展源为靶标，并与NuSTAR、NICER、Swift、XMM-Newton和Chandra比较。
+◆ 首次联合点源与延展源，对XRISM有效面积进行多天文台交叉校准。
+◆ 同时完成XRISM内部Xtend与Resolve的本征流量一致性检验，并量化其2.3 keV以上差异约4%和7%、低能可达13%和18%。
+◆ 系统量化XRISM与五大现役X射线台在1至12 keV的流量偏差，并表明其与既往典型交叉校准偏移相当。
+结果显示PKS 2155-304与NICER/NuSTAR在统计误差内一致，与Swift在1-5 keV偏差达31%；G21.5-0.9多数仪器对不一致，仅Xtend-Swift和Resolve-Chandra在3-7 keV一致，与NuSTAR、Swift、Chandra、XMM-Newton偏差分别达12%、8%、6%、19%。
+这些结果为XRISM与其他卫星联合观测、低能校准及数据可信度评估提供了重要依据。</td></tr>
 <tr><td>2026-12-03</td><td>Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints<br><a href='http://arxiv.org/pdf/2612.06487'>论文</a></td><td>论文提出一种面向多指机器人手的关节力矩传感器自主原位校准方法，无需拆卸系统或依赖专用外部测量硬件，仅通过多种构型下的指尖两两接触即可在数分钟内完成整手校准，加入一次外部参考测量后还能恢复正确的度量尺度。
 
 ◆ 利用低维接触力旋量对相关手指关节力矩形成的自一致性约束，在完全不知道力旋量真实值的情况下完成校准。
@@ -13750,22 +13770,22 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 构建EM框架，将建图过程解耦为连续的M步（流形自适应）与概念性的E步（最优锚点选择准则）。
 
 ◆ 在NCLT数据集的100米超稀疏锚点间隔及极端季节变化场景下均实现显著的定位性能提升。</td></tr>
-<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种面向自动驾驶的拓扑度量定位框架，将概率视觉地点识别与前馈神经三维几何模型的度量位姿估计迭代结合，以兼顾地图紧凑性和度量精度。
-◆ 设计自动离线建图工具，建模场景不同区域中拓扑度量位姿与外观的交互关系。
-◆ 构建在线粒子滤波，利用里程计和地点信念选取受控图像集进行FF3D推理，将神经度量估计融入概率外观定位。
-◆ 在三个公开基准上验证，较现有外观定位方法取得显著提升。
-◆ 框架保持模块化，描述子提取器与前馈三维几何模型均可替换。
-◆ 分析表明序列信念能够缓解感知混叠导致的严重定位失败。</td></tr>
+<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>论文提出一种结合视觉嵌入与前馈三维几何模型的拓扑度量自主车定位框架，通过迭代融合概率VPR与FF3D度量位姿估计实现序列外观定位。  
+◆ 提出自动离线建图工具，建模场景不同区域的拓扑度量位姿与外观交互关系。  
+◆ 设计在线粒子滤波，利用里程计和地点信念选择FF3D推理，将神经度量估计融入概率外观定位。  
+◆ 框架模块化，描述子提取器与FF3D模型均可替换，便于扩展和组合。  
+◆ 序列信念可有效缓解感知歧义下的严重定位失败。  
+在三个公开基准上实验表明，该方法相较现有外观定位方法取得显著提升。</td></tr>
 <tr><td>2026-07-27</td><td>SLAM: Structured and Localized Analytic Manifold Adaptation for Forgetting-Immune and Domain-Robust Lifelong VPR<br><a href='http://arxiv.org/pdf/2607.04764'>论文</a></td><td>针对长期VPR中ACIL虽具O(1)无遗忘适应却易受非线性域偏移影响的问题，论文提出ACIL-Domain以锁定自相关状态并构建规范不变特征流形。
 ◆ 提出解耦域对齐D-DA，将潜在特征分离为ACIL-D内的不变语义与可变风格向量，并进行方向投影。
 ◆ 揭示递归ACIL更新与EKF协方差传播的代数同构，建立控制论框架SLAM，实现结构化、局部化流形适应。
 ◆ 融合动态温度缩放GMM隔离拓扑非线性、无迹扰动传播抑制特征变化，并用极小极大H∞准则约束最坏噪声累积。
 在非平稳NCLT数据集上，完整SLAM取得27.7%全类准确率，U+H变体达29.0%，并保证完全遗忘免疫。</td></tr>
-<tr><td>2026-07-15</td><td>Visual Place Recognition Using Rate-Encoded Spiking Neural Networks with Discrete STDP Learning<br><a href='http://arxiv.org/pdf/2607.13584'>论文</a></td><td>本文提出基于PyTorch与snnTorch的离散、张量化STDP-SNN视觉位置识别流水线，并在Nordland 100地点数据集上用15个独立训练网络评估。
-◆ 采用闭式、确定性的张量流水线完成神经元分配，其R@100P显著高于标准argmax方法，并测算了部分增益来自与先前连续时间模型的实现差异。
-◆ 每次查询后执行状态重置，可在不同神经元分配方式下稳定提升R@100P。
-◆ 对连续k帧进行速度补偿滑动窗口聚合，在匀速遍历且k=5时达到R@100P=100.00%，仅增加0.20 ms延迟。
-这些结果表明推理阶段设计决策对STDP-SNN-VPR的召回率-精度平衡具有重要影响，但各机制贡献与实现差异仍需进一步解耦研究。</td></tr>
+<tr><td>2026-07-15</td><td>Visual Place Recognition Using Rate-Encoded Spiking Neural Networks with Discrete STDP Learning<br><a href='http://arxiv.org/pdf/2607.13584'>论文</a></td><td>论文提出一种基于PyTorch与snnTorch的离散、张量原生STDP-SNN视觉位置识别流水线，并在100-place Nordland数据集上用15个独立训练网络评估。研究重点分析神经元分配、状态重置和滑动窗口聚合三项推理阶段设计决策对R@100P的影响。
+◆ 采用闭式、确定性的张量流水线完成神经元分配，其R@100P显著高于标准argmax方法，但部分增益来自与既往连续时间模型的实现差异。
+◆ 每次查询后进行状态重置可在不同神经元分配方式下一致提升R@100P。
+◆ 对连续k帧进行速度补偿滑动窗口聚合，在恒速遍历且k=5时达到100.00%的R@100P，仅增加0.20 ms延迟。
+总体而言，论文揭示了STDP-SNN-VPR推理阶段设计对召回精度的重要影响，但各机制贡献与实现差异仅部分解耦，仍需进一步研究。</td></tr>
 <tr><td>2026-07-07</td><td>From Open Waters to Enclosed Cabins: ProteusVPR for Cross-Scene Visual Place Recognition in Maritime Perception and Cabin Inspection<br><a href='http://arxiv.org/pdf/2606.24234'>论文</a></td><td>论文聚焦海事感知与舱室巡检中开放甲板到封闭舱室的跨场景视觉位置识别难题，提出ProteusVPR。
 ◆ 构建XHZ船载8K全景数据集，覆盖多层舱室、甲板过渡区，并严格分离查询与数据库以支持严谨评测。
 ◆ 提出两阶段检索-精化框架，第一阶段用标准VPR模型初始检索，第二阶段进行几何-视觉联合精化。
@@ -13833,12 +13853,30 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='几何退化与可观测性'>几何退化与可观测性 (16篇)</h2>
+<h2 id='几何退化与可观测性'>几何退化与可观测性 (19篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-05</td><td>Diffraction effects in a light-pulse atom interferometer<br><a href='http://arxiv.org/pdf/2612.08786'>论文</a></td><td>论文面向标量场暗能量搜索的原子干涉仪，数值模拟激光经孔径的衍射并评估其对干涉相位的影响。  
+◆针对远场Fraunhofer和近场Fresnel近似均不适用，提出超越近轴近似的数值衍射计算方法。  
+◆通过原子轨迹揭示波前像差与非均匀AC Stark频移会引入干涉仪相位系统偏移。  
+模拟结果与实验观测效应一致，表明精确建模衍射对原子干涉仪系统误差控制至关重要。  
+该工作为暗能量搜索中的衍射系统效应提供了可验证的建模路径。  
+所提方法和结论也可推广至近表面物理、引力波探测和惯性导航等原子干涉应用。</td></tr>
+<tr><td>2026-12-04</td><td>AnyAmber++: Diffusion Filtering with Recurrent Conditioning for Versatile Anonymous Bearing and Range based Localization<br><a href='http://arxiv.org/pdf/2612.06974'>论文</a></td><td>论文提出AnyAmber++，一个面向无初始位姿的单机器人绝对定位与多机器人相对定位的统一扩散滤波器，融合测距、里程计和可选匿名方位。
+◆ 以条件扩散表示非高斯定位信念，并用循环上下文保留观测窗口外证据，引导位姿从噪声中生成。
+◆ 构建类型化时序图支持跨配置预训练，将位姿估计与匿名方位关联耦合学习。
+◆ 设计几何引导采样，提升位姿估计的空间与时间一致性。
+◆ 在同一框架下统一处理绝对/相对定位及匿名方位关联，降低对先验初始位姿和已知关联的依赖。
+实验表明，每目标场景仅用一条轨迹微调后，其跨任务平均位置与旋转RMSE最低，并支持零样本定位及冻结预训练估计器的闭环目标调节与协同运动。</td></tr>
+<tr><td>2026-12-04</td><td>EventGS-SLAM: Event-Guided RGB-D Gaussian Splatting SLAM under Motion Blur and Low Illumination<br><a href='http://arxiv.org/pdf/2612.06921'>论文</a></td><td>提出EventGS-SLAM，一种事件引导的RGB-D高斯SLAM系统，用于应对运动模糊和低照度下的跟踪与建图退化。
+◆ 设计自适应事件—图像重建网络估计潜在亮度，并将其作为跟踪与建图的共享结构观测。
+◆ 高斯建图解耦亮度与色度监督：重建亮度监督渲染亮度，RGB提供色度，深度约束几何。
+◆ 采用事件引导训练的基础模型跟踪网络，以学习式跨视角预测估计相机运动，并用像素级亮度、色度和深度残差对活动高斯子图细化。
+◆ 构建增量帧级位姿图，融合顺序里程计、多基线约束和跨子图回环，并在轨迹校正后重搜、重验回环候选。
+◆ 校正后的帧位姿驱动各子图内高斯重优化，将轨迹修正传播至局部地图结构而非仅刚性调整子图位置；实验验证其轨迹精度和稠密重建质量优于对比基线。</td></tr>
 <tr><td>2026-12-03</td><td>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM<br><a href='http://arxiv.org/pdf/2612.06509'>论文</a></td><td>本文提出OmniSVIn，据称首个全向水下视觉惯性SLAM系统，面向低能见度、浑浊、色偏、动态光照和纹理不足等挑战。
 ◆采用双球模型直接处理双对置鱼眼动作相机原始图像，保持360度覆盖且无需重映射或视场损失。
 ◆引入延迟地标提升与有限地标保留机制，提升不确定水下观测中的地标持续性和鲁棒性。
@@ -14012,4 +14050,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.07
+> 更新于: 2026.12.08
