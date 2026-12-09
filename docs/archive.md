@@ -1,32 +1,48 @@
-# 历史论文归档 (2026.12.08)
+# 历史论文归档 (2026.12.09)
 
 > 所有历史论文完整归档，按分类展示
 
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (412篇)</a></li>
+<li><a href='#slam'>SLAM (415篇)</a></li>
 <li><a href='#sfm'>SFM (177篇)</a></li>
-<li><a href='#image-matching'>Image Matching (85篇)</a></li>
+<li><a href='#image-matching'>Image Matching (87篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
 <li><a href='#navigation'>Navigation (210篇)</a></li>
 <li><a href='#motion-planning'>Motion Planning (313篇)</a></li>
-<li><a href='#sensor-calibration'>Sensor Calibration (148篇)</a></li>
+<li><a href='#sensor-calibration'>Sensor Calibration (150篇)</a></li>
 <li><a href='#vlm'>VLM (20篇)</a></li>
 <li><a href='#robot-vlm'>Robot VLM (564篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (72篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (29篇)</a></li>
-<li><a href='#几何退化与可观测性'>几何退化与可观测性 (22篇)</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性 (26篇)</a></li>
 <li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (13篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (412篇)</h2>
+<h2 id='slam'>SLAM (415篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-08</td><td>AERIS-SLAM: Active-Emitter Robust Infrared Structural SLAM for Extreme Low-Light Scenes<br><a href='http://arxiv.org/pdf/2612.13533'>论文</a></td><td>本文提出面向极低光场景的稀疏红外深度SLAM系统AERIS-SLAM，针对主动红外双目投影密集点阵导致特征跟踪锁定图案、误判相机无运动的问题。
+◆ 采用形态学开运算抑制红外帧中的投影仪响应，削弱点阵对特征跟踪的干扰。
+◆ 不跟踪投影点阵而跟踪场景边界，使特征运动重新反映相机运动。
+◆ 引入相关残差与方向加权，提升低光红外条件下跟踪的可靠性。
+在六个Vicon参考室内记录上，原始IR上ORB-SLAM3虽能初始化，却在7.9至26.4米路径中检测不到运动，而AERIS-SLAM可逐帧跟踪并保持极小绝对轨迹误差。
+组件测试进一步表明，仅抑制投影图案并不足够，相关残差和方向加权才是可靠跟踪的关键。</td></tr>
+<tr><td>2026-12-08</td><td>Journey Dataset: Connecting Scenes and Motion Along a 400km Walk<br><a href='http://arxiv.org/pdf/2612.12714'>论文</a></td><td>论文针对空间智能对场景与运动多样性、时空规模及观测—运动—场景对齐的综合需求，提出Journey大规模行人数据集。它包含103小时自中心视频、3.7万张高分辨率360度全景和430公里GPS轨迹，覆盖单一路线中城市与自然、道路内外的多样环境。
+◆设计低成本轻量采集装置，实现步行采集并同步获取自中心视频与360度全景。
+◆构建据称首个大规模行人数据集，将自中心视频与同步全景配对，兼具场景运动多样性和数百公里、数十小时时空覆盖。
+◆设计处理管线，通过专用时间同步与空间配准对齐多传感器流，保障观测、运动与场景的时空一致性。
+◆在世界模型长未见轨迹视频生成、长时地形相关SLAM评测和地理定位偏差分析中验证价值，并表明用Journey训练可降低道路与城市偏差。</td></tr>
+<tr><td>2026-12-07</td><td>The Lunar Underground eXplorer (LUX) Mission Concept<br><a href='http://arxiv.org/pdf/2612.11968'>论文</a></td><td>论文针对月球与火星熔岩管洞穴的科学价值、宜居潜力和机器人探索难题，提出LUX任务概念。LUX是一种非污染、推进稳定的悬浮探测器，用于自主行星洞穴探索，并结合地面验证方法形成公里级地下探索任务架构。其核心贡献在于推动洞穴探索从坑口或表面观测走向深入月洞的持续机器人探测，并为未来人类活动提供技术基础。
+◆ 具备三维非结构化环境中的六自由度自主SLAM导航能力。
+◆ 采用自部署光纤波导实现非视距通信与洞外数据传输。
+◆ 利用光学Power-over-Fiber实现持续激光供能。
+LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探索。</td></tr>
 <tr><td>2026-12-07</td><td>FootAnchor: Gait-Grounded Metric Scale Refinement for Online 3D Mesh Recovery<br><a href='http://arxiv.org/pdf/2612.11369'>论文</a> | <a href='https://github.com/AdaptiveMotorControlLab/FootAnchor'>代码</a></td><td>本文针对单目视频在线世界坐标人体网格恢复中SLAM尺度初始化固定、早期误差持续的问题，提出FootAnchor与MotionAdapter。
 ◆利用步态支撑相脚跟和脚前掌短暂静止的特性，构建脚部预测度量运动应抵消相机位移的尺度约束。
 ◆设计免训练FootAnchor模块，在短因果窗口内将约束转化为闭式尺度估计并在线融合，无需重跑深度或修正历史输出。
@@ -3568,12 +3584,20 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='image-matching'>Image Matching (85篇)</h2>
+<h2 id='image-matching'>Image Matching (87篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-08</td><td>Sample&amp;Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions<br><a href='http://arxiv.org/pdf/2612.13496'>论文</a></td><td>本文提出Sample&amp;Fuse，一种单次前馈的渲染增强器，用于提升前馈3D高斯泼溅的新视角渲染细节。其核心洞察是：即使重建不准确，每条目标射线上的高斯合成权重仍定义了候选深度的分布，比单一深度包含更多信息。
+◆利用该逐射线深度分布，在多个深度处采样输入视图，而非依赖图像匹配或单一深度定位。
+◆针对每个目标像素学习如何融合采样颜色与原始渲染，从而避免生成先验可能带来的幻觉。
+在相同渲染上，该方法取得所评估增强器中最高的PSNR。单个网络在一种前馈模型渲染上训练后，无需重训即可改进未见骨干，在六输入视图下平均降低LPIPS 38%，并零样本迁移到新数据集和4K渲染。</td></tr>
+<tr><td>2026-12-08</td><td>CLORB: Augmenting ORB with Self-Generated Global Context<br><a href='http://arxiv.org/pdf/2612.12536'>论文</a></td><td>本文提出CLORB，通过自生成全局上下文增强ORB描述子以提升关键点匹配。方法先用初始ORB匹配连接关键点生成虚拟线对应，再计算CLAD二值描述子并与ORB拼接成增强描述子，从而同时捕获局部与全局信息。实验在HPatches和TUM RGB-D上显示，CLORB能在少量迭代内提升匹配性能并保持实时效率。
+◆ 创新性地从初始匹配自生成线对应，无需外部全局信息即可构造上下文。
+◆ 设计CLAD二值描述子并与ORB拼接，实现局部与全局信息的融合表达。
+◆ 采用增强描述子迭代更新关键点对应，渐进提升匹配且兼顾计算效率。</td></tr>
 <tr><td>2026-12-07</td><td>Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection<br><a href='http://arxiv.org/pdf/2612.05684'>论文</a></td><td>Punctum针对AI生成视频检测中稠密读出处理全token网格会混入冗余场景内容、抬高下游成本并稀释判别证据的问题，提出可接入多种预训练图像/视频骨干的选择性token提取与证据适配框架。
 ◆设计时空token选择模块，利用相邻时间片局部特征匹配后的大残差定位并优先选取信息量高的token，以缓解空间位移影响。
 ◆设计上下文引导证据适应模块，精炼被选特征并借助全局视频上下文指导其跨编码层融合，从而强化时序线索。
@@ -8949,12 +8973,24 @@ CarMaker高保真仿真结果表明,在直道与弯道多种超车场景下,相�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='sensor-calibration'>Sensor Calibration (148篇)</h2>
+<h2 id='sensor-calibration'>Sensor Calibration (150篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-08</td><td>Spatiotemporal Synchronisation of an Onboard Multisensor System for Railway Perception and Mapping<br><a href='http://arxiv.org/pdf/2612.12579'>论文</a></td><td>本文提出面向铁路感知与建图的机车载多传感器系统，将相机、LiDAR、惯导与导航数据按时间戳关联并统一到Livox Avia坐标系。
+◆ 利用PTP将相机和LiDAR时钟同步至GNSS时间基准，并将独立计时的导航单元时间戳转换为UTC以实现数据关联。
+◆ 采用机械臂棋盘格标定相机内参、扫描匹配对齐双LiDAR，并以标准轨距约束LiDAR-相机初始外参。
+◆ 提出仅165万参数的LightCalibNet，通过多尺度跨模态匹配与置信加权几何优化精化外参。
+◆ 在KITTI和OSDaR23上验证大初始扰动下的鲁棒性，三轴平均绝对平移误差分别为0.57 cm和1.72 cm，三相对欧拉角平均绝对误差为0.04°和0.09°。
+◆ 在重载机车约15 km现场试验中实现毫秒级时间同步，并重建铁路走廊稠密彩色点云地图。</td></tr>
+<tr><td>2026-12-07</td><td>One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens<br><a href='http://arxiv.org/pdf/2612.12068'>论文</a> | <a href='https://rvp-group.github.io/one-vio/'>代码</a></td><td>One-VIO提出了一种无需相机内参和相机-IMU外参初始标定的学习式视觉惯性里程计，可在任意镜头下在线估计内外参并稳定运行。  
+◆ 采用统一相机模型直接跟踪未校正图像，覆盖超过180度视场，突破传统针孔假设。  
+◆ 从一万多组真实镜头标定中学习镜头先验，缓解焦距与畸变之间的歧义。  
+◆ 利用相机与IMU旋转相同角度的特性，在相机-IMU旋转未知时先用陀螺仪约束焦距。  
+◆ 设计惯性后端从单位初值估计相机-IMU旋转、杆臂和时间偏移。  
+实验表明，有官方标定时其精度在多数数据集上媲美最佳系统且失败序列更少；无标定时可跟踪两倍以上保留序列，精度仍具竞争力。</td></tr>
 <tr><td>2026-12-04</td><td>Cross-Calibration of the Effective Area of XRISM Instruments with NuSTAR, NICER, Swift, XMM-Newton, and Chandra Observatories Using PKS 2155-304 and G21.5-0.9<br><a href='http://arxiv.org/pdf/2612.07189'>论文</a></td><td>本文系统开展XRISM仪器有效面积的在轨交叉校准，以PKS 2155-304点源和G21.5-0.9延展源为靶标，并与NuSTAR、NICER、Swift、XMM-Newton和Chandra比较。
 ◆ 首次联合点源与延展源，对XRISM有效面积进行多天文台交叉校准。
 ◆ 同时完成XRISM内部Xtend与Resolve的本征流量一致性检验，并量化其2.3 keV以上差异约4%和7%、低能可达13%和18%。
@@ -13774,12 +13810,11 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出Springfield-Event-VPR数据集，包含3.7km步行路线、三种相机朝向，总计11.1km，用于挑战多视角定位。
 ◆ 在三个事件定位数据集上取得平均82% Recall@1，领先次优事件方法20个召回点，并优于帧式VPR直接用于事件帧8至26个召回点；在新数据集上领先最强基线9个召回点。
 代码已开源。</td></tr>
-<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>本文提出 HuMemSLAM，将受人类记忆与感知启发的语义地点识别方法 HuMem-VPR 集成到 ORB-SLAM3，以增强视觉 SLAM 在感知歧义和感知变化下的鲁棒性。
-◆ 提出 HuMem-VPR，利用自下而上感知证据与自上而下上下文推理的双向关系，实现高层地点理解。
-◆ 将 HuMem-VPR 与 ORB-SLAM3 结合为 HuMemSLAM，面向实时部署同时追求高检索精度和低延迟。
-◆ 在真实图像基准上取得最高聚合检索精度，在 CARLA 基准上保持竞争力，延迟约为所评估 SOTA VPR 方法的二到三分之一。
-◆ 在多个数据集族和在线实验中，HuMemSLAM 较 ORB-SLAM3 原生检索显著提升 integrated Recall@1，并减少提交给几何后端的候选提议。
-总体而言，该方法在鲁棒性、精度与效率之间取得了良好平衡。</td></tr>
+<tr><td>2026-09-15</td><td>HuMemSLAM: Efficient Human-Inspired Semantic Place Recognition for Robust Visual SLAM<br><a href='http://arxiv.org/pdf/2609.17168'>论文</a></td><td>论文针对视觉SLAM在感知混叠与感知变化下地点识别不可靠、且实时部署需兼顾高精度与低延迟的问题，提出受人类记忆与感知启发的语义地点识别及SLAM集成方案。
+◆ 提出HuMem-VPR，利用自底向上感知证据与自顶向下上下文推理的双向关系，实现高层地点理解并提升检索鲁棒性。
+◆ 将HuMem-VPR与ORB-SLAM3集成形成HuMemSLAM，以改进原生地点检索并减少提交给几何后端的候选。
+实验表明，HuMem-VPR在真实图像基准取得最高聚合检索精度，在CARLA基准保持竞争性，且延迟较评估的先进VPR方法低约2至3倍。
+在多数据集族和在线实验中，HuMemSLAM显著提升集成Recall@1，同时降低几何后端负担。</td></tr>
 <tr><td>2026-09-05</td><td>From Multi-Fisheye Sensing to Panoramic Perception: A Parallax-Aware Onboard Platform for Ultra-Low-Altitude UAVs<br><a href='http://arxiv.org/pdf/2609.02319'>论文</a> | <a href='https://github.com/DUNDAI1998/parallax-aware-uav-panorama.git'>代码</a></td><td>该论文针对超低空无人机在复杂近场环境下的全景感知需求,提出了一套从多鱼眼采集到视差感知全景重建的端到端机载平台,集成定制碳纤维机身、四个同步鱼眼相机、NVIDIA Jetson Orin NX 计算单元以及 GNSS 接收器,可在板上将四路鱼眼流融合为统一的 1280×640 等距柱状全景(ERP)接口。其核心方法是一种视差感知的全景生成流水线,为每个重叠区按内容自适应地选择投影深度,并结合受控拼接缝与光度融合,在精度与部署两个层面提供差异化配置。在基于 18 组野外序列、超过五万组四视图样本的评测中,精度配置相较固定深度将远场 P90 特征错位降低 41.6%,部署配置在 20 Hz 节奏下以 13.29 W 平均功耗稳定运行于 19.99 fps,八扇区 ERP 采样下白天视觉位置识别 Recall@5 达 90.8%。
 
 主要创新点如下:
@@ -13802,11 +13837,12 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 构建EM框架，将建图过程解耦为连续的M步（流形自适应）与概念性的E步（最优锚点选择准则）。
 
 ◆ 在NCLT数据集的100米超稀疏锚点间隔及极端季节变化场景下均实现显著的定位性能提升。</td></tr>
-<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>本文提出一种结合视觉嵌入与前馈三维几何模型的拓扑度量自主车辆定位框架，将概率视觉位置识别与FF3D度量位姿估计在序列图像中迭代融合。该方法兼顾地图紧凑性、外观变化鲁棒性与度量精度，并在三个公开基准上显著优于现有基于外观的方法。
-◆ 设计自动离线建图工具，建模场景不同区域的拓扑-度量位姿与外观交互关系。
-◆ 构建在线粒子滤波，利用里程计和地点信念选择FF3D推理，实现神经度量估计与概率外观定位的融合。
-◆ 保持描述子提取器与FF3D模型可互换的模块化结构，提升框架通用性。
-◆ 利用序列信念缓解感知别名导致的严重定位失败。</td></tr>
+<tr><td>2026-08-06</td><td>Topometric Autonomous Vehicle Localization by Combining Visual Embeddings and Feed-Forward 3D Models<br><a href='http://arxiv.org/pdf/2608.06021'>论文</a></td><td>论文提出一种拓扑度量自主车辆定位框架，将概率视觉地点识别与馈前神经三维几何模型的度量位姿估计在受控图像序列中迭代结合，以兼顾地图紧凑性、外观鲁棒性和度量精度。
+◆设计自动离线建图工具，学习并建模场景不同区域中拓扑位姿与外观之间的交互关系。
+◆构建在线粒子滤波，利用里程计和地点信念选择FF3D推理图像集，从而把神经度量估计融入概率外观定位。
+◆保持描述子提取器与FF3D模型可互换的模块化设计，增强框架通用性。
+在三个公开基准上，该方法相较现有外观定位方法取得显著提升。
+进一步分析表明，顺序信念传播能有效缓解感知混叠导致的严重定位失败。</td></tr>
 <tr><td>2026-07-27</td><td>SLAM: Structured and Localized Analytic Manifold Adaptation for Forgetting-Immune and Domain-Robust Lifelong VPR<br><a href='http://arxiv.org/pdf/2607.04764'>论文</a></td><td>针对长期VPR中ACIL虽具O(1)无遗忘适应却易受非线性域偏移影响的问题，论文提出ACIL-Domain以锁定自相关状态并构建规范不变特征流形。
 ◆ 提出解耦域对齐D-DA，将潜在特征分离为ACIL-D内的不变语义与可变风格向量，并进行方向投影。
 ◆ 揭示递归ACIL更新与EKF协方差传播的代数同构，建立控制论框架SLAM，实现结构化、局部化流形适应。
@@ -13884,12 +13920,35 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='几何退化与可观测性'>几何退化与可观测性 (22篇)</h2>
+<h2 id='几何退化与可观测性'>几何退化与可观测性 (26篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-08</td><td>Journey Dataset: Connecting Scenes and Motion Along a 400km Walk<br><a href='http://arxiv.org/pdf/2612.12714'>论文</a></td><td>论文提出Journey数据集，面向移动观察者的空间智能，旨在同时满足场景与运动多样性、长时空覆盖和时空对齐三项关键需求。  
+◆ 构建了据称首个大规模行人数据集，将自我中心视频与同步采集的360度全景配对，覆盖103小时视频、3.7万张高分辨率全景和430公里GPS轨迹。  
+◆ 采用低成本轻量采集装备，在单一多样路线上覆盖城市与自然、道路与非道路环境，支持泛化与长程学习测试。  
+◆ 设计处理管线，通过专门的时间同步和空间配准对齐多传感器数据流。  
+◆ 在世界模型、SLAM评估和地理定位评估中验证价值，可生成真实地点长未见轨迹视频、评估长时与地形相关SLAM性能，并暴露及缓解道路和城市偏差。  
+◆ 将发布匿名化数据与代码，推动移动观察者空间智能研究。</td></tr>
+<tr><td>2026-12-08</td><td>Spatiotemporal Synchronisation of an Onboard Multisensor System for Railway Perception and Mapping<br><a href='http://arxiv.org/pdf/2612.12579'>论文</a></td><td>本文提出一套机车载相机、LiDAR、惯导与导航多传感器系统，通过时间戳关联并统一注册到Livox Avia LiDAR坐标系，用于铁路感知与建图。
+◆ 采用PTP将相机和LiDAR时钟同步至GNSS时间基准，并将独立计时的导航单元时间戳转换为UTC，实现跨源数据精确关联。
+◆ 设计机械臂棋盘格相机内参标定、双LiDAR扫描匹配对齐，并利用标准轨距约束初始LiDAR-相机外参。
+◆ 提出仅1.65百万参数的LightCalibNet，以多尺度跨模态匹配和置信加权几何优化精化外参。
+◆ 在KITTI和OSDaR23上验证，初始扰动达每平移分量0.5米、每旋转矢量分量5度时，三轴平均绝对平移误差分别为0.57和1.72厘米，欧拉角误差为0.04和0.09度。
+重载机车约15公里现场试验中，相机/LiDAR与Avia惯导的95分位时间戳差低于2.4毫秒，相机-LiDAR为43.3至47.8毫秒，并重建铁路走廊密集彩色点云地图。</td></tr>
+<tr><td>2026-12-08</td><td>MotionAlign: Motion-Guided Spatial Alignment for Human--Robot Calibration<br><a href='http://arxiv.org/pdf/2612.12243'>论文</a></td><td>MotionAlign提出一种无需标记和先验、仅利用头显与机器人板载RGB-D及里程计的运动引导人机自动空间对齐框架，应对异构视角、几何退化、关联歧义与独立漂移。  
+◆ 不依赖机器人检测器或外观模型，通过将匿名运动物体的观测运动与机器人里程计匹配来识别机器人，并联合估计数据关联和帧间变换。  
+◆ 建立解析可观测性刻画，揭示轨迹离散度、偏航不确定性与旋转歧义之间的关系，从而融合里程计约束和几何约束。  
+◆ 设计多假设估计器，融合运动、几何和可见性证据以解决竞争对齐，并实现置信感知的承诺与恢复。  
+◆ 在真实步行中取得0.10米中位和0.20米90分位叠加误差，相较一次性AprilTag对齐加里程计分别降低75%和89%。  
+◆ 在含合成竞争运动体的重放测试中，机器人在可见时消除错误初始承诺，并在间歇可见条件下从错误承诺中恢复。</td></tr>
+<tr><td>2026-12-07</td><td>From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots<br><a href='http://arxiv.org/pdf/2612.11650'>论文</a></td><td>本文提出SANA-map，一种面向农业机器人的实时开放词汇语义建图系统，可从RGB-D观测、机器人位姿和用户指定语义类别构建多通道BEV地图。  
+◆将开放词汇实例掩码与深度信息融合，反投影为语义点云并体素化后坍缩为度量BEV表示，实现可重配置的植物级语义地图。  
+◆提出视觉接地代理提示策略，在直接作物提示失效时恢复可用作物信号，避免农场或作物特定检测器重训练。  
+◆在室内20株测试床和南非浆果农场验证，完整流程达13.7 Hz和20.9 Hz，YOLOE达30.3 fps，并给出地图导出频率与吞吐量权衡。  
+在成功恢复行条件下，室内行距MAE为0.062 m、室外床内间距MAE为0.134 m，同时揭示里程计漂移会直接导致全局行畸变。</td></tr>
 <tr><td>2026-12-07</td><td>FootAnchor: Gait-Grounded Metric Scale Refinement for Online 3D Mesh Recovery<br><a href='http://arxiv.org/pdf/2612.11369'>论文</a> | <a href='https://github.com/AdaptiveMotorControlLab/FootAnchor'>代码</a></td><td>论文针对在线世界坐标人体网格恢复中SLAM尺度初始化固定、早期误差持续的问题，指出支撑相脚跟与前脚短暂静止，可令脚相对相机的预测运动抵消相机位移，从而提供步态尺度参考。
 ◆ 提出training-free的FootAnchor模块，将步态静止约束转化为短因果窗口内的闭式尺度估计并在线融合，无需重跑深度或修改历史输出。
 ◆ 设计MotionAdapter，利用姿态条件图像特征和紧凑循环部件状态，以恒定内存细化逐帧姿态，获得时序连贯的身体与脚部几何。
@@ -14095,4 +14154,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.08
+> 更新于: 2026.12.09
