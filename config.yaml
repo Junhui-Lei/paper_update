@@ -29,13 +29,6 @@ keywords:
             OR all:"LiDAR-inertial-visual odometry" OR all:"LiDAR-inertial-visual SLAM"
             OR (all:LiDAR AND ((all:inertial OR all:IMU) AND (all:odometry OR all:SLAM)
             OR all:LIO OR all:LIVO)))
-    "Image Matching":
-        filters: ["Image Matching", "Keypoint Matching",
-                  "Line Segment Detection", "Local Feature Matching"]
-    "Robot VPR":
-        query: '(all:VPR OR all:"Visual Place Recognition" OR all:"Visual Place Retrieval") AND (all:robot OR all:robots OR all:robotic OR all:robotics)'
-    "Sensor Calibration":
-        filters: ["Sensor Calibration", "Camera Calibration", "IMU Calibration", "LiDAR Calibration", "Extrinsic Calibration", "Hand-Eye Calibration", "Intrinsic Calibration"]
     "几何退化与可观测性":
         query: >-
             (all:degeneracy OR all:degenerate OR all:observability

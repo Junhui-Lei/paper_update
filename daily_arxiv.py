@@ -619,7 +619,6 @@ def json_to_md(filename, md_filename,
                 if data[keyword]:
                     kw_slug = re.sub(r'\W+', '-', keyword.lower())
                     f.write(f"<li><a href='#{kw_slug}'>{keyword}</a></li>\n")
-            f.write("<li><a href='#archive'>归档</a></li>\n")
             f.write("</ol>\n</details>\n\n")
         
         # 5. 添加各个主题部分
@@ -687,7 +686,8 @@ def json_to_md(filename, md_filename,
         
         # 7. 添加归档链接（归档内容在独立页面）
         f.write("<h2 id='archive'>归档</h2>\n\n")
-        f.write("> [点击查看所有历史论文归档](./docs/archive.md)\n\n")
+        archive_link = "./archive.md" if to_web else "./docs/archive.md"
+        f.write(f"> [点击查看所有历史论文归档]({archive_link})\n\n")
 
         # 8. 添加页脚
         f.write("---\n")
