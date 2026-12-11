@@ -19,15 +19,10 @@ logging.basicConfig(format='[%(asctime)s %(levelname)s] %(message)s',
 base_url = "https://arxiv.paperswithcode.com/api/v0/papers/"
 arxiv_url = "http://arxiv.org/"
 
-def get_env(name: str, default: str = "") -> str:
-    value = os.environ.get(name, "").strip()
-    return value or default
-
-# Anthropic Messages 兼容 API 配置
-ANTHROPIC_API_KEY = get_env("ANTHROPIC_AUTH_TOKEN")
-ANTHROPIC_BASE_URL = get_env("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
-ANTHROPIC_MODEL = get_env("ANTHROPIC_MODEL", "minimax-m3")
-ANTHROPIC_API_URL = f"{ANTHROPIC_BASE_URL}/v1/messages"
+# DeepSeek 的 Anthropic Messages 兼容接口
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
+DEEPSEEK_API_URL = "https://api.deepseek.com/anthropic/v1/messages"
+DEEPSEEK_MODEL = "deepseek-flash"
 
 # 全局过滤日期 - 修改这里调整过滤条件
 MIN_DATE = datetime.date(2026, 5, 1)
@@ -133,8 +128,8 @@ def get_paper_summary(title: str, abstract: str) -> str:
     WAIT_TIMES = [1, 2, 3]  # 重试等待时间
 
     # 1. 检查API密钥是否有效
-    if not ANTHROPIC_API_KEY:
-        logging.warning("Anthropic API密钥未配置")
+    if not DEEPSEEK_API_KEY:
+        logging.warning("DEEPSEEK_API_KEY 未配置")
         return generate_fallback_summary(title, abstract)
 
     # 2. 构建提示词
@@ -151,20 +146,21 @@ def get_paper_summary(title: str, abstract: str) -> str:
     )
 
     # 3. 带重试机制的API请求
-    logging.info(f"调用 Messages API: {ANTHROPIC_API_URL}, model: {ANTHROPIC_MODEL}")
+    logging.info(f"调用 DeepSeek API: {DEEPSEEK_API_URL}, model: {DEEPSEEK_MODEL}")
     for attempt in range(MAX_RETRIES):
         try:
-            logging.info(f"Messages API 请求中 (尝试 {attempt+1}/{MAX_RETRIES})")
+            logging.info(f"DeepSeek API 请求中 (尝试 {attempt+1}/{MAX_RETRIES})")
             response = requests.post(
-                ANTHROPIC_API_URL,
+                DEEPSEEK_API_URL,
                 headers={
-                    "x-api-key": ANTHROPIC_API_KEY,
+                    "x-api-key": DEEPSEEK_API_KEY,
                     "anthropic-version": "2023-06-01",
                     "Content-Type": "application/json"
                 },
                 json={
-                    "model": ANTHROPIC_MODEL,
+                    "model": DEEPSEEK_MODEL,
                     "max_tokens": 2000,
+                    "thinking": {"type": "disabled"},
                     "messages": [{"role": "user", "content": prompt}]
                 },
                 timeout=120
@@ -172,32 +168,32 @@ def get_paper_summary(title: str, abstract: str) -> str:
 
             # 4. 检查响应状态
             if response.status_code != 200:
-                logging.warning(f"Anthropic API响应错误: {response.status_code} {response.text}")
+                logging.warning(f"DeepSeek API响应错误: {response.status_code} {response.text}")
                 continue
 
             # 5. 解析API响应
             data = response.json()
-            logging.info(f"Messages API 响应: {str(data)[:500]}")
+            logging.info(f"DeepSeek API 响应: {str(data)[:500]}")
             content = data.get("content", [])
             if not content:
-                logging.warning(f"Anthropic API返回空内容, 完整响应: {data}")
+                logging.warning(f"DeepSeek API返回空内容, 完整响应: {data}")
                 continue
 
             text = next((c.get("text", "") for c in content if c.get("type") == "text"), "").strip()
             if not text:
-                logging.warning(f"Anthropic API text字段为空, content: {content}")
+                logging.warning(f"DeepSeek API text字段为空, content: {content}")
                 continue
             text = re.sub(r"\*\*|\#\#\#|\`", "", text)
             return text
 
         except requests.Timeout:
-            logging.warning(f"Anthropic API超时 (尝试 {attempt+1}/{MAX_RETRIES})")
+            logging.warning(f"DeepSeek API超时 (尝试 {attempt+1}/{MAX_RETRIES})")
             time.sleep(WAIT_TIMES[attempt])
         except Exception as e:
-            logging.error(f"Anthropic API错误: {type(e).__name__}: {str(e)}")
+            logging.error(f"DeepSeek API错误: {type(e).__name__}: {str(e)}")
 
     # 6. 所有重试失败后生成备用摘要
-    logging.error(f"Messages API 所有重试均失败，使用备用摘要: {title}")
+    logging.error(f"DeepSeek API 所有重试均失败，使用备用摘要: {title}")
     return generate_fallback_summary(title, abstract)
 
 def generate_fallback_summary(title: str, abstract: str) -> str:
@@ -829,8 +825,8 @@ def fetch_github_repos(org: str) -> list:
 
 
 def get_repo_chinese_desc(name: str, desc: str) -> str:
-    """用 Claude 生成50字中文功能介绍"""
-    if not ANTHROPIC_API_KEY or not desc:
+    """用 DeepSeek 生成50字中文功能介绍"""
+    if not DEEPSEEK_API_KEY or not desc:
         return desc[:50] if desc else name
 
     prompt = (
@@ -840,15 +836,16 @@ def get_repo_chinese_desc(name: str, desc: str) -> str:
     )
     try:
         resp = requests.post(
-            ANTHROPIC_API_URL,
+            DEEPSEEK_API_URL,
             headers={
-                "x-api-key": ANTHROPIC_API_KEY,
+                "x-api-key": DEEPSEEK_API_KEY,
                 "anthropic-version": "2023-06-01",
                 "Content-Type": "application/json"
             },
             json={
-                "model": ANTHROPIC_MODEL,
+                "model": DEEPSEEK_MODEL,
                 "max_tokens": 200,
+                "thinking": {"type": "disabled"},
                 "messages": [{"role": "user", "content": prompt}]
             },
             timeout=30
