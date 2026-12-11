@@ -1,11 +1,11 @@
-# 历史论文归档 (2026.12.11)
+# 历史论文归档 (2026.12.12)
 
 > 所有历史论文完整归档，按分类展示
 
 <details>
 <summary>分类目录</summary>
 <ol>
-<li><a href='#slam'>SLAM (420篇)</a></li>
+<li><a href='#slam'>SLAM (429篇)</a></li>
 <li><a href='#sfm'>SFM (177篇)</a></li>
 <li><a href='#image-matching'>Image Matching (89篇)</a></li>
 <li><a href='#obstacle-avoidance'>Obstacle Avoidance (192篇)</a></li>
@@ -16,12 +16,15 @@
 <li><a href='#robot-vlm'>Robot VLM (564篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (72篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (29篇)</a></li>
-<li><a href='#几何退化与可观测性'>几何退化与可观测性 (28篇)</a></li>
-<li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (14篇)</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性 (41篇)</a></li>
+<li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (15篇)</a></li>
+<li><a href='#滤波一致性与过度自信'>滤波一致性与过度自信 (11篇)</a></li>
+<li><a href='#vln'>VLN (15篇)</a></li>
+<li><a href='#空间智能'>空间智能 (15篇)</a></li>
 </ol>
 </details>
 
-<h2 id='slam'>SLAM (420篇)</h2>
+<h2 id='slam'>SLAM (429篇)</h2>
 
 <div class="table-container">
 <table>
@@ -96,6 +99,8 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 ◆ 基于投影角多样性过滤弱约束体素，提取可配准的伪前视子图以校正漂移。
 ◆ 将子图融入位姿图和TSDF地图表示，实现在线三维SLAM与单FLS建图。
 仿真、测试水箱和户外采石场实验表明，ROLLER能有效校正INS漂移，对齐后轨迹误差至多11厘米、绝对误差低于0.6米，支持水下结构安全检测。</td></tr>
+<tr><td>2026-12-06</td><td>MVSim-SLAM-Bench: A Simulated LiDAR, Visual and Inertial Benchmark with Exact Trajectory and Map Ground Truth<br><a href='http://arxiv.org/pdf/2611.35334'>论文</a> | <a href='https://github.com/MOLAorg/mvsim_lio_benchmark'>代码</a></td><td>英文摘要节选：Real-world benchmarks for LiDAR-inertial odometry (LIO) score estimators against a reference that is itself an estimate, so centimeter-level discrepancies cannot be attributed to the method,…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-05</td><td>LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization<br><a href='http://arxiv.org/pdf/2612.08793'>论文</a></td><td>英文摘要节选：We propose a synergistic lidar-visual-inertial state estimation system, LIVIO, which achieves high-accuracy and robust localization results. LIVIO is composed of two sub-systems: a lidar-inertial system…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-04</td><td>Benchmarking Radio-Frequency Rendering with Large-Scale Multi-Band Real-World Measurements<br><a href='http://arxiv.org/pdf/2612.08298'>论文</a> | <a href='https://radio-atlas.github.io/benchmark/'>代码</a></td><td>本文针对RF渲染方法因数据集有限、设置异构和指标不一致而难以比较的问题，构建了统一的大规模多频段多模态真实世界基准。
 ◆ 首次将NIST未公开的28.5 GHz采集与60.5 GHz、83.5 GHz数据整合，形成跨频段可复现评测平台。
 ◆ 基准同时提供RF测量、原始RGB图像、LiDAR扫描、接收端位姿和精化三维模型等多模态真实数据。
@@ -125,12 +130,12 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 ◆ 对Image-to-Points（I2P）和Local-to-World（L2W）模块进行最小必要升级，支持快速锚点初始化以及在线跟踪与建图。
 ◆ 在统一Transformer骨干上采用模块特定适配，将局部重建与全局细化无缝耦合为完整流程。
 实验表明，SLAM3R-V2在多种数据集上的相机跟踪精度和场景重建质量均优于现有稠密SLAM方法。</td></tr>
-<tr><td>2026-12-03</td><td>UC-SLAM: A Multimodal SLAM Framework Integrating 4-D Millimeter-Wave Radar and LiDAR for Adverse Weather and Complex Road Conditions<br><a href='http://arxiv.org/pdf/2612.05393'>论文</a></td><td>本文提出环境自适应的多模态SLAM框架UC-SLAM，融合4D毫米波雷达与LiDAR，以应对复合恶劣天气、低照度和复杂路面造成的几何、视觉与惯性退化。
-◆提出统一雪干扰抑制策略USP，以距离一致的静态雷达支持优先否决多普勒运动与自由空间/隔离拒绝，并通过帧级保护调节雷达点集。
-◆提出仅残差雷达平面细化RAPR，将雷达支持与LiDAR平面法线融合用于位姿残差评估，同时在持久地图中保留LiDAR平面参数。
-◆提出天气自适应雷达加权WARW，依据静态回波比例构造自质量因子缩放雷达残差，在静态支持不足时将其影响降至数值下限。
-◆利用视觉语言模型根据RGB图像选择场景相关传感器设置。
-在14个DIDLM序列和6个NTU4DRadLM常规序列上验证，DIDLM平均平移ATE RMSE为7.86 m，优于Fast-LiVO2的9.32 m，并生成更清晰的雨天地图。</td></tr>
+<tr><td>2026-12-03</td><td>UC-SLAM: A Multimodal SLAM Framework Integrating 4-D Millimeter-Wave Radar and LiDAR for Adverse Weather and Complex Road Conditions<br><a href='http://arxiv.org/pdf/2612.05393'>论文</a></td><td>本文提出UC-SLAM，一种面向复合恶劣天气、低照度和路面冲击的环境自适应多传感器SLAM框架，通过雷达与LiDAR可靠性协同提升定位建图鲁棒性。
+◆提出统一雪剔除策略USP，将距离一致的静态雷达支持设为最高优先否决权，并结合帧级保护调节点集。
+◆提出仅残差雷达平面细化RAPR，融合雷达支持与LiDAR平面法向评估位姿残差，同时在持久地图中保留LiDAR平面参数。
+◆提出天气自适应雷达加权WARW，用静态回波比自质量因子缩放雷达残差，静态支持不足时降至数值下限。
+◆引入视觉语言模型VLM，根据RGB图像选择场景相关传感器设置。
+实验在14个DIDLM序列和6个NTU4DRadLM常规序列验证，DIDLM平均平移ATE RMSE为7.86m，优于Fast-LiVO2的9.32m，并生成更清晰雨景地图。</td></tr>
 <tr><td>2026-12-03</td><td>CoKIO: Command-Conditioned Kinematic-Inertial Odometry with Visual Fusion for Quadruped Robots<br><a href='http://arxiv.org/pdf/2612.04854'>论文</a></td><td>论文提出CoKIO，一种面向四足机器人的命令条件化运动学-惯性里程计框架，并支持与视觉融合。针对接触不可靠和视觉退化，它把标称运动与学习到的残差修正显式结合，以兼顾命令先验和执行偏差。方法上用命令积分提供平移先验、陀螺积分提供旋转先验，并用循环网络基于关节观测和运动历史递归输出6DoF轨迹修正。
 ◆创新点一：将运动命令先验与本体反馈驱动的残差学习结合，提升四足机器人KIO在复杂接触下的鲁棒性。
 ◆创新点二：把CoKIO的相对平移和旋转估计构造为视觉光束法平差中的运动因子，为单目视觉锚定尺度并提供互补约束。
@@ -152,6 +157,7 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 该框架充分挖掘陀螺仪旋转信息与视觉观测的互补性，提升模糊和高角运动场景下的特征对应与几何学习能力。
 在UZH-FPV和VCU-RVI Motion上，相比最强基线平均ATE和ARE分别降低15.5%和23.3%；在VCU-RVI Motion上相比KLT分别降低39.2%和23.1%。
 自采GoPro序列实验进一步验证了陀螺仪辅助对应预测与旋转约束学习的互补贡献，尤其在高角运动下有效。</td></tr>
+<tr><td>2026-12-02</td><td>DALIO: Degeneracy-Aware, Efficient LiDAR-Inertial Odometry with Adaptive Multi-Resolution Mapping<br><a href='http://arxiv.org/pdf/2611.40511'>论文</a></td><td>DALIO提出一种退化感知且高效的多分辨率LiDAR-惯性里程计框架，旨在复杂环境中实现鲁棒定位并显著降低计算复杂度。◆ 引入退化感知批选择模块，根据实时环境约束评估动态调整扫描配准所用点数，体现“按需计算”思想。◆ 设计退化抑制方法，过滤弱约束方向测量影响，避免退化模式噪声污染状态更新并提升估计稳定性。◆ 提出MultiMap自适应多分辨率建图策略，在保留关键原始点数据的同时选择性细化地图分辨率，降低内存并兼顾大小尺度定位。在公开数据集、多种无人机平台和资源受限嵌入式系统上的实验表明，DALIO保持有竞争力精度，相较FAST-LIO2运行时间最多降低68%，并在多种硬件上保持实时性能。</td></tr>
 <tr><td>2026-12-01</td><td>RACE: Real-Time Adaptive Camera Calibration via Control Theory<br><a href='http://arxiv.org/pdf/2612.02807'>论文</a></td><td>RACE提出一种基于控制理论的实时自适应相机内参在线标定框架，可直接从流式视觉观测中持续更新内参。  
 ◆ 将在线相机标定建模为自适应估计问题，设计Lyapunov稳定的自适应律，在已知几何、无噪声观测和持续激励条件下保证全局指数收敛并恢复真实参数。  
 ◆ 无需训练数据、光束法平差或微调，区别于传统批优化、启发式自标定和学习型方法，直接处理流式数据。  
@@ -185,6 +191,13 @@ MATLAB多环境多噪声实验表明其估计精度和一致性优于EKF方法�
 ◆在开源WorldGuard实现中发现并修复缓存错误传播WID的三处缺陷，识别并硬件关闭驱逐通道，强调规范需明确TEE依赖的缓存行为。
 ◆在FPGA和QEMU上结合ROS 2验证，可在enclave内运行DDS并让节点与设备无主机共享内存，阻止被攻陷主机、未授权enclave和未注册设备，等待节点唤醒比Keystone快5倍。
 ◆以DMA设备驱动的SLAM与规划流水线在未改ROS 2客户端栈、单线程ROS 2子集下运行。</td></tr>
+<tr><td>2026-11-30</td><td>LP-LIL: Tightly-Coupled LiDAR-Inertial Localization on Prior Maps with Landmark-Pair Global Relocalization<br><a href='http://arxiv.org/pdf/2611.41363'>论文</a></td><td>英文摘要节选：Prior-map localization is widely used for mobile robot navigation. However, fast and reliable global localization remains challenging at startup without an initial pose estimate. After…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-11-30</td><td>Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking<br><a href='http://arxiv.org/pdf/2611.40248'>论文</a></td><td>论文提出Holosoma-Tracker，一个面向Unitree G1人形机器人的开放、可复现、可部署全身运动跟踪器。
+◆ 开放：仅用五个公开数据集约850小时运动数据训练，并公开代码、检查点和评估协议。
+◆ 可复现：以单一固定协议在相同条件下评测自身跟踪器和九个已发布基线。
+◆ 可部署：在真实机器人上开展动捕和跨操作者、跨任务遥操作实验，Holosoma-Local实现高吞吐、高成功率遥操作。
+◆ 全局增强：Holosoma-Global引入机器人世界位姿，在硬件上将根漂移用动捕降低约10倍、用激光惯性里程计降低约5倍。
+其训练配方具有通用性，除PPO外还可训练FastSAC和基于世界模型的SuperMimic。</td></tr>
 <tr><td>2026-11-28</td><td>KV-SLAM: Real-Time SLAM via Flexible KV Caching<br><a href='http://arxiv.org/pdf/2612.00050'>论文</a></td><td>KV-SLAM提出一种基于灵活键值缓存与现成几何模型的实时单目稠密SLAM系统，兼顾持续定位与建图规模控制。
 ◆采用有界局部缓存支持帧级跟踪，并用持久化全局关键帧地图保留更长历史。
 ◆当局部缓存几何支持不足时，从全局地图中选择视图，若视图足够则重建缓存。
@@ -285,6 +298,7 @@ MATLAB多环境多噪声实验表明其估计精度和一致性优于EKF方法�
 ◆提出以关键帧对基线上的该统计作为无需真值和额外计算的自检信号，可在ETH3D暗序列区分自信崩溃与正常工作（样本内）。
 ◆证明低光适配权重或阈值重调虽把跟踪轨迹从1/6提升到5/6，却只是撤回错误几何上的置信，不能恢复准确几何。
 ◆在Jetson AGX Orin腿足机器人回放中复现该签名，并发现其表现面随路线几何与传感器编码变化。</td></tr>
+<tr><td>2026-11-23</td><td>Toward Open Room-Scale Scanning with Consumer LiDAR via Depth-Inertial Odometry<br><a href='http://arxiv.org/pdf/2611.30166'>论文</a></td><td>英文摘要节选：Room scanning with consumer LiDAR today depends on ARKit, whose tracking and map update are a black box: an application receives depth and poses but…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-11-22</td><td>GravHMR: Coupling SLAM and Human Mesh Recovery in a Shared Gravity Frame<br><a href='http://arxiv.org/pdf/2611.29614'>论文</a></td><td>论文提出GravHMR，一个无需训练、即插即用的框架，通过共享的重力对齐参考系耦合SLAM与人体网格恢复，以缓解动态相机下全局一致3D人体运动恢复中的朝向不一致和轨迹漂移问题。其关键思想是让重力独立于HMR主干估计，从而兼容带或不带显式重力视角表示的世界接地HMR模型。
 ◆ 提出偏航感知朝向优化YAOO，围绕共享重力轴校正人体与速度朝向，解决航向不一致。
 ◆ 提出重力感知轨迹优化GATO，在度量SLAM世界中联合利用2D重投影、人体隐含度量尺度和自身运动锚定根轨迹。
@@ -349,6 +363,7 @@ MATLAB多环境多噪声实验表明其估计精度和一致性优于EKF方法�
 ◆ 以ESP32自定义PCB和NVIDIA Jetson Orin NX构建分层电子系统，兼顾实时控制与高层计算处理。
 ◆ 融合Hector SLAM、A*路径规划和YOLO实时目标检测，并利用多传感器数据实现鲁棒导航与可靠避障。
 系统在类工业场景中验证了自主导航、物体处理和任务执行能力，体现了有效的软硬件协同集成。</td></tr>
+<tr><td>2026-11-17</td><td>Pelorus: Resource-Aware Lidar-Inertial Odometry<br><a href='http://arxiv.org/pdf/2611.22850'>论文</a></td><td>英文摘要节选：Lidar-inertial odometry (LIO) has an efficiency problem. High-resolution lidars produce millions of points per second that must be processed online on the resource-constrained hardware of…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-11-17</td><td>DGV-DLIVO: Degeneracy-Guided Visual Fusion for Direct LiDAR-Inertial-Visual Odometry in Degenerate Tunnel Environments<br><a href='http://arxiv.org/pdf/2611.22385'>论文</a> | <a href='https://github.com/0RayZhang0/DGV-DLIVO'>代码</a></td><td>本文提出DGV-DLIVO，一种面向极端隧道环境的退化引导视觉融合直接LiDAR-惯性-视觉里程计，核心是将LiDAR退化方向作为主动引导信号，而非仅把视觉当作通用互补传感器。
 ◆利用LiDAR退化方向主动确定信息量更高的视觉区域，并建立LiDAR锚定的视觉关联。
 ◆仅将视觉约束引入缺失的运动子空间，同时自适应抑制同方向不可靠LiDAR信息并保留可靠几何约束。
@@ -395,6 +410,8 @@ MATLAB多环境多噪声实验表明其估计精度和一致性优于EKF方法�
 ◆ 基于6种代表性SLAM系统的实验揭示现有方法在全水陆过渡中易出现过渡性漂移、轨迹不连续和跟踪失败。
 该数据集已公开，可作为跨水陆SLAM定位鲁棒性与连续性的基准。</td></tr>
 <tr><td>2026-11-14</td><td>DEFDVO: Deformable Deep Visual Odometry for Equirectangular Images<br><a href='http://arxiv.org/pdf/2611.19095'>论文</a> | <a href='https://github.com/BurakSevsay/DEFDVO'>代码</a></td><td>DEFDVO提出一种直接面向等距柱状投影（ERP）全景图像的基于图像块的深度视觉里程计方法，系统缓解纬度相关畸变、边界接缝和极区采样偏差。◆采用球面几何先验初始化的可变形特征提取，将球面先验与学习到的采样偏移结合，以更好适应全景畸变。◆实现端到端接缝感知估计，保持ERP图像左右边界连续性，减少人工接缝影响。◆设计球面梯度图像块选择策略，降低极区过采样偏差并改善特征分布均衡性。该方法仅用合成TartanAirV2 ERP数据训练，却在TartanAirV2评测上将最佳先前方法的平均绝对轨迹误差从0.201米降至0.042米，提升4.8倍，并在真实360DVO基准两个划分上取得最低平均ATE。</td></tr>
+<tr><td>2026-11-12</td><td>CT-SGAL-LIO: Causal Continuous Time Refinement of Discrete LiDAR Inertial Odometry<br><a href='http://arxiv.org/pdf/2611.16918'>论文</a></td><td>英文摘要节选：State-of-the-art LiDAR-inertial odometry methods, including those on richer state manifolds, achieve strong global accuracy, yet their pose stream alternates between propagation and correction and can…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-11-12</td><td>AgriSense: Vision-Language Decision Support and Robotic Intervention in a Virtual Greenhouse Copy title<br><a href='http://arxiv.org/pdf/2611.16752'>论文</a></td><td>英文摘要节选：Autonomous greenhouse management increasingly requires robotic systems that integrate perception, navigation, environmental regulation, and plant-level intervention. This paper presents AgriSense, a framework combining an Isaac…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-11-12</td><td>RGB-D SLAM on the Edge: Benchmarking and Profiling RTAB-Map and ORB-SLAM3 on the Raspberry Pi 5<br><a href='http://arxiv.org/pdf/2611.16472'>论文</a></td><td>本文在 Raspberry Pi 5 上系统评测并剖析 RTAB-Map 与 ORB-SLAM3 的 RGB-D SLAM 性能，弥补 ARM 边缘板上标准 RGB-D SLAM 运行数据不足的问题。
 ◆ 构建了覆盖 6 个 TUM RGB-D 序列、3 种分辨率的基准，逐次记录跟踪覆盖率、轨迹误差、每帧耗时、内存、CPU 负载和温度，并开展阶段级与函数级剖析。
 ◆ 通过每帧处理配置揭示 RTAB-Map 前端耗时 38–74 ms、全流程 150–462 ms，而 ORB-SLAM3 为 13–45 ms 和 26–62 ms，并定位 RTAB-Map 主要开销来自默认无界增长的位姿图优化。
@@ -13975,18 +13992,23 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='几何退化与可观测性'>几何退化与可观测性 (28篇)</h2>
+<h2 id='几何退化与可观测性'>几何退化与可观测性 (41篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>Boosting Driving World Models with LiDAR Supervision<br><a href='http://arxiv.org/pdf/2612.17126'>论文</a> | <a href='https://github.com/stephecw/JoLI'>代码</a></td><td>英文摘要节选：Driving world models have made significant progress in generating realistic future frames conditioned on ego vehicle actions. Effective approaches rely on image-derived geometric supervision, however,…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-10</td><td>BriLL: Bridging the Perception Gap in LiDAR Height Maps for Humanoid Locomotion<br><a href='http://arxiv.org/pdf/2612.16671'>论文</a></td><td>本文提出面向人形机器人复杂地形行走的感知运动框架BriLL，旨在弥合真实LiDAR高度图与仿真输入之间的感知差距。  
 ◆设计高度参考不变地形表示，通过减去地图均值消除均匀垂直偏移，并融合高度图与本体感知历史生成策略所需地形表示。  
 ◆引入无噪声高度图重建辅助训练，由解码器从地形表示重建干净高度图，提升表示对噪声和漂移的鲁棒性。  
 ◆构建机载建图管线，融合多帧点云，结合踏面结构引导补全与高频位姿对齐，提高真实高度图几何质量。  
 仿真中五类地形平均成功率接近理想地图参考，验证感知表示与建图的有效性。  
 在 full-size 人形机器人上零样本部署单一策略，实现多样地形稳定穿越，并在水坑、夜间低光等挑战条件下保持可靠行走。</td></tr>
+<tr><td>2026-12-10</td><td>R2V-LiDARGen: Cross-Embodiment LiDAR Generation from Roadside Infrastructure to Vehicles<br><a href='http://arxiv.org/pdf/2612.14275'>论文</a></td><td>英文摘要节选：Large-scale and diverse LiDAR data are crucial for autonomous driving, but collecting vehicle-side LiDAR at scale requires repeated deployment of instrumented vehicles, resulting in substantial…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time<br><a href='http://arxiv.org/pdf/2612.15409'>论文</a></td><td>英文摘要节选：The world evolves continuously, yet geometry foundation models reconstruct it only at the instants their input frames were captured, leaving the motion between and beyond…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>$π^2$: A Simple Framework for 2D-to-3D Registration<br><a href='http://arxiv.org/pdf/2612.14862'>论文</a> | <a href='https://github.com/DengH293/P2I'>代码</a></td><td>英文摘要节选：In this paper, we present \mymodel, a simple, efficient, and accurate image-to-point-cloud (I2P) registration framework. Instead of relying on intermediate targets such as 2D--3D correspondences,…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>SRCE: Sensor-Relative Context Encoding for Ultra-Sparse LiDAR Object Detection<br><a href='http://arxiv.org/pdf/2612.14576'>论文</a></td><td>英文摘要节选：Reliable detection of distant obstacles is essential for autonomous driving, as it enables timely hazard assessment and motion planning. However, limited spatial sampling at long…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-09</td><td>WOLF: Monocular Visual-Wheel Odometry with SE(3)-Lifted Wheel Motion using Foundation Model-based Ground Surface Estimation<br><a href='http://arxiv.org/pdf/2612.14306'>论文</a> | <a href='https://github.com/Hyunho111/WOLF'>代码</a></td><td>本文提出WOLF，一种将观测地面纳入轮预积分的单目视觉轮式里程计，用于解决轮编码器缺少roll/pitch所导致的垂直漂移。其核心贡献与创新点如下。
 ◆ 利用单目度量深度基础模型在每个关键帧获取地面观测，不再依赖假设表面或轨迹导出表面。
 ◆ 将地面观测表示为沿行驶路径的地面法向场，并用其路径导数把SE(2)轮增量提升为SE(3)。
@@ -13998,6 +14020,7 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 设计处理管线，通过专门的时间同步和空间配准对齐多传感器数据流。  
 ◆ 在世界模型、SLAM评估和地理定位评估中验证价值，可生成真实地点长未见轨迹视频、评估长时与地形相关SLAM性能，并暴露及缓解道路和城市偏差。  
 ◆ 将发布匿名化数据与代码，推动移动观察者空间智能研究。</td></tr>
+<tr><td>2026-12-08</td><td>HU2NUT: Human-Aware Humanoid Navigation Over Uneven Terrain via Hierarchical Deep Reinforcement Learning<br><a href='http://arxiv.org/pdf/2612.12609'>论文</a></td><td>英文摘要节选：This article introduces HU2NUT, a hierarchical deep reinforcement learning (H-DRL) framework for HUman-aware HUmanoid Navigation over Uneven Terrain. Conventional humanoid navigation frameworks plan motions on…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-08</td><td>Spatiotemporal Synchronisation of an Onboard Multisensor System for Railway Perception and Mapping<br><a href='http://arxiv.org/pdf/2612.12579'>论文</a></td><td>本文提出一套机车载相机、LiDAR、惯导与导航多传感器系统，通过时间戳关联并统一注册到Livox Avia LiDAR坐标系，用于铁路感知与建图。
 ◆ 采用PTP将相机和LiDAR时钟同步至GNSS时间基准，并将独立计时的导航单元时间戳转换为UTC，实现跨源数据精确关联。
 ◆ 设计机械臂棋盘格相机内参标定、双LiDAR扫描匹配对齐，并利用标准轨距约束初始LiDAR-相机外参。
@@ -14010,6 +14033,7 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 设计多假设估计器，融合运动、几何和可见性证据以解决竞争对齐，并实现置信感知的承诺与恢复。  
 ◆ 在真实步行中取得0.10米中位和0.20米90分位叠加误差，相较一次性AprilTag对齐加里程计分别降低75%和89%。  
 ◆ 在含合成竞争运动体的重放测试中，机器人在可见时消除错误初始承诺，并在间歇可见条件下从错误承诺中恢复。</td></tr>
+<tr><td>2026-12-08</td><td>SPARE: Learning Safety-Aware Shared Control of Quadrotors<br><a href='http://arxiv.org/pdf/2612.11025'>论文</a></td><td>英文摘要节选：Quadrotor teleoperation in dense, unstructured environments is challenging because pilots must issue velocity commands while continuously managing local collision risk. Shared control can reduce this…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-07</td><td>From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots<br><a href='http://arxiv.org/pdf/2612.11650'>论文</a></td><td>本文提出SANA-map，一种面向农业机器人的实时开放词汇语义建图系统，可从RGB-D观测、机器人位姿和用户指定语义类别构建多通道BEV地图。  
 ◆将开放词汇实例掩码与深度信息融合，反投影为语义点云并体素化后坍缩为度量BEV表示，实现可重配置的植物级语义地图。  
 ◆提出视觉接地代理提示策略，在直接作物提示失效时恢复可用作物信号，避免农场或作物特定检测器重训练。  
@@ -14020,21 +14044,27 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 设计MotionAdapter，利用姿态条件图像特征和紧凑循环部件状态，以恒定内存细化逐帧姿态，获得时序连贯的身体与脚部几何。
 ◆ 在EMDB-2上世界坐标关节误差降低31%、轨迹误差降低41%，并在多管线、相机和四足场景中一致增益，完整方法在3DPW、EMDB-1和EMDB-2上优于OnlineHMR。
 实验表明该方案可即插即用地提升在线HMR的度量尺度与轨迹精度。</td></tr>
+<tr><td>2026-12-07</td><td>A2CFlow: Range-Aware Rectified Flow for Efficient Adverse-Weather LiDAR Restoration<br><a href='http://arxiv.org/pdf/2612.10841'>论文</a></td><td>英文摘要节选：Adverse weather degrades LiDAR measurements nonuniformly, leaving distant regions and missing-return locations weakly constrained by the corrupted observation. Effective restoration must therefore suppress weather-induced clutter…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-07</td><td>D2-OGM: Dual-Domain Occupancy Grid Mapping<br><a href='http://arxiv.org/pdf/2612.10783'>论文</a></td><td>英文摘要节选：Occupancy grid mapping for LiDAR has to handle two different domains. The measurements are typically generated as range returns along angularly sampled rays, while the…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-07</td><td>Position Matters in the Overlap: Analyzing Chunk Alignment for Long RGB Sequences<br><a href='http://arxiv.org/pdf/2612.10353'>论文</a></td><td>论文针对长RGB序列分块重建中重叠对齐决定全局质量的问题，定量分析不同重叠位置诱导的对齐与全重叠对齐的关系。作者发现存在一致的随位置变化残差模式，残差方向在整个重叠区均有信息，而可靠幅度估计集中在内部位置。据此提出BIRD，将重叠分解为逐位置对齐，聚合全重叠方向并从内部位置估计幅度，组合为单个Sim(3)校正以精化全重叠对齐，且无需额外前馈推理。
 ◆系统刻画重叠位置对块对齐的影响，揭示位置相关残差规律。
 ◆提出方向全重叠聚合、幅度内部估计的BIRD校正机制。
 ◆在VGGT-Long和SwiftVGGT上验证，KITTI ATE分别降低18.7%和9.7%，并提升多数据集轨迹精度。</td></tr>
+<tr><td>2026-12-07</td><td>ScanRepair: Benchmarking Agentic Recovery of Missing Surfaces in LiDAR Scans<br><a href='http://arxiv.org/pdf/2612.10299'>论文</a> | <a href='https://chjx395.github.io/ScanRepair/.}}'>代码</a></td><td>英文摘要节选：LiDAR-based digitization of buildings and indoor spaces often leaves glass and reflective metal structures missing or distorted. Recovering these surfaces requires identifying their physical presence,…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-07</td><td>Keep the Geometry, Update the Certificate: Recoverable Free-Space Mapping under Relative Pose Uncertainty<br><a href='http://arxiv.org/pdf/2612.10264'>论文</a></td><td>里程计漂移会偏移已观测障碍的表观位置，使占据空间看似自由并增加碰撞风险，因此建图必须显式处理机器人位姿不确定性。本文提出“保持几何、更新证书”的可恢复自由空间建图思路，保留源关联的自由空间几何，并基于当前帧与各历史源之间的相对位姿不确定性及其位姿估计交叉协方差计算净空证书。
 ◆ 避免对历史观测进行逐步递归收缩，减少保守性累积。
 ◆ 在定位更新后支持对历史自由空间重新认证，而非仅依赖过去收缩结果。
 ◆ 将当前帧与每个历史源直接关联计算证书，并考虑源与当前位姿估计间的交叉协方差。
 仿真和户外轨迹实验表明，该方法比递归收缩认证更多自由空间，与导航规划器集成后能利用更多已认证空间实现安全高效探索。</td></tr>
+<tr><td>2026-12-06</td><td>Probabilistic Geometric Degeneracies in Sampled Data<br><a href='http://arxiv.org/pdf/2612.09787'>论文</a></td><td>英文摘要节选：Geometric degeneracies, such as near-collinear, coplanar, or nearly spherical point configurations, can destabilize geometric algorithms. Under ideal continuous sampling they are rare, but acquired data…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-05</td><td>Diffraction effects in a light-pulse atom interferometer<br><a href='http://arxiv.org/pdf/2612.08786'>论文</a></td><td>论文面向标量场暗能量搜索的原子干涉仪，数值模拟激光经孔径的衍射并评估其对干涉相位的影响。  
 ◆针对远场Fraunhofer和近场Fresnel近似均不适用，提出超越近轴近似的数值衍射计算方法。  
 ◆通过原子轨迹揭示波前像差与非均匀AC Stark频移会引入干涉仪相位系统偏移。  
 模拟结果与实验观测效应一致，表明精确建模衍射对原子干涉仪系统误差控制至关重要。  
 该工作为暗能量搜索中的衍射系统效应提供了可验证的建模路径。  
 所提方法和结论也可推广至近表面物理、引力波探测和惯性导航等原子干涉应用。</td></tr>
+<tr><td>2026-12-04</td><td>SwiftCrafter: Convergence-Aware Token Routing for Efficient LiDAR-Guided Driving Scene Reconstruction<br><a href='http://arxiv.org/pdf/2612.07278'>论文</a></td><td>英文摘要节选：High-fidelity driving scene reconstruction relies on photorealistic novel-view supervision, yet existing diffusion-based methods incur substantial computational costs due to uniform denoising across spatial regions, ignoring…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-04</td><td>LiV3R: Unified Feed-Forward Transformer for Universal Registration Across LiDAR and Vision<br><a href='http://arxiv.org/pdf/2612.07129'>论文</a></td><td>英文摘要节选：This paper presents LiV3R, a unified feed-forward registration model that supports both RGB camera and LiDAR inputs. LiV3R builds upon MapAnything, a feed-forward transformer-based 3D…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-12-04</td><td>AnyAmber++: Diffusion Filtering with Recurrent Conditioning for Versatile Anonymous Bearing and Range based Localization<br><a href='http://arxiv.org/pdf/2612.06974'>论文</a></td><td>论文提出AnyAmber++，一个面向无初始位姿的单机器人绝对定位与多机器人相对定位的统一扩散滤波器，融合测距、里程计和可选匿名方位。
 ◆ 以条件扩散表示非高斯定位信念，并用循环上下文保留观测窗口外证据，引导位姿从噪声中生成。
 ◆ 构建类型化时序图支持跨配置预训练，将位姿估计与匿名方位关联耦合学习。
@@ -14135,7 +14165,7 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='气压辅助导航与高度估计'>气压辅助导航与高度估计 (14篇)</h2>
+<h2 id='气压辅助导航与高度估计'>气压辅助导航与高度估计 (15篇)</h2>
 
 <div class="table-container">
 <table>
@@ -14191,6 +14221,7 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 引入平面运动更新，将传播的局部地平面作为额外几何约束，有效抑制垂直漂移并增强估计鲁棒性。
 ◆ 针对初始未知的B-G高度设计高效初始化策略，并提出在线校准过程持续细化该高度参数。
 在多个公开基准和自采真实场景数据集上实验表明，该方法在定位精度和计算效率上均稳定优于代表性LIO方法。</td></tr>
+<tr><td>2026-10-03</td><td>Probabilistic Pedestrian Forecasts from a Handheld Phone: World-Frame Heat Maps, Visual-Inertial Height Drift, and Evaluation without Ground Truth<br><a href='http://arxiv.org/pdf/2610.04736'>论文</a></td><td>英文摘要节选：A pedestrian with a phone could be shown where nearby people will be in the next few seconds, if the forecast stays on the ground…...[摘要不完整，待更新]</td></tr>
 <tr><td>2026-09-18</td><td>Contact-Constrained Lower-Limb Joint-Offset Calibration for Humanoid Robots<br><a href='http://arxiv.org/pdf/2609.02306'>论文</a></td><td>本文提出一种仅用机载关节编码器和骨盆IMU、在静态双支撑接触下标定人形机器人下肢关节零偏的自包含框架。
 ◆ 创新点：利用双脚固定时正运动学足间变换应恒定，将12维零偏标定转化为最小化姿态相关离散度的非线性最小二乘。
 ◆ 创新点：用Hessian特征结构揭示平行俯仰轴旋转耦合及方向残差仅观测俯仰零偏和的可观测性机理，并在A3顺序下以髋roll/yaw激励降低髋pitch耦合、用膝先验锚定弱俯仰链。
@@ -14224,5 +14255,104 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
+<h2 id='滤波一致性与过度自信'>滤波一致性与过度自信 (11篇)</h2>
+
+<div class="table-container">
+<table>
+<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td>2026-12-03</td><td>Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes<br><a href='http://arxiv.org/pdf/2612.06255'>论文</a></td><td>论文针对弱纹理和几何退化场景中3DGS SLAM相机跟踪不可靠，以及Hessian只反映约束强度而非可靠性、残差相关时易过度自信的问题，提出CR-GS SLAM。
+◆构建联合跟踪器，以Gauss-Newton联合优化鲁棒G-ICP残差、地图到帧光度项和恒速运动先验。
+◆不直接信任各项Hessian，而用图像块上的cluster-robust sandwich估计器校正信息矩阵，降低相关残差影响方向的置信度。
+◆通过配准估计与运动先验间的innovation检验处理全帧共享误差，使各信息源按估计的方向可靠性贡献约束。
+在TUM RGB-D和OpenLORIS上，该方法在无结构及自相似环境中降低ATE RMSE，OpenLORIS走廊较GS-ICP SLAM和Spectral GS-SLAM分别最多降69%和21%，ANEES约降2.3倍，并在笔记本GPU上达27 FPS。</td></tr>
+<tr><td>2026-10-26</td><td>CoMo3R-SLAM: Collaborative Monocular Dense SLAM with Learned 3D Reconstruction Priors for Outdoor Multi-Agent Systems<br><a href='http://arxiv.org/pdf/2605.30488'>论文</a></td><td>论文提出CoMo3R-SLAM，这是首个针对室外多智能体系统的协作单目密集RGB SLAM系统，解决了传统方法依赖深度传感器以及室外单目SLAM面临尺度歧义与数据关联不可靠的难题。
+◆引入学习到的前馈三维重建先验，设计了先验引导的前端，实现单目相机的实时跟踪与局部密集融合。
+◆提出基于协调器的密集点图匹配机制，实现了跨智能体的鲁棒验证与闭式Sim(3)规范同步。
+◆采用GPU加速的全局光束法平差并结合段级深度优化，从而生成全局一致的度量地图。
+该系统无需深度传感器与参数化内参，仅依赖单目RGB即可输出鲁棒约束，在多数据集上精度超越或媲美最先进的RGB-D方法，且能以8FPS实现在线运行。</td></tr>
+<tr><td>2026-10-16</td><td>F-LIVO: A Feature-Level Geometric Measurement Framework for LiDAR-Inertial-Visual Odometry<br><a href='http://arxiv.org/pdf/2610.23595'>论文</a></td><td>本文提出F-LIVO，一种基于滤波的LiDAR-惯性-视觉里程计框架，通过视觉点与LiDAR平面间的特征级点到面约束耦合视觉惯性子系统和激光惯性子系统。
+◆ 采用特征级点到面约束实现跨模态耦合，避免持续附着稠密光度块或外观属性所带来的存储、关联与更新开销。
+◆ 在视觉三角化较弱时，利用局部平面拟合和射线-平面相交从LiDAR地图恢复视觉特征深度，以保持跨模态耦合。
+◆ 在LiDAR更新中依据局部平面可靠性自适应缩放点到面残差协方差，减少病态表面上的过自信更新。
+该方法依赖稀疏几何特征而非持续维护的稠密光度地图属性，从而保持紧凑的地图表示。
+实验表明其在多个公开数据集上具有有竞争力且随序列变化的精度，在退化场景中保持连续估计和较低累计端到端漂移，并在评估资源配置下取得最低平均与峰值CPU占用、最低峰值RSS和最低RSS增长率。</td></tr>
+<tr><td>2026-09-22</td><td>You Should Be Properly Scoring Your Odometry<br><a href='http://arxiv.org/pdf/2609.25900'>论文</a></td><td>英文摘要节选：When we evaluate the performance of our odometry, it is common practice to score the estimated track against a ground truth. Unfortunately, scoring uses point…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-09-20</td><td>PRIMO: Prior-Informed Odometry from Human-Motion Tracking for Humanoid Robots<br><a href='http://arxiv.org/pdf/2609.23610'>论文</a> | <a href='https://github.com/Agibot-Spatial-Intelligence/PRIMO'>代码</a></td><td>英文摘要节选：Simulation-trained humanoid proprioceptive odometry faces two transfer challenges: training trajectories generated by specific robot control policies intended for deployment cover only a limited range of…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-09-16</td><td>CAR-EnKF: A Covariance-Adaptive and Recalibrated Ensemble Kalman Filter Framework<br><a href='http://arxiv.org/pdf/2604.17343'>论文</a> | <a href='https://github.com/Shida-Jiang/CAR-EnKF-A-Covariance-Adaptive-and-Recalibrated-Ensemble-Kalman-Filter-Framework}'>代码</a></td><td>英文摘要节选：The ensemble Kalman filter (EnKF) is widely used for nonlinear and high-dimensional state estimation because it replaces explicit covariance propagation with ensemble statistics. However, conventional…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-08-30</td><td>VeloBins: Learning Velocity and Its Uncertainty via Bins and Error-Conditioned Gaussian Labels for Aerial Inertial Odometry<br><a href='http://arxiv.org/pdf/2608.29720'>论文</a></td><td>英文摘要节选：Inertial odometry (IO) is critical for aerial robots, where aggressive maneuvers and poor lighting degrade visual sensors. Recent learning-based IO methods improve traditional integration-based approaches…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-08-30</td><td>A Sliding Window Filter on the Galilean Group for Consistent Aided Inertial Navigation with Unknown Measurement Delays<br><a href='http://arxiv.org/pdf/2608.29514'>论文</a></td><td>英文摘要节选：We study aided inertial navigation when the aiding sensor measurements are subject to an unknown constant delay. The goal is to estimate the delay and…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-08-11</td><td>When Your State Estimator Has Lost The Plot: Detecting Estimator Failures Via Spectral Analysis<br><a href='http://arxiv.org/pdf/2608.10623'>论文</a></td><td>英文摘要节选：Reliable onboard state estimation is essential for safe robotic operation, yet unmodeled disturbances, such as sensor aliasing or out-of-distribution noise, still cause estimators to degrade…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-07-10</td><td>Iterated Invariant EKF for 3D Landmark-Aided Inertial Navigation<br><a href='http://arxiv.org/pdf/2607.00145'>论文</a></td><td>英文摘要节选：Inertial navigation systems aided by three-dimensional landmark measurements constitute a fundamental problem in robotic perception and state estimation. Classical SO(3)-based Extended Kalman Filter (SO(3)-EKF) approaches…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-06-17</td><td>Observability and Consistency Analysis for Visual-Inertial Navigation with Anchored Feature Parameterizations<br><a href='http://arxiv.org/pdf/2606.19307'>论文</a></td><td>英文摘要节选：This paper presents an analysis of the observability and consistency properties of filtering-based visual-inertial navigation systems (VINS) that utilize anchored feature representations. The unobservable subspace…...[摘要不完整，待更新]</td></tr>
+</tbody>
+</table>
+</div>
+
+<div align='right'><a href='#top'>↑ 返回顶部</a></div>
+
+<h2 id='vln'>VLN (15篇)</h2>
+
+<div class="table-container">
+<table>
+<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td>2026-12-10</td><td>Adaptive Fast-Slow UAV Navigation with Scene Complexity Awareness<br><a href='http://arxiv.org/pdf/2612.16456'>论文</a></td><td>英文摘要节选：Recent Unmanned Aerial Vehicle (UAV) Vision-Language Navigation (VLN) methods increasingly rely on complex Vision-Language Model (VLM) reasoning pipelines to improve navigation reliability. However, not every…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>Height-Aware World Modeling for Continuous Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.13264'>论文</a></td><td>英文摘要节选：Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires embodied agents to follow language instructions by executing low-level actions in continuous 3D spaces. Despite substantial progress, existing…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>Retrospection, Inspection and Prospection: Holistic Temporal Modeling for Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.13021'>论文</a></td><td>英文摘要节选：Large vision-language models (VLMs) have shown promising capabilities in scene understanding, enhancing the explainability of driving behaviors and interactivity with users. Existing methods primarily fine-tune…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation<br><a href='http://arxiv.org/pdf/2612.12981'>论文</a></td><td>英文摘要节选：Aerial vision-language navigation opens new opportunities for greater UAV autonomy. However, existing methods focus largely on short-horizon instructions in open spaces and perform poorly on…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-07</td><td>STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory<br><a href='http://arxiv.org/pdf/2612.11683'>论文</a></td><td>英文摘要节选：Despite rapid progress in indoor vision-and-language navigation (VLN), its aerial counterpart remains more challenging and underexplored. Unmanned aerial vehicles (UAVs) must interpret free-form instructions and…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-07</td><td>GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation<br><a href='http://arxiv.org/pdf/2612.11564'>论文</a></td><td>英文摘要节选：Vision-Language-Action (VLA) models for goal-conditioned navigation rely heavily on robot demonstrations, which are costly to collect and provide limited coverage of dense clutter. In-the-wild egocentric…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-06</td><td>NeuroSafeNav: Scene-Adaptive Neuro-Symbolic Navigation with Cascade Caching and Spatial Memory<br><a href='http://arxiv.org/pdf/2612.10030'>论文</a></td><td>英文摘要节选：Safe navigation is essential for robots to perform real-world tasks while mitigating risks posed by environmental hazards. Vision--language--action (VLA) models enable language-guided navigation, and recent…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-06</td><td>HumanWay: Human-Centric Social Reasoning and Trajectory-Guided Planning for Zero-Shot Vision-and-Language Navigation in Dynamic Multi-Human Environments<br><a href='http://arxiv.org/pdf/2612.09913'>论文</a></td><td>英文摘要节选：Vision-and-Language Navigation (VLN) typically assumes approximately static environments, whereas humans in real indoor scenes may act both as dynamic obstacles and task-relevant targets specified by…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-06</td><td>AeroPilot: Unifying Aerial Vision-Language Navigation through Skill Composition<br><a href='http://arxiv.org/pdf/2612.09613'>论文</a> | <a href='https://lz6years.github.io/AeroPilot-Docs/'>代码</a></td><td>英文摘要节选：Aerial Vision-Language Navigation (AVLN) requires unmanned aerial vehicles (UAVs) to understand natural-language instructions and interact with their environments to complete navigation tasks. Existing methods often…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-05</td><td>TRACE-J: Task-State Revision with Action-Conditioned Experience for Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.08977'>论文</a></td><td>英文摘要节选：Vision-and-language navigation (VLN) requires agents to follow language instructions in unknown environments using partial visual observations. Recent VLM-based VLN approaches typically annotate candidate waypoints on…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-05</td><td>LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.08956'>论文</a> | <a href='https://yangning-k.github.io/LoopVLN/'>代码</a></td><td>英文摘要节选：Recent agentic vision-and-language navigation (VLN) methods improve the flexibility of conventional VLN by invoking general-purpose foundation models to interpret observations, select actions, and revise routes.…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-04</td><td>Which Errors Change the Stop? Exact Stopping Diagnostics for Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.07064'>论文</a></td><td>英文摘要节选：When should a robot executing a natural-language route instruction stop, and which errors change that decision? We audit the stop on fixed trajectories with a…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-04</td><td>How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.06975'>论文</a></td><td>英文摘要节选：Compressing the visual key-value (KV) cache of vision-and-language navigation (VLN) agents involves two decisions: which entries to retain and at what precision to store them.…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-03</td><td>World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds<br><a href='http://arxiv.org/pdf/2612.05553'>论文</a></td><td>英文摘要节选：What if an embodied agent could inspect the world it has explored, rather than reconstructing its layout mentally from scattered observations? We investigate this possibility…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-03</td><td>NavBrain-VLN: A Self-Evolving and Collaborative System for Vision-Language Navigation<br><a href='http://arxiv.org/pdf/2612.05398'>论文</a></td><td>NavBrain-VLN提出面向连续室内环境的视觉语言导航系统，将训练期自进化学习与决策时可选协作推理相结合。
+◆ 采用难度引导监督学习、策略执行纠错和路线感知在线强化学习，形成自进化训练流程。
+◆ 构建含970,209条指令条件决策样本的多源语料，覆盖HM3D、MP3D、R2R、RxR和ScaleVLN。
+◆ 推理时导航策略默认执行，并可请求冻结通用VLM验证缓存提案或进行最多三个高层像素目标决策的有界修正。
+◆ 在R2R-CE val-unseen达79.3%/82.5%，RxR-CE达83.8%/87.7%，并展示仅仿真训练后离线机载单前视策略30次试验26次成功。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div align='right'><a href='#top'>↑ 返回顶部</a></div>
+
+<h2 id='空间智能'>空间智能 (15篇)</h2>
+
+<div class="table-container">
+<table>
+<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td>2026-12-10</td><td>Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding<br><a href='http://arxiv.org/pdf/2612.17323'>论文</a> | <a href='https://insait-institute.github.io/EvidenceThinker/'>代码</a></td><td>英文摘要节选：Video spatial reasoning requires models to integrate visual information across frames to understand spatial relationships. Models trained with final-answer-only supervision can exploit biases in the…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-10</td><td>SOPAN: Turning Scene Understanding into Aerial Object Navigation<br><a href='http://arxiv.org/pdf/2612.16723'>论文</a></td><td>英文摘要节选：Aerial object-goal navigation requires an unmanned aerial vehicle (UAV) to find and reach a language-described target in an unfamiliar environment. Existing approaches use semantic maps,…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-10</td><td>Do VLMs See Space Beyond Their Own Viewpoint?<br><a href='http://arxiv.org/pdf/2612.16701'>论文</a></td><td>英文摘要节选：Spatial reasoning requires not only understanding relations between objects but also making judgments relative to a specific frame of reference. Existing benchmarks for vision-language models…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-10</td><td>Robust 3D Spatial Reasoning under Point-Cloud Degradation: From Diagnosis to Geometry-Anchored Visual Token Restoration<br><a href='http://arxiv.org/pdf/2612.16572'>论文</a></td><td>英文摘要节选：Real-world point clouds are often noisy or sparse, as well as incomplete, which can distort the object positions and geometric relations required for spatial reasoning.…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-10</td><td>OmniSG: Omni-modal Scene Graph Parser<br><a href='http://arxiv.org/pdf/2612.16466'>论文</a> | <a href='https://github.com/scene-graph/OmniSG'>代码</a></td><td>英文摘要节选：Scene graphs represent a scene as object instances and their relations. Existing parsers are trained for a single modality on a fixed vocabulary, and asking…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>Adaptive Spatial Reasoning with Evolving Visual Expert Selection<br><a href='http://arxiv.org/pdf/2612.15172'>论文</a></td><td>英文摘要节选：Geometric priors from pretrained 3D reconstruction models have become a common way to improve 3D spatial understanding {and reasoning} in multimodal large language models (MLLMs).…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>Latent Geometry Compression for Spatially Intelligent Multimodal LLMs<br><a href='http://arxiv.org/pdf/2612.15037'>论文</a></td><td>英文摘要节选：Spatial intelligence remains a key weakness of Multimodal Large Language Models (MLLMs). Current solutions either couple the MLLM with a heavy 3D foundation model at…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>Loom: Leveraging In-situ Smart Speakers for Scalable Neural Floorplan Inference<br><a href='http://arxiv.org/pdf/2612.14390'>论文</a></td><td>英文摘要节选：Accurate indoor floorplans are foundational for emerging smart home applications. Yet, acquiring this geometry typically relies on intrusive dedicated hardware or active crowdsourced scanning, rendering…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-09</td><td>Follow the BEEP: Belief over Entities for Embodied Spatial Perception<br><a href='http://arxiv.org/pdf/2612.14252'>论文</a></td><td>英文摘要节选：We introduce BEEP (Belief over Entities for Embodied Spatial Perception), a spatial model that predicts the state of a scene as a belief over its…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning<br><a href='http://arxiv.org/pdf/2612.13697'>论文</a></td><td>英文摘要节选：An image records a projection of a three-dimensional scene, so the apparent positions and sizes of objects depend jointly on scene structure and camera configuration.…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>OASIS: Multi-Modal Oblique-to-Aerial Synthesis via Latent Spatial Priors in VLMs<br><a href='http://arxiv.org/pdf/2612.13200'>论文</a></td><td>英文摘要节选：Oblique-to-aerial synthesis aims to infer top-down scene observations from oblique-view imagery, providing valuable geometric and semantic cues for urban understanding and 3D reconstruction. However, existing…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>HS-CVR: Test-Time Scaling with World Models for Spatial Reasoning<br><a href='http://arxiv.org/pdf/2612.13006'>论文</a></td><td>英文摘要节选：Vision-language models (VLMs) have enhanced spatial reasoning by leveraging world models to synthesize novel views. However, existing methods still face challenges in determining what to…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies<br><a href='http://arxiv.org/pdf/2612.12919'>论文</a></td><td>英文摘要节选：Vision-language-action (VLA) policies provide reusable motor skills, yet local spatial choices---specifically where to initiate an approach and when to terminate corrective motions---often govern manipulation success.…...[摘要不完整，待更新]</td></tr>
+<tr><td>2026-12-08</td><td>Journey Dataset: Connecting Scenes and Motion Along a 400km Walk<br><a href='http://arxiv.org/pdf/2612.12714'>论文</a></td><td>论文提出Journey数据集，面向移动观察者的空间智能，旨在同时满足场景与运动多样性、长时空覆盖和时空对齐三项关键需求。
+◆ 构建了据称首个大规模行人数据集，将自我中心视频与同步采集的360度全景配对，覆盖103小时视频、3.7万张高分辨率全景和430公里GPS轨迹。
+◆ 采用低成本轻量采集装备，在单一多样路线上覆盖城市与自然、道路与非道路环境，支持泛化与长程学习测试。
+◆ 设计处理管线，通过专门的时间同步和空间配准对齐多传感器数据流。
+◆ 在世界模型、SLAM评估和地理定位评估中验证价值，可生成真实地点长未见轨迹视频、评估长时与地形相关SLAM性能，并暴露及缓解道路和城市偏差。
+◆ 将发布匿名化数据与代码，推动移动观察者空间智能研究。</td></tr>
+<tr><td>2026-12-07</td><td>PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models<br><a href='http://arxiv.org/pdf/2612.11964'>论文</a></td><td>英文摘要节选：Quantitative physical understanding refers to a model&#x27;s ability to perceive and reason about measurable properties of the physical world, such as object dimensions, spatial distances,…...[摘要不完整，待更新]</td></tr>
+</tbody>
+</table>
+</div>
+
+<div align='right'><a href='#top'>↑ 返回顶部</a></div>
+
 ---
-> 更新于: 2026.12.11
+> 更新于: 2026.12.12

@@ -22,8 +22,13 @@ md_wechat_path: './docs/wechat.md'
 
 # keywords to search
 keywords:
-    "SLAM": 
-        filters: ["SLAM", "Visual Odometry"]
+    "SLAM":
+        query: >-
+            (all:"LiDAR-inertial odometry" OR all:"LiDAR-inertial SLAM"
+            OR all:"LiDAR-visual-inertial odometry" OR all:"LiDAR-visual-inertial SLAM"
+            OR all:"LiDAR-inertial-visual odometry" OR all:"LiDAR-inertial-visual SLAM"
+            OR (all:LiDAR AND ((all:inertial OR all:IMU) AND (all:odometry OR all:SLAM)
+            OR all:LIO OR all:LIVO)))
     "Image Matching":
         filters: ["Image Matching", "Keypoint Matching",
                   "Line Segment Detection", "Local Feature Matching"]
@@ -33,12 +38,37 @@ keywords:
         filters: ["Sensor Calibration", "Camera Calibration", "IMU Calibration", "LiDAR Calibration", "Extrinsic Calibration", "Hand-Eye Calibration", "Intrinsic Calibration"]
     "几何退化与可观测性":
         query: >-
-            (all:degeneracy OR all:degenerate OR all:observability OR all:"weakly observable" OR all:"unobservable direction")
-            AND (all:SLAM OR all:odometry OR all:"scan matching" OR all:"point cloud registration" OR all:"inertial navigation")
+            (all:degeneracy OR all:degenerate OR all:observability
+            OR all:"weakly observable" OR all:"unobservable direction"
+            OR all:localizability OR all:"ill-conditioned")
+            AND (all:LiDAR OR all:"scan matching" OR all:"point cloud registration")
+    "滤波一致性与过度自信":
+        query: >-
+            (all:"estimator consistency" OR all:"filter consistency" OR all:"filter inconsistency"
+            OR all:"estimation inconsistency" OR all:overconfidence OR all:overconfident
+            OR all:"covariance underestimation" OR all:NEES OR all:"observability-constrained"
+            OR all:"first-estimate Jacobian")
+            AND (all:odometry OR all:SLAM OR all:"visual-inertial"
+            OR all:"LiDAR-inertial" OR all:"inertial navigation")
     "气压辅助导航与高度估计":
         query: >-
-            (all:barometer OR all:barometric OR all:altimeter OR all:"pressure sensor" OR all:"altitude estimation" OR all:"height estimation" OR all:"vertical drift" OR all:"altitude drift")
-            AND (all:odometry OR all:SLAM OR all:"inertial navigation" OR all:"indoor localization" OR all:"pedestrian dead reckoning" OR all:"robot localization")
+            ((all:"vertical drift" OR all:"height drift" OR all:"altitude drift")
+            AND (all:odometry OR all:SLAM OR all:"inertial navigation"))
+            OR ((all:barometer OR all:barometric OR all:"barometric altimeter" OR all:"pressure sensor")
+            AND (all:odometry OR all:SLAM OR all:"inertial navigation" OR all:"indoor localization"
+            OR all:"pedestrian dead reckoning" OR all:"robot localization"))
+    "VLN":
+        query: >-
+            (all:"vision-language navigation" OR all:"vision-and-language navigation"
+            OR all:"language-guided navigation" OR all:"language-conditioned navigation"
+            OR all:"instruction-following navigation" OR all:"VLN-CE"
+            OR (all:VLN AND all:navigation))
+    "空间智能":
+        query: >-
+            (all:"spatial intelligence" OR all:"3D spatial reasoning" OR all:"visual spatial reasoning"
+            OR ((all:"spatial reasoning" OR all:"spatial understanding" OR all:"spatial memory"
+            OR all:"3D visual grounding")
+            AND (all:embodied OR all:robotics OR all:"vision-language" OR all:VLM OR all:MLLM)))
 
 # GitHub organizations to monitor
 github_orgs:

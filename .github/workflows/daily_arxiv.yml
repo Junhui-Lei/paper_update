@@ -1,7 +1,7 @@
 name: Daily Arxiv Update
 on:
   schedule:
-    - cron: '0 22 * * *'  # 日本时间每天早上 7 点
+    - cron: '0 1 * * *'  # 日本时间每天上午 10 点
   workflow_dispatch:     # 允许手动触发
 jobs:
   update:
