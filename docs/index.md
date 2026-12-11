@@ -1,4 +1,4 @@
-# 计算机视觉领域最新论文 (2026.12.10)
+# 计算机视觉领域最新论文 (2026.12.11)
 
 > 每日自动更新计算机视觉领域的最新arXiv论文
 
@@ -23,6 +23,11 @@
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>Quantised GBP: Information Theoretic Compression For Multi-Robot Communication<br><a href='http://arxiv.org/pdf/2612.17096'>论文</a></td><td>论文针对高斯置信传播中连续消息高度相关导致通信冗余的问题，提出一种仅依赖本地信息的在线量化方案。其核心贡献是在多机器人GBP通信中实现高效压缩，并在几乎不损失精度的前提下显著减少传输比特。
+◆利用预测分布对下一条消息进行建模，使发送比特能够逐步细化消息预测。
+◆引入参数白化技术，降低消息参数间的相关性，提高量化效率。
+◆设计比特分配与逐比特渐进细化机制，实现对量化误差的细粒度控制。
+在合成多机器人定位问题和公开二维位姿图优化数据集上，该方法相对标准GBP减少98%的传输比特，且精度损失很小。</td></tr>
 <tr><td>2026-12-09</td><td>SCALE: Correcting Scale Drift with Contamination-Agnostic Loop Closure in Geometric Foundation-Model SLAM<br><a href='http://arxiv.org/pdf/2612.14392'>论文</a></td><td>本文针对几何基础模型SLAM中的尺度漂移，指出现有闭环方法因拒绝不可信闭环而在大范围重复环境中易失效，并发现假闭环存在尺度-位姿不对称性。基于该不对称性，作者提出免训练的SCALE框架：先对所有闭环候选闭式校正尺度漂移，再将污染偏差限制在有界范围。随后SCALE仅用与校正尺度一致的候选进行位姿图校正，从而在不预先过滤假闭环的情况下同时修复尺度和位姿。
 ◆ 揭示并利用假闭环的尺度-位姿不对称性，将尺度校正与位姿校正解耦。
 ◆ 提出对全部闭环候选的闭式尺度漂移校正，无需训练且具有有界污染偏差。
@@ -100,12 +105,6 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 ◆ 通过事件引导训练基础模型跟踪网络，并用当前高斯子图上的亮度、色度和深度残差精化相机运动。
 ◆ 构建增量帧级位姿图融合里程计、多基线约束和跨子图回环，并在轨迹校正后重搜重验回环，再以校正位姿驱动子图内高斯重优化。
 实验表明该方法在运动模糊和低光序列上提升了轨迹精度与稠密重建质量。</td></tr>
-<tr><td>2026-12-03</td><td>OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM<br><a href='http://arxiv.org/pdf/2612.06509'>论文</a></td><td>提出OmniSVIn，首个全向水下视觉惯性SLAM系统，面向低能见度、浑浊、颜色失真、动态光照和纹理不足等挑战。
-◆ 采用双球面模型直接处理双对向鱼眼运动相机原始图像，保留360度覆盖且无需重映射或损失视场。
-◆ 引入延迟地标晋升与有限地标保留策略，提升不确定水下观测中的地标持续性和系统鲁棒性。
-◆ 设计对向鱼眼跟踪、关键帧选择及跨相机回环，利用互补视图实现稳定跟踪和全向重访，增强全局地图一致性。
-◆ 构建OmniAqua，首个水下全向视觉惯性SLAM数据集，包含数小时级挑战性洞穴和沉船序列。
-在OmniAqua上，系统保持不间断跟踪并生成全局一致轨迹与地标地图，证明紧凑轻量低成本的全向运动相机可实现鲁棒水下SLAM。</td></tr>
 </tbody>
 </table>
 </div>
@@ -207,6 +206,10 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>DebrisBench: Evaluating and Improving Robotic Grasping and Sorting of Construction and Demolition Waste<br><a href='http://arxiv.org/pdf/2612.16100'>论文</a></td><td>论文提出DebrisBench，用于系统评估机器人对建筑与拆除垃圾的抓取、材料识别和分拣能力，覆盖1400个留出仿真场景、真实照片识别及识别误差注入的分拣测试。实验表明零样本视觉语言模型识别单件最高77.5%、堆叠场景66.4%，而面向规则物体的抓取规划器在垃圾堆上明显失效，最优仅约88.1%，远低于上抓取oracle的96.8%。为此，作者提出一种面向深度抓取规划器的改进方法，结合失败尝试记忆、仿真训练的成功预测网络，并从抓取中推断吸盘摩擦与手眼标定误差。
+◆构建了首个同时评估桌面尺度垃圾堆抓取、真实图像材料识别和误差传播分拣的基准，揭示了现有视觉语言模型与抓取规划器在建筑垃圾场景中的显著性能缺口。
+◆提出失败记忆、仿真成功预测网络与摩擦/标定误差在线推断相结合的抓取改进框架，可拒绝高风险抓取并显著提升清除率与成功率。
+该方法将清除率从84.8%提升至94.3%，加入预测网络后达95.6%，拒绝可能失败抓取时以98%成功率清除90.9%，在真实Franka Research 3机械臂上清除84件中的83件。</td></tr>
 <tr><td>2026-12-09</td><td>Rig Attention: Training-Free Multi-Camera Video Generation<br><a href='http://arxiv.org/pdf/2612.14551'>论文</a></td><td>论文针对文本到视频扩散模型缺乏多相机机位概念、分别生成导致场景不相关的问题，提出免训练的多相机视频生成机制Rig Attention（RigAttn）。
 ◆ 将相机标定作为生成输入，使每个相机运行独立的冻结模型副本，并在自注意力中读取邻接相机的token。
 ◆ 将邻接相机token的RoPE位置重映射到本相机视框内对应射线落点，并越过边界延续，避免共享位置造成的视图复制。
@@ -295,12 +298,6 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 ◆ 构建并公开CommonsPano数据集，包含9891张宽松许可全景图，并结合现有数据扩大训练规模。
 ◆ 在直接标定精度及相对位姿估计、SfM、三维重建等下游任务上系统评估，验证方法显著更快且更准确。
 实验表明该方法在速度和精度上均优于此前最先进方法。代码和数据集已公开。</td></tr>
-<tr><td>2026-11-25</td><td>Most of the Way There: Turning a Strong Video Prior into an Action-Conditioned World Model<br><a href='http://arxiv.org/pdf/2611.34435'>论文</a></td><td>论文提出Dianjing，用最小适配把强视频先验转化为动作条件世界模型，解决视频生成语义合理但不保证具体动作物理后果的问题。
-◆采用统一物理动作条件，将机器人动作直接注入强视频先验。
-◆只在决定运动与布局的高噪声层集中训练，并保留原生历史条件。
-◆冻结33B MiniMax H3骨干，仅训练0.34%参数，用约65小时双 embodiment 机器人视频且无需额外机器人预训练或相机标定。
-消融表明，噪声级训练分配比动作进入网络的方式更关键。
-在WorldOracle上五条评测中四条最佳、AgiBot-Long第二，说明强视频先验已走完大部分路，轻量动作接地即可释放真实预测潜力。</td></tr>
 </tbody>
 </table>
 </div>
@@ -407,6 +404,12 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-10</td><td>BriLL: Bridging the Perception Gap in LiDAR Height Maps for Humanoid Locomotion<br><a href='http://arxiv.org/pdf/2612.16671'>论文</a></td><td>本文提出面向人形机器人复杂地形行走的感知运动框架BriLL，旨在弥合真实LiDAR高度图与仿真输入之间的感知差距。  
+◆设计高度参考不变地形表示，通过减去地图均值消除均匀垂直偏移，并融合高度图与本体感知历史生成策略所需地形表示。  
+◆引入无噪声高度图重建辅助训练，由解码器从地形表示重建干净高度图，提升表示对噪声和漂移的鲁棒性。  
+◆构建机载建图管线，融合多帧点云，结合踏面结构引导补全与高频位姿对齐，提高真实高度图几何质量。  
+仿真中五类地形平均成功率接近理想地图参考，验证感知表示与建图的有效性。  
+在 full-size 人形机器人上零样本部署单一策略，实现多样地形稳定穿越，并在水坑、夜间低光等挑战条件下保持可靠行走。</td></tr>
 <tr><td>2026-12-09</td><td>WOLF: Monocular Visual-Wheel Odometry with SE(3)-Lifted Wheel Motion using Foundation Model-based Ground Surface Estimation<br><a href='http://arxiv.org/pdf/2612.14306'>论文</a> | <a href='https://github.com/Hyunho111/WOLF'>代码</a></td><td>本文提出WOLF，一种将观测地面纳入轮预积分的单目视觉轮式里程计，用于解决轮编码器缺少roll/pitch所导致的垂直漂移。其核心贡献与创新点如下。
 ◆ 利用单目度量深度基础模型在每个关键帧获取地面观测，不再依赖假设表面或轨迹导出表面。
 ◆ 将地面观测表示为沿行驶路径的地面法向场，并用其路径导数把SE(2)轮增量提升为SE(3)。
@@ -483,12 +486,6 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 ◆设计循环网络以关节观测和近期运动历史为条件递归修正，逐步组合完整6自由度轨迹。
 ◆把CoKIO的相对平移和旋转估计构建为视觉束调整中的运动因子，为单目尺度提供锚定并补充约束以降低VO和VIO漂移。
 在GrandTour和Go2上取得先进KIO性能，且与VO、VIO后端融合显著提升轨迹精度。</td></tr>
-<tr><td>2026-12-02</td><td>VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction<br><a href='http://arxiv.org/pdf/2612.04142'>论文</a> | <a href='https://rcl-robotics.github.io/VIStream/'>代码</a></td><td>VIStream提出一种将流式三维模型与视觉惯性估计器紧耦合的系统，用于鲁棒位姿估计和实时度量尺度稠密重建。
-◆ 设计无特征视觉惯性初始化方法，在短观测窗口内从预测几何与惯性测量稳健估计最小初始状态。
-◆ 引入模型派生因子，在统一图优化框架中紧融合模型预测与传感器测量。
-◆ 提出由共享几何对齐和逐帧深度尺度组成的模型自适应参数，以应对模型预测漂移与尺度变化。
-◆ 采用混合关键帧架构与异步CPU-GPU执行，实现估计与流式模型推理并行实时运行。
-实验表明其在室内外、多运动模式及视觉退化条件下均具准确里程计和精细度量重建，Oxford Spires ATE降13%，KITTI-360平均相对平移误差降32%，10cm稠密重建F1由0.16升至0.45，UMA-VI退化场景成功率最高。</td></tr>
 </tbody>
 </table>
 </div>
@@ -593,48 +590,48 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 <table>
 <thead><tr><th>项目</th><th>Stars</th><th>简介</th></tr></thead>
 <tbody>
-<tr><td><a href='https://github.com/hku-mars/FAST_LIO'>FAST_LIO</a></td><td>5462</td><td>A computationally efficient and robust LiDAR-inert</td></tr>
-<tr><td><a href='https://github.com/hku-mars/FAST-LIVO2'>FAST-LIVO2</a></td><td>4961</td><td>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo</td></tr>
-<tr><td><a href='https://github.com/hku-mars/r3live'>r3live</a></td><td>2500</td><td>A Robust, Real-time, RGB-colored, LiDAR-Inertial-V</td></tr>
-<tr><td><a href='https://github.com/hku-mars/FAST-LIVO'>FAST-LIVO</a></td><td>1668</td><td>A Fast and Tightly-coupled Sparse-Direct LiDAR-Ine</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST_LIO'>FAST_LIO</a></td><td>5467</td><td>A computationally efficient and robust LiDAR-inert</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST-LIVO2'>FAST-LIVO2</a></td><td>4964</td><td>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo</td></tr>
+<tr><td><a href='https://github.com/hku-mars/r3live'>r3live</a></td><td>2501</td><td>A Robust, Real-time, RGB-colored, LiDAR-Inertial-V</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST-LIVO'>FAST-LIVO</a></td><td>1669</td><td>A Fast and Tightly-coupled Sparse-Direct LiDAR-Ine</td></tr>
 <tr><td><a href='https://github.com/hku-mars/loam_livox'>loam_livox</a></td><td>1633</td><td>A robust LiDAR Odometry and Mapping (LOAM) package</td></tr>
-<tr><td><a href='https://github.com/hku-mars/LiDAR_IMU_Init'>LiDAR_IMU_Init</a></td><td>1554</td><td>[IROS2022] Robust Real-time LiDAR-inertial Initial</td></tr>
+<tr><td><a href='https://github.com/hku-mars/LiDAR_IMU_Init'>LiDAR_IMU_Init</a></td><td>1556</td><td>[IROS2022] Robust Real-time LiDAR-inertial Initial</td></tr>
 <tr><td><a href='https://github.com/hku-mars/Point-LIO'>Point-LIO</a></td><td>1403</td><td>Point-LIO</td></tr>
 <tr><td><a href='https://github.com/hku-mars/livox_camera_calib'>livox_camera_calib</a></td><td>1328</td><td>This repository is used for automatic calibration </td></tr>
 <tr><td><a href='https://github.com/hku-mars/FAST-Calib'>FAST-Calib</a></td><td>1165</td><td>A Handy Extrinsic Calibration Tool for LiDAR-camer</td></tr>
-<tr><td><a href='https://github.com/hku-mars/SUPER'>SUPER</a></td><td>1140</td><td>SUPER</td></tr>
-<tr><td><a href='https://github.com/hku-mars/BALM'>BALM</a></td><td>960</td><td>An efficient and consistent bundle adjustment for </td></tr>
+<tr><td><a href='https://github.com/hku-mars/SUPER'>SUPER</a></td><td>1142</td><td>SUPER</td></tr>
+<tr><td><a href='https://github.com/hku-mars/BALM'>BALM</a></td><td>962</td><td>An efficient and consistent bundle adjustment for </td></tr>
 <tr><td><a href='https://github.com/hku-mars/ikd-Tree'>ikd-Tree</a></td><td>822</td><td>This repository provides implementation of an incr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/r2live'>r2live</a></td><td>788</td><td>R2LIVE: A Robust, Real-time, LiDAR-Inertial-Visual</td></tr>
 <tr><td><a href='https://github.com/hku-mars/STD'>STD</a></td><td>753</td><td>A 3D point cloud descriptor for place recognition</td></tr>
 <tr><td><a href='https://github.com/hku-mars/ImMesh'>ImMesh</a></td><td>750</td><td>ImMesh: An Immediate LiDAR Localization and Meshin</td></tr>
-<tr><td><a href='https://github.com/hku-mars/VoxelMap'>VoxelMap</a></td><td>739</td><td>一种高效的概率自适应体素映射方法，用于激光雷达里程计，提升定位精度和效率。</td></tr>
+<tr><td><a href='https://github.com/hku-mars/VoxelMap'>VoxelMap</a></td><td>738</td><td>一种高效的概率自适应体素映射方法，用于激光雷达里程计，提升定位精度和效率。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/Voxel-SLAM'>Voxel-SLAM</a></td><td>713</td><td>Voxel-SLAM</td></tr>
 <tr><td><a href='https://github.com/hku-mars/M-detector'>M-detector</a></td><td>685</td><td>M-detector</td></tr>
 <tr><td><a href='https://github.com/hku-mars/mlcc'>mlcc</a></td><td>644</td><td>Fast and Accurate Extrinsic Calibration for Multip</td></tr>
-<tr><td><a href='https://github.com/hku-mars/ROG-Map'>ROG-Map</a></td><td>641</td><td>ROG-Map</td></tr>
+<tr><td><a href='https://github.com/hku-mars/ROG-Map'>ROG-Map</a></td><td>643</td><td>ROG-Map</td></tr>
 <tr><td><a href='https://github.com/hku-mars/HBA'>HBA</a></td><td>631</td><td>[RAL 2023] A globally consistent LiDAR map optimiz</td></tr>
 <tr><td><a href='https://github.com/hku-mars/MARSIM'>MARSIM</a></td><td>603</td><td>MARSIM是一款轻量级、点云逼真的LiDAR无人机模拟器。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/IKFoM'>IKFoM</a></td><td>574</td><td>A computationally efficient and convenient toolkit</td></tr>
 <tr><td><a href='https://github.com/hku-mars/GS-SDF'>GS-SDF</a></td><td>552</td><td>[IROS 2025] LiDAR-Augmented Gaussian Splatting and</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LTAOM'>LTAOM</a></td><td>519</td><td>LTAOM</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LIV_handhold_2'>LIV_handhold_2</a></td><td>496</td><td>LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3</td></tr>
-<tr><td><a href='https://github.com/hku-mars/Swarm-LIO2'>Swarm-LIO2</a></td><td>475</td><td>[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiD</td></tr>
+<tr><td><a href='https://github.com/hku-mars/Swarm-LIO2'>Swarm-LIO2</a></td><td>476</td><td>[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiD</td></tr>
 <tr><td><a href='https://github.com/hku-mars/btc_descriptor'>btc_descriptor</a></td><td>381</td><td>btc_descriptor</td></tr>
 <tr><td><a href='https://github.com/hku-mars/D-Map'>D-Map</a></td><td>351</td><td>D-Map provides an efficient occupancy mapping appr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/UMI-3D'>UMI-3D</a></td><td>283</td><td>UMI-3D SLAM and Data Processing Pipeline: https://</td></tr>
 <tr><td><a href='https://github.com/hku-mars/M2Mapping'>M2Mapping</a></td><td>275</td><td>[ICRA 2025] Neural Surface Reconstruction and Rend</td></tr>
+<tr><td><a href='https://github.com/hku-mars/DALIO'>DALIO</a></td><td>262</td><td>Degeneracy-Aware, Efficient LiDAR-Inertial Odometr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/IPC'>IPC</a></td><td>259</td><td>Integrated Planning and Control for Quadrotor Navi</td></tr>
-<tr><td><a href='https://github.com/hku-mars/DALIO'>DALIO</a></td><td>258</td><td>Degeneracy-Aware, Efficient LiDAR-Inertial Odometr</td></tr>
 <tr><td><a href='https://github.com/hku-mars/SLAM-HKU-MaRS-LAB'>SLAM-HKU-MaRS-LAB</a></td><td>246</td><td>In this repository, we present our research works </td></tr>
 <tr><td><a href='https://github.com/hku-mars/SUPER-Hardware'>SUPER-Hardware</a></td><td>236</td><td>SUPER-Hardware</td></tr>
-<tr><td><a href='https://github.com/hku-mars/BDM'>BDM</a></td><td>232</td><td>Memory-Efficient Boundary Map for Large-Scale Occu</td></tr>
+<tr><td><a href='https://github.com/hku-mars/BDM'>BDM</a></td><td>233</td><td>Memory-Efficient Boundary Map for Large-Scale Occu</td></tr>
 <tr><td><a href='https://github.com/hku-mars/dyn_small_obs_avoidance'>dyn_small_obs_avoidance</a></td><td>231</td><td>dyn_small_obs_avoidance</td></tr>
 <tr><td><a href='https://github.com/hku-mars/decentralized_loam'>decentralized_loam</a></td><td>223</td><td>decentralized_loam</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LAMM'>LAMM</a></td><td>218</td><td>LAMM</td></tr>
 <tr><td><a href='https://github.com/hku-mars/iBTC'>iBTC</a></td><td>157</td><td>iBTC</td></tr>
+<tr><td><a href='https://github.com/hku-mars/FAST-LIVO-RS'>FAST-LIVO-RS</a></td><td>154</td><td>FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/PULSAR'>PULSAR</a></td><td>149</td><td>PULSAR</td></tr>
-<tr><td><a href='https://github.com/hku-mars/FAST-LIVO-RS'>FAST-LIVO-RS</a></td><td>147</td><td>FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。</td></tr>
 <tr><td><a href='https://github.com/hku-mars/LiDAR-UAV-Autonomy'>LiDAR-UAV-Autonomy</a></td><td>123</td><td>LiDAR-UAV-Autonomy</td></tr>
 </tbody>
 </table>
@@ -666,11 +663,11 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 <tr><td><a href='https://github.com/ethz-asl/voxblox-plusplus'>voxblox-plusplus</a></td><td>466</td><td>A volumetric object-level semantic mapping framewo</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/mav_control_rw'>mav_control_rw</a></td><td>460</td><td>Control strategies for rotary wing Micro Aerial Ve</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/nbvplanner'>nbvplanner</a></td><td>456</td><td>A real-time capable exploration and inspection pat</td></tr>
-<tr><td><a href='https://github.com/ethz-asl/BIEVR-LIO'>BIEVR-LIO</a></td><td>377</td><td>[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom</td></tr>
+<tr><td><a href='https://github.com/ethz-asl/BIEVR-LIO'>BIEVR-LIO</a></td><td>380</td><td>[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/panoptic_mapping'>panoptic_mapping</a></td><td>334</td><td>A flexible submap-based framework towards spatio-t</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/vgn'>vgn</a></td><td>312</td><td>Real-time 6 DOF grasp detection in clutter.</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/okvis_ros'>okvis_ros</a></td><td>307</td><td>OKVIS: Open Keyframe-based Visual-Inertial SLAM (R</td></tr>
-<tr><td><a href='https://github.com/ethz-asl/versavis'>versavis</a></td><td>294</td><td>An Open Versatile Multi-Camera Visual-Inertial Sen</td></tr>
+<tr><td><a href='https://github.com/ethz-asl/versavis'>versavis</a></td><td>295</td><td>An Open Versatile Multi-Camera Visual-Inertial Sen</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/image_undistort'>image_undistort</a></td><td>278</td><td>A compact package for undistorting images directly</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/kitti_to_rosbag'>kitti_to_rosbag</a></td><td>259</td><td>Dataset tools for working with the KITTI dataset r</td></tr>
 <tr><td><a href='https://github.com/ethz-asl/laser_slam'>laser_slam</a></td><td>246</td><td>This package provides an end-to-end system to lase</td></tr>
@@ -706,4 +703,4 @@ LUX为SIMPLEx级任务，预计三年研发，可支持公里级以上地下探�
 
 ---
 > 本列表自动生成 | [反馈问题](https://github.com/your-repo/issues)
-> 更新于: 2026.12.10
+> 更新于: 2026.12.11
