@@ -141,8 +141,8 @@ def get_paper_summary(title: str, abstract: str) -> str:
         "- 用中文回复\n"
         "- 不使用Markdown格式\n"
         "- 不超过400字\n"
-        "- 创新点用'◆'符号开头\n"
-        "- 每个创新点单开一行\n"
+        "- 第一行概括论文解决的问题和主要方法\n"
+        "- 后续每行用'◆ '开头，分别写方法要点或主要实验结果\n"
     )
 
     # 3. 带重试机制的API请求
@@ -530,6 +530,15 @@ def update_json_file(filename, data_dict, active_topics=None, max_count=20):
     with open(filename, "w") as f:
         json.dump(existing_data, f, indent=2)
 
+def format_summary_html(summary: str) -> str:
+    if "◆" in summary:
+        lines = summary.replace("◆", "\n◆").splitlines()
+    else:
+        overview, *points = re.split(r"(?<=[。！？])\s*(?=\S)", summary)
+        lines = [overview, *(f"◆ {point}" for point in points)]
+    return "<br>\n".join(html.escape(line.strip()) for line in lines if line.strip())
+
+
 def json_to_md(filename, md_filename,
                task='',
                to_web=False,
@@ -670,7 +679,7 @@ def json_to_md(filename, md_filename,
                     f.write("<tr>")
                     f.write(f"<td>{html.escape(date_str)}</td>")
                     f.write(f"<td>{title_display}</td>")
-                    f.write(f"<td>{html.escape(summary)}</td>")
+                    f.write(f"<td>{format_summary_html(summary)}</td>")
                     f.write("</tr>\n")
             
             f.write("</tbody>\n")
@@ -764,7 +773,7 @@ def archive_to_md(archive_json_path, archive_md_path):
                     f.write("<tr>")
                     f.write(f"<td>{html.escape(date_str)}</td>")
                     f.write(f"<td>{title_display}</td>")
-                    f.write(f"<td>{html.escape(summary)}</td>")
+                    f.write(f"<td>{format_summary_html(summary)}</td>")
                     f.write("</tr>\n")
 
             f.write("</tbody>\n")
