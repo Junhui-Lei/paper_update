@@ -1,4 +1,4 @@
-# 历史论文归档 (2026.12.13)
+# 历史论文归档 (2026.12.14)
 
 > 所有历史论文完整归档，按分类展示
 
@@ -16,11 +16,11 @@
 <li><a href='#robot-vlm'>Robot VLM (564篇)</a></li>
 <li><a href='#robot-visual-semantic-recognition'>Robot Visual Semantic Recognition (72篇)</a></li>
 <li><a href='#robot-vpr'>Robot VPR (29篇)</a></li>
-<li><a href='#几何退化与可观测性'>几何退化与可观测性 (41篇)</a></li>
+<li><a href='#几何退化与可观测性'>几何退化与可观测性 (43篇)</a></li>
 <li><a href='#气压辅助导航与高度估计'>气压辅助导航与高度估计 (15篇)</a></li>
 <li><a href='#滤波一致性与过度自信'>滤波一致性与过度自信 (11篇)</a></li>
-<li><a href='#vln'>VLN (15篇)</a></li>
-<li><a href='#空间智能'>空间智能 (15篇)</a></li>
+<li><a href='#vln'>VLN (21篇)</a></li>
+<li><a href='#空间智能'>空间智能 (18篇)</a></li>
 </ol>
 </details>
 
@@ -11778,12 +11778,24 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='几何退化与可观测性'>几何退化与可观测性 (41篇)</h2>
+<h2 id='几何退化与可观测性'>几何退化与可观测性 (43篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-11</td><td>ZETA-NAV: Zero-Shot Traversability-Aware Navigation for Uncertain Off-Road Environments<br><a href='http://arxiv.org/pdf/2612.18174'>论文</a></td><td>本文针对越野环境中地形多变和未知障碍导致可通行性估计困难的问题，提出零样本可通行性感知导航框架ZETA-NAV，将视觉语言模型与开放词汇语义分割相结合，无需领域特定训练即可估计地形可通行性。<br>
+◆ 方法上，利用VLM识别地形类别与可通行性先验，通过开放词汇分割进行空间定位，并与LiDAR观测融合构建导航代价地图。<br>
+◆ 引入不确定性驱动的反馈机制，监测规划路径并在检测到不确定区域时重新查询VLM，同时导航过程中动态更新地形词汇表以纳入新识别的类别。<br>
+◆ 在六个越野仿真环境中与五个基线方法对比，每种方法150次试验，实现100%成功率、零碰撞，每次运行仅需0.95次VLM重查询，相比固定间隔查询减少90.2%。<br>
+◆ 消融实验表明分割质量、VLM预测一致性和历史地形先验的保留均影响导航性能。<br>
+◆ 真实世界实验进一步验证了仅使用车载RGB相机和LiDAR即可实现无碰撞导航。</td></tr>
+<tr><td>2026-12-11</td><td>RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation<br><a href='http://arxiv.org/pdf/2612.17894'>论文</a></td><td>RigSplat针对公开驾驶数据集中位姿误差导致多传感器重建质量下降的问题，提出一种在传感器支架层面联合优化场景、支架运动及相机与激光雷达安装参数的动态高斯模拟器。<br>
+◆ 核心方法是将位姿误差建模为支架级共享运动与传感器安装参数，联合细化场景、支架轨迹和相机/激光雷达外参。<br>
+◆ 在PandaSet、Argoverse 2和nuScenes上取得最优的留出相机重建效果，激光雷达保真度也具有竞争力。<br>
+◆ 支架细化具有泛化性，集成到SplatAD后在三数据集上均提升留出PSNR。<br>
+◆ 下游感知实验中，预训练激光雷达检测器在RigSplat渲染上的nuScenes检测分数比SplatAD高2.2至9.3分，无需微调。<br>
+◆ 固定相机-激光雷达重建与支架后学习雷达模型，实现相机、激光雷达和雷达统一渲染，雷达检测F1与NeuRadar相当，是首个覆盖三大主要传感器模态的高斯泼溅驾驶模拟器。</td></tr>
 <tr><td>2026-12-10</td><td>Boosting Driving World Models with LiDAR Supervision<br><a href='http://arxiv.org/pdf/2612.17126'>论文</a> | <a href='https://github.com/stephecw/JoLI'>代码</a></td><td>论文针对驾驶世界模型仅依赖图像几何监督、忽视360度LiDAR精确测量的不足，提出JoLI——首个联合生成RGB视频与LiDAR距离图像的开源驾驶世界模型。<br>
 ◆ 采用双流架构与基于射线的跨模态注意力，利用LiDAR测量提升视频生成，且推理时无需LiDAR输入。<br>
 ◆ 提出轨迹对齐的AdaLN与基于raxel的条件化，实现空间显式的运动引导。<br>
@@ -12186,12 +12198,47 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='vln'>VLN (15篇)</h2>
+<h2 id='vln'>VLN (21篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-11</td><td>TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation<br><a href='http://arxiv.org/pdf/2612.18284'>论文</a></td><td>针对免训练智能体视觉语言导航中模型与环境反复交互导致token开销大的问题，论文提出TERN系统，将语义推理与几何执行解耦，仅用单一通用视觉语言模型完成导航。<br>
+◆ 方法上无需额外学习组件，通过多视角观察与图像空间目标选择，使模型单次交互即可获取周边上下文并直接以可见目的地表达导航意图，无需检测、分割或路点预测网络。<br>
+◆ 底层执行器利用几何信息将目标落地为可行的可导航运动，而模型保留对观察时机、目标选择、离散调整与停止的控制权。<br>
+◆ 在R2R-CE和RxR-CE完整val-unseen划分上成功率分别达87.8%和93.9%，较最强基线提升6.3和3.5个百分点。<br>
+◆ 在R2R-CE rand100受控消融中，完整接口将成功率从77%提升至88%，同时工具调用减少62%、输入token减少43%。<br>
+◆ 结果表明，直接视觉目标选择配合几何执行即可实现高效智能体导航，无需辅助学习感知模块。</td></tr>
+<tr><td>2026-12-11</td><td>RPGNav: Reference-Route Progress Guidance for Online Topological Vision-Language Navigation<br><a href='http://arxiv.org/pdf/2612.18229'>论文</a></td><td>针对在线拓扑视觉语言导航中训练过度依赖逐步专家动作监督、未能充分利用参考轨迹顺序结构的问题，论文提出RPGNav框架，以节点级路线阶段监督增强在线拓扑规划。<br>
+◆ RP-DAgger将参考轨迹的路线顺序转化为在线探索中新发现节点的辅助标签，与传统专家动作模仿形成互补监督。<br>
+◆ RP-Planner学习指令条件表示，由辅助路线阶段预测与门控残差动作评分共享，使规划器内化路线排序线索以更明智地选择航点，且推理时无需参考轨迹。<br>
+◆ 在R2R-CE和RxR-CE上的实验表明，导航成功率与参考路线保真度均持续提升，说明路线阶段监督不仅促进到达目标，还提升了对参考路线的忠实跟随。<br>
+◆ 在Unitree G1人形机器人上的真实部署验证了RPGNav在顺序地标导航中的有效性，而基线方法在该场景下失败。</td></tr>
+<tr><td>2026-12-11</td><td>ST2Nav: Learning Spatio-Temporal Relations for Topological Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.18219'>论文</a></td><td>针对在线拓扑地图中首次发现顺序与最后观测顺序混杂、现有空间距离和步编码无法区分探索历史的问题，提出ST2Nav时空关系学习框架，将时序推理与拓扑规划相耦合。<br>
+◆ 训练阶段引入掩码时序关系恢复（MTR），利用视觉-语言上下文重建被掩码节点对的离散化首次发现与最后观测间隔。<br>
+◆ MTR不将时间戳视为静态查找索引，而是生成可微的软关系嵌入，与最短路径空间偏置一同注入时空图感知自注意力（ST-GASA）。<br>
+◆ 该耦合使任务级导航梯度能在单次前向传播中直接正则化时序关系学习与上游节点表示。<br>
+◆ 推理阶段绕过恢复头，直接查询已记录的关系，以可忽略的开销保留时空推理能力。<br>
+◆ 在R2R-CE、RxR-CE及真实机器人实验中均较骨干方法取得一致性能提升。</td></tr>
+<tr><td>2026-12-11</td><td>HeadFreeVLN: Bridging Actuation and Collision Gaps in Panoramic Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.18017'>论文</a></td><td>HeadFreeVLN针对全景视觉语言导航在真实部署中因中途障碍和底盘转向漂移导致不可靠的问题，提出无需改架构或从头重训的避障框架。<br>
+◆ 方法上，在参考路径上程序化放置障碍，利用现有导航网格合成历史一致的绕行轨迹，并对策略进行轻量后训练。<br>
+◆ 部署时引入虚拟航向接口，循环平移360度全景以解耦策略航向与底盘偏航，实现零旋转直线运动。<br>
+◆ 在留出障碍上，后训练将无碰撞成功率从39.6%提升至60.6%。<br>
+◆ 在驱动噪声下，虚拟航向接口相比车体旋转提升无碰撞成功率11.0个百分点，并在噪声R2R-CE和RxR-CE上分别减少58%和56%的撞墙步数。<br>
+◆ 在四轮转向机器人真实部署中，无碰撞成功率从0%提升至80%，车体旋转减少97.0%。</td></tr>
+<tr><td>2026-12-11</td><td>ViewFly: Semantic Viewpoint Goal Planning for Zero-Shot Aerial Vision-and-Language Navigation<br><a href='http://arxiv.org/pdf/2612.17877'>论文</a></td><td>本文针对零样本空中视觉语言导航中“到达目标不等于观察到目标”的问题，提出以语义视点目标为核心的ViewFly框架，将规划目标从物体位置转变为包含观察位置、终端朝向、观察距离和语言关系的视点。<br>
+◆ 提出语义视点目标表示，在目标可见时采样关系条件视点并按几何评分，目标不可见时用同一表示生成搜索视点，从而兼顾“左前方”等空间关系约束。<br>
+◆ 设计视点生命周期机制，锁定目标并仅在事件触发时调用视觉语言模型，每回合约调用6次，显著降低VLM调用开销。<br>
+◆ 轻量规划器仅用仿真特权代价训练，无需语言数据、专家轨迹或人工标注，即可一次前向完成飞行到视点并对齐朝向。<br>
+◆ 构建以关系为中心的基准ViewFly-Bench及视点感知评价指标，弥补现有评测忽视观察视角的不足。<br>
+◆ 在ViewFly-Bench、UAV-ON和AerialVLN-S三个基准上均取得最佳成功率，验证了方法的零样本泛化能力。</td></tr>
+<tr><td>2026-12-10</td><td>What Does GPT-6-Astra Score When Nothing Is Tailored to a Benchmark?<br><a href='http://arxiv.org/pdf/2612.17522'>论文</a></td><td>论文针对通用模型在机器人仿真中的得分受工具链和模拟器状态访问影响的问题，提出将每个基准作为独立主机上的服务运行，以隔离硬件与工具差异并评估原生策略。<br>
+◆ 构建了starRoboEval评估框架，将基准以服务形式部署在独立主机上，智能体仅接收任务指令、相机图像和机器人状态，由服务执行动作并判定成功。<br>
+◆ 在14个仿真基准上测试Native GPT-6-Astra Policy，涵盖桌面操作、家务任务、全身控制和导航，全程使用相同提示与决策循环，无示范数据或基准特定调优。<br>
+◆ 在12个有参考结果的基准中，该策略在11个上低于已发表参考值，如LIBERO为34.5%对99.9%，RoboDojo为20.0%对68.9%。<br>
+◆ 导航是唯一例外，在VLN-CE上373条路线中成功314条（84.2%），高于已发表的83.0%。<br>
+◆ 结果为在相同基准条件下衡量智能体工具链改动对性能的影响提供了基线。</td></tr>
 <tr><td>2026-12-10</td><td>Adaptive Fast-Slow UAV Navigation with Scene Complexity Awareness<br><a href='http://arxiv.org/pdf/2612.16456'>论文</a></td><td>论文针对无人机视觉语言导航中统一使用复杂VLM推理带来不必要延迟与算力开销的问题，提出快慢分离的自适应导航框架。<br>
 ◆ 将导航解耦为慢系统高层航点决策与快系统低层飞行执行，慢系统按当前导航状态难度动态调整VLM推理预算。<br>
 ◆ 快系统负责航点间运动规划，将选定航点转化为安全可执行轨迹。<br>
@@ -12285,12 +12332,33 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
-<h2 id='空间智能'>空间智能 (15篇)</h2>
+<h2 id='空间智能'>空间智能 (18篇)</h2>
 
 <div class="table-container">
 <table>
 <thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>
 <tbody>
+<tr><td>2026-12-11</td><td>ArcheOne-3D: Grounding Any 3D Object in the Wild<br><a href='http://arxiv.org/pdf/2612.19038'>论文</a> | <a href='https://github.com/ArcheOne-AI/ArcheOne-3D'>代码</a></td><td>论文针对现有MLLM以2D为中心、难以支撑3D空间智能的问题，提出ArcheOne-3D——首个3D原生的MLLM，可将图像与自然语言指令直接映射为结构化3D边界框实现指令引导的3D目标定位。<br>
+◆ 方法核心是将MLLM范式从2D图像-语言理解扩展到指令引导的3D目标定位，直接输出3D包围盒，并可引入深度输入增强空间感知。<br>
+◆ 提出了四类基于自然语言指令的3D定位任务，并兼顾标签与2D提示等常规任务，覆盖语义推理与空间理解。<br>
+◆ 构建了大规模数据集，含85.8万图像与深度图、469万3D框和850万指令-响应对，平均每图5.47个框。<br>
+◆ 在七种指令类型和四个定位基准上，ArcheOne-3D优于专用单目3D定位模型和空间理解模型，展现出强指令理解与空间定位能力。<br>
+◆ 基于该模型构建的VLA在RoboTwin2.0上成功率提升4.2%，体现了其向下游任务迁移的潜力。</td></tr>
+<tr><td>2026-12-11</td><td>LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence<br><a href='http://arxiv.org/pdf/2612.18693'>论文</a></td><td>LiveSpace针对连续视频流中需回答包括已离开视野对象在内的空间问题，提出无需训练、结合在线空间记忆构建与查询感知推理的框架。<br>
+◆ 随视频到达，用单目几何与目标检测增量构建持久3D对象实例、空间历史与相机轨迹的空间记忆，并建立场景观测的时间索引。<br>
+◆ 查询时采用“规划—检索—回答”流程，按问题识别所需证据，检索相关时间窗与空间记忆读数，在受限输入预算下组装紧凑上下文供冻结MLLM回答。<br>
+◆ 在UCS-Bench和OVO-S-Bench上，相同冻结MLLM下准确率优于均匀帧采样，并支持按输入流速率在线构建记忆与低延迟响应。<br>
+◆ 分析表明时间证据检索与持久空间记忆对空间推理具有互补收益。</td></tr>
+<tr><td>2026-12-11</td><td>RPGNav: Reference-Route Progress Guidance for Online Topological Vision-Language Navigation<br><a href='http://arxiv.org/pdf/2612.18229'>论文</a></td><td>本文针对在线拓扑视觉语言导航中训练过度依赖逐步专家动作监督、未能充分利用参考轨迹顺序结构的问题，提出参考路线进度引导框架RPGNav，以节点级路线阶段监督增强在线拓扑规划。<br>
+◆ 核心创新是RP-DAgger，将参考路线的顺序关系转化为在线探索中新发现节点的辅助标签，与传统专家动作模仿互补，充分利用轨迹的序列结构信息。<br>
+◆ RP-Planner在此基础上学习指令条件表征，共享用于辅助路线阶段预测与门控残差动作打分，使规划器内化路线顺序线索，且推理时无需参考轨迹。<br>
+◆ 在R2R-CE和RxR-CE上的大量实验表明，该方法在导航成功率和参考路线保真度上均取得一致提升，说明路线阶段监督能促进忠实跟随路线而非仅到达目标。<br>
+◆ 在Unitree G1人形机器人上的真实部署验证了RPGNav在顺序地标导航中的有效性，而基线方法在该场景下失败。</td></tr>
+<tr><td>2026-12-11</td><td>Follow the BEEP: Belief over Entities for Embodied Spatial Perception<br><a href='http://arxiv.org/pdf/2612.14252'>论文</a></td><td>论文提出BEEP，一种直接从RGB视图预测场景中实体状态分布的空间模型，解决具身空间感知中部分或完全不可见实体的度量估计问题。<br>
+◆ 方法将场景状态建模为对实体的信念分布，根据查询指定物体、房间或相机集合，估计每个匹配实体的位置、尺寸和朝向等度量3D属性分布，即使实体仅部分可见或完全不可见。<br>
+◆ 采用冻结的视觉语言模型智能体以该信念分布作为唯一接口进行空间推理和主动探索，分布扩散量化为估计不确定性，指导智能体何处查看及何时停止。<br>
+◆ 模型仅用3D标注训练，在被动空间问答、无位姿RGB的3D定位、主动具身问答和目标导航等十三项基准中十二项领先。<br>
+◆ 在新提出的BEEP-Bench及ReVSI、Multi3DRefer上分别超越最佳先前方法24.9、8.1和5.5个点。</td></tr>
 <tr><td>2026-12-10</td><td>Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding<br><a href='http://arxiv.org/pdf/2612.17323'>论文</a> | <a href='https://insait-institute.github.io/EvidenceThinker/'>代码</a></td><td>论文针对视频空间推理中模型仅靠最终答案监督、易利用训练分布偏差而忽视视觉证据的问题，提出“Thinking with Spatial Evidence”框架，通过显式监督任务驱动的3D证据定位与基于该证据的空间推理来学习空间问答。<br>
 ◆ 将空间问答分解为两阶段：先由视觉语言模型预测逐帧带方向的3D边界框作为任务驱动对象实例，再利用估计的相机位姿对齐融合到统一参考坐标系。<br>
 ◆ 第二阶段让视觉语言模型同时基于视频和预测的3D证据回答问题，实现证据定位与证据条件下的空间推理共享同一几何证据。<br>
@@ -12337,11 +12405,6 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 ◆ 提出无几何依赖的声学校准与多会话推理流程，弥合仿真到现实的差距，并在未见真实房间中逐步精化重建结果。<br>
 ◆ 在带家具房间中取得0.83的SSIM，验证了方法有效性。<br>
 ◆ 为普适空间智能提供可扩展、低侵入的楼层平面图推断新路径。</td></tr>
-<tr><td>2026-12-09</td><td>Follow the BEEP: Belief over Entities for Embodied Spatial Perception<br><a href='http://arxiv.org/pdf/2612.14252'>论文</a></td><td>论文提出BEEP，一种直接从RGB视图预测场景中实体状态分布的空间模型，解决具身空间感知中部分或完全不可见实体的度量估计问题。<br>
-◆ 方法将场景状态建模为对实体的信念分布，根据查询指定物体、房间或相机集合，估计每个匹配实体的位置、尺寸和朝向等度量3D属性分布，即使实体仅部分可见或完全不可见。<br>
-◆ 采用冻结的视觉语言模型智能体以该信念分布作为唯一接口进行空间推理和主动探索，分布扩散量化为估计不确定性，指导智能体何处查看及何时停止。<br>
-◆ 模型仅用3D标注训练，在被动空间问答、无位姿RGB的3D定位、主动具身问答和目标导航等十三项基准中十二项领先。<br>
-◆ 在新提出的BEEP-Bench及ReVSI、Multi3DRefer上分别超越最佳先前方法24.9、8.1和5.5个点。</td></tr>
 <tr><td>2026-12-08</td><td>GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning<br><a href='http://arxiv.org/pdf/2612.13697'>论文</a></td><td>GeoCompass针对图像中物体表观位置与尺寸受场景结构和相机配置共同影响的问题，提出将相机几何同时作为输入模态和预测目标的几何视觉语言模型，以视角几何为共同参照统一场景重建与空间关系推理。<br>
 ◆ 设计专用相机编码器，将提供的相机参数融入多模态表示，相机token通过共享注意力与几何及语义特征交互。<br>
 ◆ 联合几何与语言学习，把相机估计与深度及三维场景结构耦合，在学习回答空间问题时保留几何监督。<br>
@@ -12384,4 +12447,4 @@ RaSFNet在SemanticKITTI和nuScenes验证集上分别取得70.2%和77.7%的mIoU�
 <div align='right'><a href='#top'>↑ 返回顶部</a></div>
 
 ---
-> 更新于: 2026.12.13
+> 更新于: 2026.12.14
