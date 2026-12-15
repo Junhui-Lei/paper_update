@@ -187,7 +187,8 @@ function updateAbstractToggle() {
   if (button.hidden) return;
   const allOpen = filtered.every(p => !p.summary || expandedIds.has(p.id));
   button.setAttribute('aria-expanded', allOpen);
-  button.querySelector('span').textContent = allOpen ? '收起全部摘要' : '展开全部摘要';
+  const scope = $('query').value.trim() ? '匹配' : $('month').value ? '本月' : group ? '本组' : '全部';
+  button.querySelector('span').textContent = (allOpen ? '收起' : '展开') + scope + '摘要';
 }
 function syncAbstracts() {
   updateAbstractToggle();

@@ -457,19 +457,40 @@ def write_paper_table(f, papers, summary_page=None, expanded=False):
     f.write('</tbody>\n</table>\n\n')
 
 
-def write_month_summaries(folder, name, month, entries):
+def write_abstract_toggle(f, label, papers):
+    f.write(f'<details>\n<summary><strong>{label}</strong> · {len(papers)} 篇</summary>\n\n')
+    write_paper_table(f, papers, expanded=True)
+    f.write('</details>\n\n')
+
+
+def write_group_overviews(f, slug, papers):
+    """超长分组在 GitHub 上保留所有论文的首段和对应全文入口。"""
+    f.write(f'<details>\n<summary><strong>展开本组摘要</strong> · {len(papers)} 篇首段</summary>\n\n')
+    for paper in papers:
+        month = paper['date'][:7]
+        link = f'./{slug}/{month}.md#p-{paper["id"]}'
+        overview = re.split(r'◆|\n', paper['summary'].lstrip('◆ \n'))[0]
+        f.write(f'<p><a href="{link}">{paper["id"]}</a> · {html.escape(overview)}</p>\n')
+    f.write('\n</details>\n\n')
+
+
+def write_summary_page(folder, name, months, filename):
     slug = topic_slug(name)
-    path = folder / slug / f'{month}.md'
+    path = folder / slug / filename
     path.parent.mkdir(exist_ok=True)
     with path.open('w', encoding='utf-8') as f:
-        f.write(f'# {name} · {month}\n\n[← 返回本月目录](../{slug}.md#m-{month})\n')
-        for paper in entries:
-            f.write(f'\n<a name="p-{paper["id"]}"></a>\n')
-            f.write(f'<h2>{html.escape(paper["title"])}</h2>\n\n')
-            f.write(f'{paper["date"]} · [PDF]({paper["pdf"]})')
-            if paper['code']:
-                f.write(f' · [代码]({paper["code"]})')
-            f.write(f'\n\n<p>{format_summary_html(paper["summary"])}</p>\n')
+        f.write(f'# {name} · 论文摘要\n\n[← 返回分组](../{slug}.md)\n')
+        for month, entries in months.items():
+            f.write(f'\n<a name="m-{month}"></a>\n')
+            f.write(f'<details open>\n<summary><strong>{month} · 展开或收起本月摘要</strong> · {len(entries)} 篇</summary>\n\n')
+            for paper in entries:
+                f.write(f'<a name="p-{paper["id"]}"></a>\n')
+                f.write(f'<h2>{html.escape(paper["title"])}</h2>\n\n')
+                f.write(f'{paper["date"]} · [PDF]({paper["pdf"]})')
+                if paper['code']:
+                    f.write(f' · [代码]({paper["code"]})')
+                f.write(f'\n\n<p>{format_summary_html(paper["summary"])}</p>\n\n')
+            f.write(f'</details>\n\n[← 返回本月目录](../{slug}.md#m-{month})\n')
     return path.relative_to(folder)
 
 
@@ -508,18 +529,16 @@ def json_to_md(filename, md_filename,
             count = sum(map(len, topics.values()))
             f.write(f'<details>\n<summary><strong>展开全部摘要</strong> · 本页 {count} 篇</summary>\n\n')
             for topic, papers in topics.items():
-                slug = topic_slug(topic)
-                f.write(f'<h3 id="summaries-{slug}">{html.escape(topic)}</h3>\n\n')
+                f.write(f'<p><strong>{html.escape(topic)}</strong></p>\n\n')
                 write_paper_table(f, papers, expanded=True)
             f.write('</details>\n\n')
 
         for topic, papers in topics.items():
             slug = topic_slug(topic)
             f.write(f'<h2 id="{slug}">{html.escape(topic)}</h2>\n\n')
-            f.write(f'[连读本组 {len(papers)} 篇摘要](#summaries-{slug})')
             if topic in archive:
-                f.write(f' · [查看全部 {len(archive[topic])} 篇 →]({docs}/topics/{slug}.md)')
-            f.write('\n\n')
+                f.write(f'[查看全部 {len(archive[topic])} 篇 →]({docs}/topics/{slug}.md)\n\n')
+            write_abstract_toggle(f, '展开本组摘要', papers)
             write_paper_table(f, papers)
             if use_b2t:
                 f.write('[↑ 返回顶部](#top)\n\n')
@@ -558,14 +577,27 @@ def archive_to_md(archive_json_path, archive_md_path, active_topics=None):
         months = {}
         for paper in papers:
             months.setdefault(paper['date'][:7], []).append(paper)
-        with (folder / f'{topic_slug(name)}.md').open('w', encoding='utf-8') as f:
+        slug = topic_slug(name)
+        with (folder / f'{slug}.md').open('w', encoding='utf-8') as f:
             f.write(f'# {name}\n\n[← 全部分组](../archive.md) · 共 **{len(papers)}** 篇\n\n')
+            # 同一页保留整组、月份和逐篇入口，长列表的月摘要另页展示。
+            summary_page = None
+            if len(papers) > 800:
+                write_group_overviews(f, slug, papers)
+            else:
+                write_abstract_toggle(f, '展开本组摘要', papers)
+                if len(papers) > 270:
+                    summary_page = write_summary_page(folder, name, months, '摘要.md')
             if len(months) > 1:
                 f.write(' · '.join(f'[{month}](#m-{month})' for month in months) + '\n')
             for month, entries in months.items():
                 f.write(f'\n<h2 id="m-{month}">{month} · {len(entries)} 篇</h2>\n\n')
-                # 大分组在一页保留全部标题，摘要按月拆分以便 GitHub 预览。
-                summary_page = write_month_summaries(folder, name, month, entries) if len(papers) > 800 else None
+                if len(papers) > 800:
+                    summary_page = write_summary_page(folder, name, {month: entries}, f'{month}.md')
+                if summary_page:
+                    f.write(f'[展开本月摘要 · {len(entries)} 篇](./{summary_page}#m-{month})\n\n')
+                else:
+                    write_abstract_toggle(f, '展开本月摘要', entries)
                 write_paper_table(f, entries, summary_page)
                 f.write('[↑ 返回顶部](#top)\n')
     return topics
