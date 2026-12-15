@@ -1,13 +1,16 @@
-<p align="center">
-  <h1 align="center"><br><ins>CV-ARXIV-DAILY</ins><br>Automatically Update CV Papers Daily using Github Actions</h1>
- 
-</p>
+![计算机视觉论文速递 · arXiv Daily](./banner.svg)
 
+## 浏览论文
 
+在 [全部分组](./archive.md) 选择研究方向，即可按月份浏览该组收录的全部论文。点击标题打开 PDF，点击「摘要」展开要点。
 
-##
+要在组内搜索，请下载 [离线网页版](./index.html) 并用浏览器打开。在 GitHub 文件页点击右上角的 **Download raw file** 即可下载单个 HTML 文件。
 
-This repository hosts the source code for cv-arxiv-daily, an useful sripts to fetch arxiv paper daily. 
+- 选择左侧分组，手机上点分组名左边的菜单。点击列表图标可切换为紧凑视图。
+- 按 `/` 搜索当前分组的标题、作者、arXiv ID 或摘要。月份和关键词可以一起筛选。
+- 点击论文右上角的书签加入「我的收藏」。收藏保存在当前浏览器中。
+
+总览按 arXiv ID 去重，各分组分别计数。停止订阅的分组仍可从「历史分组」进入。
 
 ## Overview
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>计算机视觉论文库 · arXiv Daily</title>
+  <style>/* styles */</style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#all" aria-label="arXiv Daily 首页">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+          <path d="m2 27 18 10 18-10-6-3.4-12 6.6-12-6.6z" fill="#1447c6"/>
+          <path d="m2 19 18 10 18-10-6-3.4-12 6.6-12-6.6z" fill="#3270fa"/>
+          <path d="M2 11 20 1l18 10-18 10z" fill="#689cff"/>
+          <path d="M2 11 20 1v20z" fill="#3d7dff"/>
+        </svg>
+        <span>arXiv Daily</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#all" data-page="papers">论文库</a>
+        <a href="#saved" data-page="saved">我的收藏</a>
+        <a href="#labs" data-page="labs">实验室</a>
+      </nav>
+      <label class="search">
+        <i data-icon="search"></i>
+        <input id="query" type="search" placeholder="搜索论文、作者或关键词" aria-label="搜索论文、作者或关键词" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <button id="theme" class="square" aria-label="切换深色模式" title="切换深色模式"><i data-icon="moon"></i></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="banner">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <h1>计算机视觉论文库</h1>
+      <div class="stats">
+        <span><i data-icon="file"></i><b id="total"></b> 篇论文</span>
+        <span><i data-icon="layers"></i><b id="numGroups"></b> 个分组</span>
+        <span><i data-icon="calendar"></i><span id="dates"></span></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside id="sidebar" aria-label="切换分组"></aside>
+      <div class="results">
+        <div class="toolbar">
+          <div class="heading">
+            <button id="openGroups" class="square" aria-label="选择分组" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+            <h2 id="heading"></h2>
+            <span id="count" role="status"></span>
+          </div>
+          <div class="tools">
+            <label class="select" id="monthControl">
+              <i data-icon="calendar"></i><span id="monthLabel">全部月份</span><i data-icon="down"></i>
+              <select id="month" aria-label="按月份筛选"></select>
+            </label>
+            <label class="select">
+              <i data-icon="sort"></i><span id="orderLabel">最新优先</span><i data-icon="down"></i>
+              <select id="order" aria-label="排序方式"></select>
+            </label>
+            <div class="views" role="group" aria-label="列表样式">
+              <button class="square" id="cards" title="摘要视图" aria-label="摘要视图"><i data-icon="cards"></i></button>
+              <button class="square" id="compact" title="紧凑列表" aria-label="紧凑列表"><i data-icon="list"></i></button>
+            </div>
+          </div>
+        </div>
+        <section id="items" aria-label="浏览结果"></section>
+        <div id="pageNav" aria-label="翻页"></div>
+      </div>
+    </div>
+  </main>
+  <div id="shade" hidden></div>
+  <button id="up" class="square" title="返回顶部" aria-label="返回顶部" hidden><i data-icon="up"></i></button>
+  <script type="application/json" id="data">/* data */</script>
+  <script>/* script */</script>
+</body>
+</html>

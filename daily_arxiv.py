@@ -11,6 +11,7 @@ import time
 import html
 import feedparser
 import random
+from pathlib import Path
 
 logging.basicConfig(format='[%(asctime)s %(levelname)s] %(message)s',
                     datefmt='%m/%d/%Y %H:%M:%S',
@@ -539,252 +540,162 @@ def format_summary_html(summary: str) -> str:
     return "<br>\n".join(html.escape(line.strip()) for line in lines if line.strip())
 
 
+def topic_slug(topic):
+    return re.sub(r'\W+', '-', topic.lower())
+
+
+def parse_paper(paper_id, entry):
+    parts = entry.strip().rstrip('|').split('|', 6)
+    if len(parts) < 7:
+        return None
+    _, date, title, author, pdf, code, summary = (part.strip() for part in parts)
+
+    def link(value):
+        match = re.search(r'\((https?://[^)]+)\)', value)
+        if match:
+            return match.group(1)
+        return value if value.startswith(('http://', 'https://')) else ''
+
+    return {
+        'id': paper_id, 'date': date.replace('**', ''), 'title': title, 'author': author,
+        'pdf': link(pdf).replace('http://arxiv.org/', 'https://arxiv.org/'),
+        'code': link(code), 'summary': '' if summary in ('无', 'null') else summary,
+    }
+
+
+def read_topics(filename):
+    try:
+        data = json.loads(Path(filename).read_text(encoding='utf-8'))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    topics = {}
+    for topic, entries in data.items():
+        papers = [parse_paper(key, entry) for key, entry in sort_papers(entries).items()]
+        topics[topic] = [paper for paper in papers if paper]
+    return {topic: papers for topic, papers in topics.items() if papers}
+
+
+def write_paper_table(f, papers):
+    f.write('<table>\n<thead><tr><th>日期</th><th>论文</th></tr></thead>\n<tbody>\n')
+    for paper in papers:
+        title = html.escape(paper['title'])
+        if paper['pdf']:
+            title = f'<a href="{html.escape(paper["pdf"])}">{title}</a>'
+        if paper['code']:
+            title += f' · <a href="{html.escape(paper["code"])}">代码</a>'
+        date = paper['date'].replace('-', '.')
+        f.write(f'<tr><td>{date}</td><td>{title}')
+        if paper['summary']:
+            f.write('<details><summary>摘要</summary>')
+            f.write(format_summary_html(paper['summary']))
+            f.write('</details>')
+        f.write('</td></tr>\n')
+    f.write('</tbody>\n</table>\n\n')
+
+
 def json_to_md(filename, md_filename,
                task='',
                to_web=False,
                use_title=True,
                use_tc=True,
                show_badge=True,
-               use_b2t=True):
-    """生成Markdown文件并应用最终过滤"""
+               use_b2t=True,
+               archive=None):
+    """首页展示近期论文，每个分组链接到未裁剪的完整列表。"""
     today = datetime.date.today().strftime('%Y.%m.%d')
-    
-    # 1. 加载并过滤数据
-    try:
-        with open(filename, "r") as f:
-            data = json.load(f)
-            
-        # 应用最终过滤
-        for topic in list(data.keys()):
-            data[topic] = filter_old_papers(data[topic])
-            if not data[topic]:
-                del data[topic]
-                
-    except (FileNotFoundError, json.JSONDecodeError):
-        data = {}
-    
-    # 2. 创建Markdown文件
-    with open(md_filename, "w+", encoding="utf-8") as f:
-        # 添加标题和介绍
-        f.write(f"# 计算机视觉领域最新论文 ({today})\n\n")
-        f.write("> 每日自动更新计算机视觉领域的最新arXiv论文\n\n")
-        f.write("> 使用说明: [点击查看](./docs/README.md#usage)\n\n")
-        
-        # 3. 优化表格CSS
-#         f.write("""<style>
-# .table-container {
-#   overflow-x: auto;
-#   margin-bottom: 20px;
-# }
-# table {
-#   width: 100%;
-#   font-size: 0.85em;
-#   border-collapse: collapse;
-# }
-# th, td {
-#   border: 1px solid #ddd;
-#   padding: 10px;
-#   text-align: left;
-#   vertical-align: top;
-# }
-# th {
-#   background-color: #f8f9fa;
-#   font-weight: bold;
-#   position: sticky;
-#   top: 0;
-# }
-# /* 标题列样式 */
-# td:nth-child(2) {
-#   max-width: none;
-#   word-wrap: break-word;
-#   overflow-wrap: anywhere;
-# }
-# td:nth-child(4) {
-#   max-width: 400px;
-#   word-wrap: break-word;
-#   line-height: 1.6;
-# }
-# /* 响应式设计 */
-# @media (max-width: 768px) {
-#   .table-container {
-#     font-size: 0.75em;
-#     display: block;
-#     overflow-x: auto;
-#   }
-#   td:nth-child(2) {
-#     min-width: 200px;
-#   }
-# }
-# </style>\n\n""")
-        
-        # 4. 添加目录（如果需要）
+    topics = {}
+    for name, papers in read_topics(filename).items():
+        recent = [p for p in papers if is_date_above_min(p['date'])]
+        if recent:
+            topics[name] = recent
+    if archive is None:
+        archive = read_topics(Path(filename).with_name('archive.json'))
+    docs = '.' if to_web or Path(md_filename).parent == Path(filename).parent else './docs'
+    with open(md_filename, "w", encoding="utf-8") as f:
+        f.write(f'![计算机视觉论文速递 · arXiv Daily]({docs}/banner.svg)\n\n')
+        f.write(f'更新于 {today} · [全部分组]({docs}/archive.md) · '
+                f'[离线网页版]({docs}/index.html) · [使用说明]({docs}/README.md#浏览论文)\n\n')
         if use_tc:
-            f.write("<details>\n<summary>分类目录</summary>\n<ol>\n")
-            for keyword in data.keys():
-                if data[keyword]:
-                    kw_slug = re.sub(r'\W+', '-', keyword.lower())
-                    f.write(f"<li><a href='#{kw_slug}'>{keyword}</a></li>\n")
-            f.write("</ol>\n</details>\n\n")
-        
-        # 5. 添加各个主题部分
-        for keyword, papers in data.items():
-            if not papers:
-                continue
-                
-            kw_slug = re.sub(r'\W+', '-', keyword.lower())
-            f.write(f"<h2 id='{kw_slug}'>{keyword}</h2>\n\n")
-            
-            f.write('<div class="table-container">\n')
-            f.write("<table>\n")
-            f.write("<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>\n")
-            f.write("<tbody>\n")
-            
-            sorted_papers = sort_papers(papers).items()
-            
-            for paper_id, paper_entry in sorted_papers:
-                entry_parts = paper_entry.strip().split('|')
-                if len(entry_parts) >= 7:
-                    date_str = entry_parts[1].strip()
-                    title = entry_parts[2].strip()
-                    paper_link = entry_parts[4].strip()
-                    code_link = entry_parts[5].strip()
-                    summary = entry_parts[6].strip()
-                    
+            f.write('| 论文分组 | 本页速览 | 完整收录 |\n| --- | ---: | ---: |\n')
+            for topic, papers in topics.items():
+                slug = topic_slug(topic)
+                count = len(archive.get(topic, []))
+                full = f'[查看全部 {count} 篇]({docs}/topics/{slug}.md)' if count else '—'
+                f.write(f'| {topic} | [{len(papers)} 篇](#{slug}) | {full} |\n')
+            f.write('\n')
 
-                    if not is_date_above_min(date_str):
-                        continue
-                    
-                    if not summary or summary in ["无", "null"]:
-                        summary = "摘要生成中..."
-                    
-                    # 构建标题+链接单元格
-                    paper_url_match = re.search(r'\((https?://[^)]+)\)', paper_link)
-                    if paper_url_match:
-                        paper_url = paper_url_match.group(1)
-                        title_display = f"{html.escape(title)}<br><a href='{paper_url}'>论文</a>"
-                    else:
-                        title_display = html.escape(title)
-
-                    if code_link not in ["无", "null", ""]:
-                        code_url_match = re.search(r'\((https?://[^)]+)\)', code_link)
-                        if not code_url_match:
-                            # code_link 是裸 URL
-                            code_url_match2 = re.match(r'https?://', code_link)
-                            if code_url_match2:
-                                title_display += f" | <a href='{code_link}'>代码</a>"
-                        else:
-                            code_url = code_url_match.group(1)
-                            title_display += f" | <a href='{code_url}'>代码</a>"
-
-                    f.write("<tr>")
-                    f.write(f"<td>{html.escape(date_str)}</td>")
-                    f.write(f"<td>{title_display}</td>")
-                    f.write(f"<td>{format_summary_html(summary)}</td>")
-                    f.write("</tr>\n")
-            
-            f.write("</tbody>\n")
-            f.write("</table>\n")
-            f.write("</div>\n\n")
-            
+        for topic, papers in topics.items():
+            slug = topic_slug(topic)
+            f.write(f'<h2 id="{slug}">{html.escape(topic)}</h2>\n\n')
+            if topic in archive:
+                f.write(f'[查看全部 {len(archive[topic])} 篇 →]({docs}/topics/{slug}.md)\n\n')
+            write_paper_table(f, papers)
             if use_b2t:
-                f.write(f"<div align='right'><a href='#top'>↑ 返回顶部</a></div>\n\n")
-        
-        # 7. 添加归档链接（归档内容在独立页面）
-        f.write("<h2 id='archive'>归档</h2>\n\n")
-        archive_link = "./archive.md" if to_web else "./docs/archive.md"
-        f.write(f"> [点击查看所有历史论文归档]({archive_link})\n\n")
-
-        # 8. 添加页脚
-        f.write("---\n")
-        f.write("> 本列表自动生成 | [反馈问题](https://github.com/your-repo/issues)\n")
-        f.write(f"> 更新于: {today}\n")
-
+                f.write('[↑ 返回顶部](#top)\n\n')
+        f.write(f'## 归档\n\n[浏览全部分组及历史论文]({docs}/archive.md)\n\n')
+        f.write('---\n> 本列表自动生成\n')
     logging.info(f"{task} 已完成，保存到 {md_filename}")
 
-def archive_to_md(archive_json_path, archive_md_path):
-    """将归档数据生成独立的 Markdown 页面"""
-    today = datetime.date.today().strftime('%Y.%m.%d')
 
-    try:
-        with open(archive_json_path, "r") as f:
-            archive_data = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        archive_data = {}
-
-    if not archive_data:
-        logging.info("归档数据为空，跳过生成")
-        return
-
-    with open(archive_md_path, "w", encoding="utf-8") as f:
-        f.write(f"# 历史论文归档 ({today})\n\n")
-        f.write("> 所有历史论文完整归档，按分类展示\n\n")
-
-        # 目录
-        f.write("<details>\n<summary>分类目录</summary>\n<ol>\n")
-        for keyword in archive_data.keys():
-            if archive_data[keyword]:
-                kw_slug = re.sub(r'\W+', '-', keyword.lower())
-                f.write(f"<li><a href='#{kw_slug}'>{keyword} ({len(archive_data[keyword])}篇)</a></li>\n")
-        f.write("</ol>\n</details>\n\n")
-
-        # 各分类表格
-        for keyword, papers in archive_data.items():
-            if not papers:
+def archive_to_md(archive_json_path, archive_md_path, active_topics=None):
+    """每组一个独立文件，保留历史分组和按月导航。"""
+    topics = read_topics(archive_json_path)
+    if not topics:
+        return {}
+    folder = Path(archive_md_path).parent / 'topics'
+    folder.mkdir(exist_ok=True)
+    active = [name for name in active_topics or [] if name in topics]
+    other = [name for name in topics if name not in active]
+    with open(archive_md_path, 'w', encoding='utf-8') as f:
+        f.write('# 论文归档\n\n')
+        f.write(f'[← 近期论文](./index.md) · 共 {len(topics)} 个分组\n')
+        for heading, names in [('当前订阅', active), ('历史分组', other)]:
+            if not names:
                 continue
+            f.write('\n')
+            if active:
+                f.write(f'## {heading}\n\n')
+            f.write('| 论文分组 | 收录篇数 | 日期范围 |\n| --- | ---: | --- |\n')
+            for name in names:
+                papers = topics[name]
+                slug = topic_slug(name)
+                f.write(f'| <a name="{slug}"></a>[{name}](./topics/{slug}.md) | {len(papers)} '
+                        f'| {papers[-1]["date"]} 至 {papers[0]["date"]} |\n')
 
-            kw_slug = re.sub(r'\W+', '-', keyword.lower())
-            f.write(f"<h2 id='{kw_slug}'>{keyword} ({len(papers)}篇)</h2>\n\n")
-            f.write('<div class="table-container">\n')
-            f.write("<table>\n")
-            f.write("<thead><tr><th>日期</th><th>标题</th><th>摘要</th></tr></thead>\n")
-            f.write("<tbody>\n")
+    for name, papers in topics.items():
+        months = {}
+        for paper in papers:
+            months.setdefault(paper['date'][:7], []).append(paper)
+        with (folder / f'{topic_slug(name)}.md').open('w', encoding='utf-8') as f:
+            f.write(f'# {name}\n\n[← 全部分组](../archive.md) · 共 **{len(papers)}** 篇\n\n')
+            if len(months) > 1:
+                f.write(' · '.join(f'[{month}](#m-{month})' for month in months) + '\n')
+            for month, entries in months.items():
+                f.write(f'\n<h2 id="m-{month}">{month} · {len(entries)} 篇</h2>\n\n')
+                write_paper_table(f, entries)
+                f.write('[↑ 返回顶部](#top)\n')
+    return topics
 
-            sorted_papers = sort_papers(papers).items()
 
-            for paper_id, paper_entry in sorted_papers:
-                entry_parts = paper_entry.strip().split('|')
-                if len(entry_parts) >= 7:
-                    date_str = entry_parts[1].strip()
-                    title = entry_parts[2].strip()
-                    paper_link = entry_parts[4].strip()
-                    code_link = entry_parts[5].strip()
-                    summary = entry_parts[6].strip()
+def build_library(topics, active_topics, repos_path, output):
+    """将网页和数据打包为可直接离线打开的单个 HTML 文件。"""
+    web = Path(__file__).parent / 'web'
+    template = (web / 'index.html').read_text(encoding='utf-8')
+    repos = {}
+    if repos_path and Path(repos_path).exists():
+        repos = json.loads(Path(repos_path).read_text(encoding='utf-8'))
+    data = {
+        'active': list(active_topics),
+        'slugs': {name: topic_slug(name) for name in topics},
+        'topics': topics,
+        'labs': repos,
+    }
+    payload = json.dumps(data, ensure_ascii=False, indent=1).replace('<', r'\u003c')
+    page = (template.replace('/* styles */', (web / 'library.css').read_text(encoding='utf-8'))
+            .replace('/* script */', (web / 'library.js').read_text(encoding='utf-8'))
+            .replace('/* data */', payload))
+    Path(output).write_text(page, encoding='utf-8')
 
-                    if not summary or summary in ["无", "null"]:
-                        summary = "摘要生成中..."
-
-                    paper_url_match = re.search(r'\((https?://[^)]+)\)', paper_link)
-                    if paper_url_match:
-                        paper_url = paper_url_match.group(1)
-                        title_display = f"{html.escape(title)}<br><a href='{paper_url}'>论文</a>"
-                    else:
-                        title_display = html.escape(title)
-
-                    if code_link not in ["无", "null", ""]:
-                        code_url_match = re.search(r'\((https?://[^)]+)\)', code_link)
-                        if not code_url_match:
-                            code_url_match2 = re.match(r'https?://', code_link)
-                            if code_url_match2:
-                                title_display += f" | <a href='{code_link}'>代码</a>"
-                        else:
-                            code_url = code_url_match.group(1)
-                            title_display += f" | <a href='{code_url}'>代码</a>"
-
-                    f.write("<tr>")
-                    f.write(f"<td>{html.escape(date_str)}</td>")
-                    f.write(f"<td>{title_display}</td>")
-                    f.write(f"<td>{format_summary_html(summary)}</td>")
-                    f.write("</tr>\n")
-
-            f.write("</tbody>\n")
-            f.write("</table>\n")
-            f.write("</div>\n\n")
-            f.write(f"<div align='right'><a href='#top'>↑ 返回顶部</a></div>\n\n")
-
-        f.write("---\n")
-        f.write(f"> 更新于: {today}\n")
-
-    logging.info(f"归档页面已生成: {archive_md_path}")
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
@@ -934,7 +845,7 @@ def append_github_repos_to_md(md_path: str, json_path: str):
 
     for org, repos in data.items():
         display_name = org_names.get(org, org)
-        repos_md += f"<h3>{display_name}</h3>\n\n"
+        repos_md += f"<details><summary>{display_name} · {len(repos)} 个项目</summary>\n\n"
         repos_md += '<div class="table-container">\n<table>\n'
         repos_md += "<thead><tr><th>项目</th><th>Stars</th><th>简介</th></tr></thead>\n<tbody>\n"
 
@@ -946,7 +857,7 @@ def append_github_repos_to_md(md_path: str, json_path: str):
             desc = html.escape(r.get("chinese_desc", r.get("description", ""))[:80])
             repos_md += f"<tr><td><a href='{url}'>{name}</a></td><td>{stars}</td><td>{desc}</td></tr>\n"
 
-        repos_md += "</tbody>\n</table>\n</div>\n\n"
+        repos_md += "</tbody>\n</table>\n</div>\n</details>\n\n"
 
     # 插入到页脚 --- 之前
     if "---\n> 本列表自动生成" in content:
@@ -968,9 +879,6 @@ def demo(**config):
     keywords = config['kv']
     max_results = config['max_results']
     publish_readme = config['publish_readme']
-    publish_gitpage = config['publish_gitpage']
-    publish_wechat = config['publish_wechat']
-    show_badge = config['show_badge']
     update_links = config['update_paper_links']
     
     # 读取现有数据（用于保留已有摘要）
@@ -1001,57 +909,42 @@ def demo(**config):
             data_collector_web.append(data_web)
         logging.info("获取每日论文完成")
     
-    # 更新README.md
-    if publish_readme:
-        json_file = config['json_readme_path']
-        md_file = config['md_readme_path']
+    for target in ('readme', 'gitpage', 'wechat'):
+        if not config[f'publish_{target}']:
+            continue
+        json_file = config[f'json_{target}_path']
         if update_links:
             update_paper_links(json_file)
         else:
-            update_json_file(json_file, data_collector, active_topics=keywords,
-                             max_count=max_results)
-        json_to_md(json_file, md_file, task='更新README.md')
-    
-    # 更新GitHub Pages
-    if publish_gitpage:
-        json_file = config['json_gitpage_path']
-        md_file = config['md_gitpage_path']
-        if update_links:
-            update_paper_links(json_file)
-        else:
-            update_json_file(json_file, data_collector, active_topics=keywords,
-                             max_count=max_results)
-        json_to_md(json_file, md_file, task='更新GitPage', to_web=True, 
-                   use_tc=True, use_b2t=False)
-    
-    # 更新微信文档
-    if publish_wechat:
-        json_file = config['json_wechat_path']
-        md_file = config['md_wechat_path']
-        if update_links:
-            update_paper_links(json_file)
-        else:
-            update_json_file(json_file, data_collector_web, active_topics=keywords,
-                             max_count=max_results)
-        json_to_md(json_file, md_file, task='更新微信', to_web=False,
-                   use_title=False)
+            entries = data_collector_web if target == 'wechat' else data_collector
+            update_json_file(json_file, entries, active_topics=keywords, max_count=max_results)
 
-    # 更新 GitHub 实验室仓库
-    github_orgs = config.get('github_orgs', [])
-    github_json = config.get('github_repos_json_path', './docs/github-repos.json')
-
-    # 生成归档独立页面
-    archive_json = os.path.join('docs', 'archive.json')
-    archive_md = os.path.join('docs', 'archive.md')
-    archive_to_md(archive_json, archive_md)
-
-    if github_orgs:
+    if config.get('github_orgs'):
         logging.info("开始更新 GitHub 实验室仓库")
-        update_github_repos(github_orgs, github_json)
-        if publish_readme:
-            append_github_repos_to_md(config['md_readme_path'], github_json)
-        if publish_gitpage:
-            append_github_repos_to_md(config['md_gitpage_path'], github_json)
+        update_github_repos(config['github_orgs'], config.get('github_repos_json_path', './docs/github-repos.json'))
+
+    render_pages(config)
+
+
+def render_pages(config):
+    """从同一份本地归档生成目录、分组页面和离线论文库。"""
+    active = config['keywords']
+    docs = Path(config.get('md_gitpage_path', 'docs/index.md')).parent
+    topics = archive_to_md(docs / 'archive.json', docs / 'archive.md', active)
+    repos = config.get('github_repos_json_path', docs / 'github-repos.json') if config.get('github_orgs') else None
+
+    for target in ('readme', 'gitpage', 'wechat'):
+        if not config[f'publish_{target}']:
+            continue
+        md_file = config[f'md_{target}_path']
+        json_to_md(config[f'json_{target}_path'], md_file, task='更新论文列表',
+                   to_web=target == 'gitpage', use_b2t=target != 'gitpage', archive=topics)
+        if repos and target != 'wechat':
+            append_github_repos_to_md(md_file, repos)
+
+    if config['publish_gitpage'] and topics:
+        build_library(topics, active, repos, Path(config['md_gitpage_path']).with_suffix('.html'))
+
 
 def is_date_above_min(date_str: str) -> bool:
     date_str = date_str.replace('**', '')

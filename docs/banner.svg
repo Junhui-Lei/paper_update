@@ -1,0 +1,37 @@
+<svg width="1080" height="156" viewBox="0 0 1080 156" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="计算机视觉论文速递 · arXiv Daily">
+  <defs>
+    <linearGradient id="sky">
+      <stop stop-color="#eff5ff"/><stop offset="1" stop-color="#daeaff"/>
+    </linearGradient>
+    <linearGradient id="blue">
+      <stop stop-color="#2776ff" stop-opacity="0"/><stop offset=".55" stop-color="#2776ff" stop-opacity=".75"/><stop offset="1" stop-color="#1050ea"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#7eacff" opacity=".36"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1080" height="156" rx="18"/></clipPath>
+    <path id="curve" d="M415 144C594 -5 603 155 780 65S1010 99 1140 35" stroke="url(#blue)" stroke-width="1.3"/>
+    <g id="band">
+      <use xlink:href="#curve"/><use xlink:href="#curve" x="-3" y="5"/><use xlink:href="#curve" x="-6" y="10"/>
+      <use xlink:href="#curve" x="-9" y="15"/><use xlink:href="#curve" x="-12" y="20"/>
+    </g>
+    <g id="wave">
+      <use xlink:href="#band"/><use xlink:href="#band" x="-15" y="25"/><use xlink:href="#band" x="-30" y="50"/>
+      <use xlink:href="#band" x="-45" y="75"/><use xlink:href="#band" x="-60" y="100"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="156" fill="url(#sky)"/>
+    <rect x="470" width="610" height="156" fill="url(#grid)"/>
+    <use xlink:href="#wave" opacity=".73"/>
+    <use xlink:href="#wave" transform="translate(0 48) scale(1 .8)" opacity=".35"/>
+    <g transform="translate(40 39) scale(2)">
+      <path d="m2 27 18 10 18-10-6-3.4-12 6.6-12-6.6z" fill="#1447c6"/>
+      <path d="m2 19 18 10 18-10-6-3.4-12 6.6-12-6.6z" fill="#3270fa"/>
+      <path d="M2 11 20 1l18 10-18 10z" fill="#689cff"/>
+      <path d="M2 11 20 1v20z" fill="#3d7dff"/>
+    </g>
+    <text x="141" y="76" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="36" font-weight="700" fill="#141f38">计算机视觉论文速递</text>
+    <text x="143" y="111" font-family="Arial, sans-serif" font-size="23" font-weight="600" fill="#335892">arXiv Daily</text>
+  </g>
+</svg>

@@ -19,3 +19,10 @@ plugins:
  - jekyll-remote-theme # add this line to the plugins list if you already have one
  - jekyll-feed
  - jekyll-seo-tag
+
+# 独立论文库使用 index.html，近期论文摘要另设页面。
+defaults:
+  - scope:
+      path: "index.md"
+    values:
+      permalink: /recent.html
