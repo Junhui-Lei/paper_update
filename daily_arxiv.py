@@ -9,8 +9,6 @@ import datetime
 import requests
 import time
 import html
-import feedparser
-import random
 from pathlib import Path
 
 logging.basicConfig(format='[%(asctime)s %(levelname)s] %(message)s',
@@ -18,18 +16,15 @@ logging.basicConfig(format='[%(asctime)s %(levelname)s] %(message)s',
                     level=logging.INFO)
 
 base_url = "https://arxiv.paperswithcode.com/api/v0/papers/"
-arxiv_url = "http://arxiv.org/"
+arxiv_url = "https://arxiv.org/"
 
 # DeepSeek 的 Anthropic Messages 兼容接口
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
 DEEPSEEK_API_URL = "https://api.deepseek.com/anthropic/v1/messages"
 DEEPSEEK_MODEL = "deepseek-flash"
 
-# 全局过滤日期 - 修改这里调整过滤条件
-MIN_DATE = datetime.date(2026, 5, 1)
-MIN_YEAR = 2026
-MIN_MONTH = 5
-MIN_DAY = 1
+# 存档和增量查询统一使用 arXiv 的最后更新时间（UTC）。
+MIN_DATE = datetime.date(2025, 1, 1)
 
 def load_config(config_file: str) -> dict:
     '''
@@ -218,157 +213,92 @@ def is_summary_complete(summary: str) -> bool:
         return False
     return True
 
-def fetch_arxiv_results(query, max_results=10):
-    """修复参数错误并增强网络稳定性"""
-    max_retries = 5
-    for attempt in range(max_retries):
-        try:
-            # 修正参数名：使用正确的num_retries
-            client = arxiv.Client(num_retries=3, page_size=20, delay_seconds=5)
-            search = arxiv.Search(
-                query=query,
-                max_results=max_results,
-                sort_by=arxiv.SortCriterion.SubmittedDate
-            )
-            return list(client.results(search))
-        except Exception as e:
-            logging.warning(f"arXiv API请求失败 (尝试 {attempt+1}/{max_retries}): {e}")
-            if attempt < max_retries - 1:
-                wait_time = (3 ** attempt) + random.uniform(1, 3)
-                logging.info(f"等待 {wait_time:.1f} 秒后重试...")
-                time.sleep(wait_time)
-    
-    # 如果所有重试都失败，尝试直接API调用
-    logging.warning("arxiv.py库请求失败，尝试直接调用arXiv API")
-    try:
-        url = "https://export.arxiv.org/api/query"  # 官方备用入口
-        params = {
-            "search_query": query,
-            "start": 0,
-            "max_results": min(max_results, 20),
-            "sortBy": "submittedDate",
-            "sortOrder": "descending"
-        }
-        response = requests.get(url, params=params, timeout=15)  # 关键超时设置
-        response.raise_for_status()
-        feed = feedparser.parse(response.content)
-        
-        results = []
-        for entry in feed.entries:
-            # 解析arXiv返回的Atom格式数据
-            result = arxiv.Result(
-                entry_id=entry.id,
-                updated=datetime.datetime.strptime(entry.updated, "%Y-%m-%dT%H:%M:%SZ"),
-                published=datetime.datetime.strptime(entry.published, "%Y-%m-%dT%H:%M:%SZ"),
-                title=entry.title,
-                authors=[arxiv.Author(name=a.name) for a in entry.authors],
-                summary=entry.summary,
-                comment=entry.get("arxiv_comment", ""),
-                journal_ref=entry.get("arxiv_journal_ref", ""),
-                doi=entry.get("arxiv_doi", ""),
-                primary_category=entry.get("arxiv_primary_category", {}).get("term", ""),
-                categories=[t.term for t in entry.tags if t.scheme == "http://arxiv.org/schemas/atom"],
-                links=[arxiv.Link(href=l.href, title=l.title, rel=l.rel) for l in entry.links],
-                pdf_url=next((l.href for l in entry.links if l.title == "pdf"), None)
-            )
-            results.append(result)
-        return results
-    except (requests.Timeout, ConnectionResetError) as e:
-        logging.error(f"直接API请求失败: {type(e).__name__}, 建议检查网络或重试")
-    except Exception as e:
-        logging.error(f"直接arXiv API请求失败: {type(e).__name__}: {str(e)}")
-    return []
+def fetch_arxiv_results(client, query, since):
+    """按更新时间翻页，包含上次收录日期当天的所有记录。"""
+    search = arxiv.Search(
+        query=query, max_results=None,
+        sort_by=arxiv.SortCriterion.LastUpdatedDate,
+        sort_order=arxiv.SortOrder.Descending,
+    )
+    for result in client.results(search):
+        if result.updated.date() < since:
+            break
+        yield result
 
-def get_daily_papers(topic, query="slam", max_results=10, existing_data=None):
-    """获取每日论文 - 应用三重过滤机制确保无旧论文"""
-    papers = {}
-    web_content = {}
-    
-    # 获取现有数据（如果提供）
-    existing_papers = existing_data.get(topic, {}) if existing_data else {}
-    
-    # 获取arXiv结果
-    results = fetch_arxiv_results(query, max_results)
-    if not results:
-        logging.error(f"无法获取主题 '{topic}' 的论文")
-        return {}, {}
-    
-    for result in results:
-        try:
-            # 提取基础信息
-            paper_id = result.get_short_id()
-            paper_key = paper_id.split('v')[0]
-            title = result.title
-            pdf_url = arxiv_url + 'pdf/' + paper_key
-            authors = get_authors(result.authors, first_author=True)
-            abstract = result.summary.replace("\n", " ")
-            date = result.updated.date()
-            
-            # 第一重过滤：获取时直接跳过旧论文
-            if date < MIN_DATE:
+
+def code_from_abstract(abstract):
+    match = re.search(
+        r'(?<![.\w])(?:https?://)?(?:github\.com|[a-zA-Z0-9-]+\.github\.io)/[^\s)\]}>]*',
+        abstract
+    )
+    if match:
+        url = match.group(0).rstrip('.,;:')
+        return url if url.startswith('http') else 'https://' + url
+    return ''
+
+
+def paper_entry(paper_id, date, title, authors, summary, code):
+    pdf = f'[{paper_id}]({arxiv_url}pdf/{paper_id})'
+    code_link = f'[代码]({code})' if code else '无'
+    fields = (str(date), title, authors, pdf, code_link, summary)
+    return '|' + '|'.join(value.replace('|', '｜') for value in fields) + '|\n'
+
+
+def has_chinese_summary(summary):
+    return (bool(re.search('[一-鿿]', summary)) and '摘要生成失败' not in summary
+            and '摘要不完整' not in summary and summary != '无')
+
+
+def paper_cache(archive):
+    """同一 arXiv ID 在不同分组间共享已有摘要和代码链接。"""
+    summaries, codes = {}, {}
+    for entries in archive.values():
+        for key, entry in entries.items():
+            paper = parse_paper(key, entry)
+            if not paper:
                 continue
-            
-            # 使用完整标题
-            short_title = title
-            
-            # 检查是否已有摘要
-            summary = None
-            if paper_key in existing_papers:
-                existing_entry = existing_papers[paper_key]
-                parts = existing_entry.split('|')
-                if len(parts) >= 7:
-                    existing_summary = parts[6].strip()
-                    INVALID_SUMMARIES = ["无", "null", "", "◆ 中文摘要生成失败，请检查 API 配置后重新运行"]
-                    if existing_summary and existing_summary not in INVALID_SUMMARIES and is_summary_complete(existing_summary):
-                        summary = existing_summary
-                        logging.info(f"使用现有摘要: {paper_key}")
-                    else:
-                        logging.info(f"现有摘要不完整，将重新生成: {paper_key}")
-            
-            # 如果没有现有摘要或无效，生成新摘要
-            if not summary:
-                summary = get_paper_summary(title, abstract)
-                logging.info(f"生成新摘要: {paper_key}")
-                # 检测生成的摘要是否完整
-                if not is_summary_complete(summary):
-                    logging.warning(f"生成的摘要不完整，标记为待更新: {paper_key}")
-                    summary = summary + "...[摘要不完整，待更新]"
-            
-            # 获取官方代码链接
-            code_link = get_official_code_link(paper_id)
+            if has_chinese_summary(paper['summary']):
+                summaries.setdefault(key, paper['summary'])
+            if paper['code']:
+                codes.setdefault(key, paper['code'])
+    return summaries, codes
 
-            # 若无官方链接，尝试从摘要中提取 GitHub 链接
-            if not code_link:
-                github_match = re.search(
-                    r'https?://(?:github\.com|[a-zA-Z0-9\-]+\.github\.io)/[^\s\)\]]*'
-                    r'|(?<![.\w])(?:[a-zA-Z0-9\-]+\.github\.io/[^\s\)\],\.]+)',
-                    abstract
-                )
-                if github_match:
-                    url = github_match.group(0).rstrip('.,;')
-                    if not url.startswith('http'):
-                        url = 'https://' + url
-                    code_link = url
-                    logging.info(f"从摘要中提取 GitHub 链接: {code_link}")
-                
-            # 构建表格行
-            code_display = "无"
-            if code_link:
-                code_display = f"[代码]({code_link})"
-                
-            papers[paper_key] = f"|{date}|{short_title}|{authors}|[{paper_key}]({pdf_url})|{code_display}|{summary}|\n"
-            
-            # 构建网页内容
-            web_entry = f"- {date}, {title}, {authors}等, 论文: [{paper_key}]({pdf_url})"
-            if code_link:
-                web_entry += f", 代码: [链接]({code_link})"
-            web_entry += f", 摘要: {summary}\n"
-            web_content[paper_key] = web_entry
-        
-        except Exception as e:
-            logging.error(f"处理论文出错: {str(e)}")
-    
-    return {topic: papers}, {topic: web_content}
+
+def update_subscriptions(config):
+    docs = Path(config['md_gitpage_path']).parent
+    path = docs / 'archive.json'
+    archive = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    summaries, codes = paper_cache(archive)
+    client = arxiv.Client(page_size=100, delay_seconds=4, num_retries=3)
+    for name, query in config['kv'].items():
+        entries = archive.setdefault(name, {})
+        since = max((get_paper_date(row) for row in entries.values()), default=MIN_DATE)
+        try:
+            results = list(fetch_arxiv_results(client, query, max(MIN_DATE, since)))
+        except (arxiv.ArxivError, requests.RequestException) as exc:
+            logging.error('%s 获取失败: %s', name, exc)
+            continue
+        # 从旧到新写入。若摘要服务中断，下次从最后成功收录的日期继续。
+        for result in reversed(results):
+            identifier = result.get_short_id()
+            key = identifier.split('v')[0]
+            date = result.updated.date()
+            if key in entries and get_paper_date(entries[key]) == date and key in summaries:
+                continue
+            abstract = ' '.join(result.summary.split())
+            if key not in summaries:
+                summary = get_paper_summary(result.title, abstract)
+                if not has_chinese_summary(summary) or not is_summary_complete(summary):
+                    logging.error('%s 未取得 %s 的完整中文摘要，下次继续', name, key)
+                    break
+                summaries[key] = summary
+            if key not in codes:
+                codes[key] = code_from_abstract(abstract) or get_official_code_link(identifier)
+            entries[key] = paper_entry(key, date, result.title, get_authors(result.authors, True),
+                                       summaries[key], codes[key])
+        logging.info('%s 累计 %d 篇', name, len(entries))
+    save_paper_lists(config, archive)
+
 
 def update_paper_links(filename):
     """更新JSON文件中的代码链接并应用过滤"""
@@ -447,89 +377,19 @@ def update_paper_links(filename):
     with open(filename, "w") as f:
         json.dump(updated_data, f, indent=2)
 
-def trim_papers(papers: dict, max_count: int = 20) -> dict:
-    """保留最多max_count篇论文，按时间排序只保留最新的"""
-    # 无论是否需要裁剪，都返回按日期排列的字典，保证下游消费者顺序一致。
-    sorted_papers = sort_papers(papers)
-    result = dict(list(sorted_papers.items())[:max_count])
-
-    removed = len(sorted_papers) - len(result)
-    if removed > 0:
-        logging.info(f"裁剪 {removed} 篇论文，保留 {len(result)} 篇")
-    return result
-
-def update_json_file(filename, data_dict, active_topics=None, max_count=20):
-    """更新JSON文件并应用过滤"""
-    try:
-        # 读取现有数据
-        with open(filename, "r") as f:
-            existing_data = json.load(f)
-
-        if active_topics is not None:
-            active_topics = set(active_topics)
-            for topic in list(existing_data.keys()):
-                if topic not in active_topics:
-                    del existing_data[topic]
-                    logging.info(f"清理已停用主题: {topic}")
-        
-        # 应用全局过滤
-        for topic in list(existing_data.keys()):
-            existing_data[topic] = filter_old_papers(existing_data[topic])
-            # 删除空主题
-            if not existing_data[topic]:
-                del existing_data[topic]
-                logging.info(f"清理空主题: {topic}")
-                
-    except (FileNotFoundError, json.JSONDecodeError):
-        existing_data = {}
-
-    # 更新数据并再次过滤
-    for data in data_dict:
-        for topic, papers in data.items():
-            # 过滤新数据
-            filtered_papers = filter_old_papers(papers)
-            if not filtered_papers:
-                continue
-                
-            if topic in existing_data:
-                # 合并前过滤现有数据
-                existing_data[topic] = filter_old_papers(existing_data[topic])
-                existing_data[topic].update(filtered_papers)
-            else:
-                existing_data[topic] = filtered_papers
-
-    # 归档完整数据到 archive.json
-    archive_path = os.path.join(os.path.dirname(filename), 'archive.json')
-    try:
-        with open(archive_path, "r") as f:
-            archive_data = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        archive_data = {}
-
-    for topic, papers in existing_data.items():
-        if topic in archive_data:
-            archive_data[topic].update(papers)
-        else:
-            archive_data[topic] = dict(papers)
-    # 归档也保持日期顺序，便于非 Markdown 消费者直接使用 JSON。
-    archive_data = {
-        topic: sort_papers(papers)
-        for topic, papers in archive_data.items()
+def save_paper_lists(config, archive):
+    """完整归档覆盖全部分组，首页只截取当前订阅的前 N 篇。"""
+    docs = Path(config['md_gitpage_path']).parent
+    ordered = {name: sort_papers(entries) for name, entries in archive.items()}
+    recent = {
+        name: dict(list(ordered[name].items())[:config['max_results']])
+        for name in config['keywords'] if ordered.get(name)
     }
-    with open(archive_path, "w") as f:
-        json.dump(archive_data, f, indent=2, ensure_ascii=False)
+    (docs / 'archive.json').write_text(json.dumps(ordered, indent=2, ensure_ascii=False), encoding='utf-8')
+    for target in ('readme', 'gitpage', 'wechat'):
+        if config[f'publish_{target}']:
+            Path(config[f'json_{target}_path']).write_text(json.dumps(recent, indent=2), encoding='utf-8')
 
-    # 每个词条最多保留配置指定的篇数
-    for topic in existing_data:
-        existing_data[topic] = trim_papers(existing_data[topic], max_count=max_count)
-
-    # 保存更新
-    existing_data = {
-        topic: sort_papers(papers)
-        for topic, papers in existing_data.items()
-    }
-    with open(filename, "w") as f:
-        json.dump(existing_data, f, indent=2)
 
 def format_summary_html(summary: str) -> str:
     if "◆" in summary:
@@ -575,7 +435,7 @@ def read_topics(filename):
     return {topic: papers for topic, papers in topics.items() if papers}
 
 
-def write_paper_table(f, papers):
+def write_paper_table(f, papers, summary_page=None):
     f.write('<table>\n<thead><tr><th>日期</th><th>论文</th></tr></thead>\n<tbody>\n')
     for paper in papers:
         title = html.escape(paper['title'])
@@ -585,12 +445,30 @@ def write_paper_table(f, papers):
             title += f' · <a href="{html.escape(paper["code"])}">代码</a>'
         date = paper['date'].replace('-', '.')
         f.write(f'<tr><td>{date}</td><td>{title}')
-        if paper['summary']:
+        if summary_page:
+            f.write(f' · <a href="./{summary_page}#p-{paper["id"]}">摘要</a>')
+        elif paper['summary']:
             f.write('<details><summary>摘要</summary>')
             f.write(format_summary_html(paper['summary']))
             f.write('</details>')
         f.write('</td></tr>\n')
     f.write('</tbody>\n</table>\n\n')
+
+
+def write_month_summaries(folder, name, month, entries):
+    slug = topic_slug(name)
+    path = folder / slug / f'{month}.md'
+    path.parent.mkdir(exist_ok=True)
+    with path.open('w', encoding='utf-8') as f:
+        f.write(f'# {name} · {month}\n\n[← 返回本月目录](../{slug}.md#m-{month})\n')
+        for paper in entries:
+            f.write(f'\n<a name="p-{paper["id"]}"></a>\n')
+            f.write(f'<h2>{html.escape(paper["title"])}</h2>\n\n')
+            f.write(f'{paper["date"]} · [PDF]({paper["pdf"]})')
+            if paper['code']:
+                f.write(f' · [代码]({paper["code"]})')
+            f.write(f'\n\n<p>{format_summary_html(paper["summary"])}</p>\n')
+    return path.relative_to(folder)
 
 
 def json_to_md(filename, md_filename,
@@ -648,7 +526,8 @@ def archive_to_md(archive_json_path, archive_md_path, active_topics=None):
     other = [name for name in topics if name not in active]
     with open(archive_md_path, 'w', encoding='utf-8') as f:
         f.write('# 论文归档\n\n')
-        f.write(f'[← 近期论文](./index.md) · 共 {len(topics)} 个分组\n')
+        f.write(f'[← 近期论文](./index.md) · 共 {len(topics)} 个分组\n\n')
+        f.write(f'当前订阅按 arXiv 最后更新时间收录，起始日为 {MIN_DATE}。同一篇论文可以属于多个分组。\n')
         for heading, names in [('当前订阅', active), ('历史分组', other)]:
             if not names:
                 continue
@@ -672,7 +551,9 @@ def archive_to_md(archive_json_path, archive_md_path, active_topics=None):
                 f.write(' · '.join(f'[{month}](#m-{month})' for month in months) + '\n')
             for month, entries in months.items():
                 f.write(f'\n<h2 id="m-{month}">{month} · {len(entries)} 篇</h2>\n\n')
-                write_paper_table(f, entries)
+                # 大分组在一页保留全部标题，摘要按月拆分以便 GitHub 预览。
+                summary_page = write_month_summaries(folder, name, month, entries) if len(papers) > 800 else None
+                write_paper_table(f, entries, summary_page)
                 f.write('[↑ 返回顶部](#top)\n')
     return topics
 
@@ -872,52 +753,12 @@ def append_github_repos_to_md(md_path: str, json_path: str):
 
 
 def demo(**config):
-    data_collector = []
-    data_collector_web = []
-    
-    # 解析配置
-    keywords = config['kv']
-    max_results = config['max_results']
-    publish_readme = config['publish_readme']
-    update_links = config['update_paper_links']
-    
-    # 读取现有数据（用于保留已有摘要）
-    existing_data = {}
-    if publish_readme and not update_links:
-        try:
-            with open(config['json_readme_path'], 'r') as f:
-                existing_data = json.load(f)
-            
-            # 清理现有数据中的旧论文
-            for topic in list(existing_data.keys()):
-                existing_data[topic] = filter_old_papers(existing_data[topic])
-                if not existing_data[topic]:
-                    del existing_data[topic]
-                    
-        except (FileNotFoundError, json.JSONDecodeError):
-            existing_data = {}
-    
-    logging.info(f'更新论文链接: {update_links}')
-    if not update_links:
-        logging.info("开始获取每日论文")
-        for topic, query in keywords.items():
-            logging.info(f"关键词: {topic}")
-            data, data_web = get_daily_papers(topic, query=query, 
-                                            max_results=max_results, 
-                                            existing_data=existing_data)
-            data_collector.append(data)
-            data_collector_web.append(data_web)
-        logging.info("获取每日论文完成")
-    
-    for target in ('readme', 'gitpage', 'wechat'):
-        if not config[f'publish_{target}']:
-            continue
-        json_file = config[f'json_{target}_path']
-        if update_links:
-            update_paper_links(json_file)
-        else:
-            entries = data_collector_web if target == 'wechat' else data_collector
-            update_json_file(json_file, entries, active_topics=keywords, max_count=max_results)
+    if config['update_paper_links']:
+        for target in ('readme', 'gitpage', 'wechat'):
+            if config[f'publish_{target}']:
+                update_paper_links(config[f'json_{target}_path'])
+    else:
+        update_subscriptions(config)
 
     if config.get('github_orgs'):
         logging.info("开始更新 GitHub 实验室仓库")
@@ -947,21 +788,8 @@ def render_pages(config):
 
 
 def is_date_above_min(date_str: str) -> bool:
-    date_str = date_str.replace('**', '')
-    data_part = date_str.split('-')
-    # print(f"{data_part[0]}-{data_part[1]}-{data_part[2]}")
-    
-    if int(data_part[0]) > MIN_YEAR:
-        return True
-    
-    if int(data_part[0]) == MIN_YEAR and int(data_part[1]) > MIN_MONTH:
-        return True
-    
-    if int(data_part[0]) == MIN_YEAR and int(data_part[1]) == MIN_MONTH and int(data_part[2]) >= MIN_DAY:
-        return True
-    
-    # print("False")
-    return False
+    return datetime.date.fromisoformat(date_str.replace('**', '')) >= MIN_DATE
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
