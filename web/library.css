@@ -112,6 +112,9 @@ h2 { font-size: 22px; line-height: 1.4; }
 .select { height: 36px; position: relative; gap: 7px; padding: 0 11px; font-size: 13px; color: var(--text); white-space: nowrap; }
 .select .icon { width: 16px; height: 16px; }
 .select .icon:last-of-type { width: 14px; }
+#toggleAbstracts { margin-left: auto; color: var(--blue); }
+#toggleAbstracts[aria-expanded="true"] { background: var(--tint); }
+#toggleAbstracts[aria-expanded="true"] .icon { transform: rotate(180deg); }
 select { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; }
 .views { padding: 3px; gap: 2px; }
 .views button { border-radius: 5px; height: 28px; width: 32px; }
@@ -189,6 +192,8 @@ article:not(.expanded) .abstract p+p { display: none; }
   .heading { gap: 8px; }
   h2 { font-size: 20px; }
   .select { padding-inline: 9px; }
+  .toolbar { flex-wrap: wrap; }
+  .tools { margin-left: auto; }
 }
 @media (max-width: 900px) {
   .wrap { width: 93%; }
@@ -226,7 +231,8 @@ article:not(.expanded) .abstract p+p { display: none; }
   .stats .icon { width: 14px; height: 14px; margin: 0; }
   .stats > span:last-child { display: none; }
   .toolbar { flex-wrap: wrap; padding-block: 8px 12px; margin-top: -8px; gap: 8px; }
-  .heading { gap: 6px; }
+  .heading { gap: 6px; flex: 1; min-width: 0; }
+  #toggleAbstracts { padding-inline: 8px; }
   h2 { font-size: 18px; }
   #count { font-size: 14px; }
   .tools { width: 100%; gap: 8px; }

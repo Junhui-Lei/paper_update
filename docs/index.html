@@ -118,6 +118,9 @@ h2 { font-size: 22px; line-height: 1.4; }
 .select { height: 36px; position: relative; gap: 7px; padding: 0 11px; font-size: 13px; color: var(--text); white-space: nowrap; }
 .select .icon { width: 16px; height: 16px; }
 .select .icon:last-of-type { width: 14px; }
+#toggleAbstracts { margin-left: auto; color: var(--blue); }
+#toggleAbstracts[aria-expanded="true"] { background: var(--tint); }
+#toggleAbstracts[aria-expanded="true"] .icon { transform: rotate(180deg); }
 select { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; }
 .views { padding: 3px; gap: 2px; }
 .views button { border-radius: 5px; height: 28px; width: 32px; }
@@ -195,6 +198,8 @@ article:not(.expanded) .abstract p+p { display: none; }
   .heading { gap: 8px; }
   h2 { font-size: 20px; }
   .select { padding-inline: 9px; }
+  .toolbar { flex-wrap: wrap; }
+  .tools { margin-left: auto; }
 }
 @media (max-width: 900px) {
   .wrap { width: 93%; }
@@ -232,7 +237,8 @@ article:not(.expanded) .abstract p+p { display: none; }
   .stats .icon { width: 14px; height: 14px; margin: 0; }
   .stats > span:last-child { display: none; }
   .toolbar { flex-wrap: wrap; padding-block: 8px 12px; margin-top: -8px; gap: 8px; }
-  .heading { gap: 6px; }
+  .heading { gap: 6px; flex: 1; min-width: 0; }
+  #toggleAbstracts { padding-inline: 8px; }
   h2 { font-size: 18px; }
   #count { font-size: 14px; }
   .tools { width: 100%; gap: 8px; }
@@ -316,6 +322,9 @@ article:not(.expanded) .abstract p+p { display: none; }
             <h2 id="heading"></h2>
             <span id="count" role="status"></span>
           </div>
+          <button id="toggleAbstracts" class="select" aria-controls="items" aria-expanded="false">
+            <span>展开全部摘要</span><i data-icon="down"></i>
+          </button>
           <div class="tools">
             <label class="select" id="monthControl">
               <i data-icon="calendar"></i><span id="monthLabel">全部月份</span><i data-icon="down"></i>
@@ -48692,6 +48701,7 @@ $('dates').textContent = (dates[0] + ' – ' + dates.at(-1)).replaceAll('-', '.'
 document.querySelector('[data-page="labs"]').hidden = !labNames.length;
 let page, group, source, filtered, pageNumber = 1;
 const pageSize = 30;
+const expandedIds = new Set();
 
 function groupLink(name, label, size, type) {
   const link = page === 'papers' ? slugs[name] || 'all' : page + (name ? '/' + (slugs[name] || name) : '');
@@ -48736,6 +48746,7 @@ function option(value, label) {
 }
 
 function route() {
+  expandedIds.clear();
   const [key, sub] = decodeURIComponent(location.hash.slice(1)).split('/');
   page = (key === 'labs' && labNames.length) || key === 'saved' ? key : 'papers';
   const isLab = page === 'labs';
@@ -48797,6 +48808,45 @@ function external(url, text) {
 function summaryPreview(text) {
   return text.replace(/^[◆\s]+/, '').split(/◆|\n/)[0];
 }
+function setAbstract(article, paper, expanded) {
+  if (article.classList.contains('expanded') === expanded) return;
+  article.classList.toggle('expanded', expanded);
+  const summary = article.querySelector('.abstract');
+  if (expanded) {
+    summary.innerHTML = paper.summary.split(/(?=◆)|\n/).map(line => line.trim()).filter(Boolean)
+      .map(line => `<p class="${line.startsWith('◆') ? 'point' : ''}">${escapeHTML(line.replace(/^◆\s*/, ''))}</p>`).join('');
+  } else {
+    summary.textContent = summaryPreview(paper.summary);
+  }
+  const button = article.querySelector('.expand');
+  button.setAttribute('aria-expanded', expanded);
+  button.firstChild.textContent = expanded ? '收起摘要' : '展开摘要';
+}
+function updateAbstractToggle() {
+  const button = $('toggleAbstracts');
+  button.hidden = page === 'labs' || !filtered.some(p => p.summary);
+  if (button.hidden) return;
+  const allOpen = filtered.every(p => !p.summary || expandedIds.has(p.id));
+  button.setAttribute('aria-expanded', allOpen);
+  button.querySelector('span').textContent = allOpen ? '收起全部摘要' : '展开全部摘要';
+}
+function syncAbstracts() {
+  updateAbstractToggle();
+  if ($('toggleAbstracts').hidden) return;
+  for (const article of $('items').children) {
+    const paper = filtered[article.dataset.index];
+    setAbstract(article, paper, expandedIds.has(paper.id));
+  }
+}
+$('toggleAbstracts').onclick = () => {
+  const expand = $('toggleAbstracts').getAttribute('aria-expanded') !== 'true';
+  for (const paper of filtered) {
+    if (!paper.summary) continue;
+    if (expand) expandedIds.add(paper.id);
+    else expandedIds.delete(paper.id);
+  }
+  syncAbstracts();
+};
 function paperCard(p, index) {
   const tags = p.groups.map(name => {
     const href = (page === 'saved' ? 'saved/' : '') + slugs[name];
@@ -48856,6 +48906,7 @@ function renderItems() {
   $('items').innerHTML = rows.length ? rows.map((row, i) =>
     page === 'labs' ? projectCard(row) : paperCard(row, start + i)).join('') : emptyState();
   $('pageNav').innerHTML = pagination(Math.ceil(filtered.length / size));
+  syncAbstracts();
 }
 $('pageNav').onclick = event => {
   const target = event.target.closest('button');
@@ -48889,16 +48940,10 @@ $('items').onclick = event => {
       renderItems();
     }
   } else {
-    const expanded = article.classList.toggle('expanded');
-    const summary = article.querySelector('.abstract');
-    if (expanded) {
-      summary.innerHTML = p.summary.split(/(?=◆)|\n/).map(line => line.trim()).filter(Boolean)
-        .map(line => `<p class="${line.startsWith('◆') ? 'point' : ''}">${escapeHTML(line.replace(/^◆\s*/, ''))}</p>`).join('');
-    } else {
-      summary.textContent = summaryPreview(p.summary);
-    }
-    button.setAttribute('aria-expanded', expanded);
-    button.innerHTML = (expanded ? '收起摘要' : '展开摘要') + icon('down');
+    if (expandedIds.has(p.id)) expandedIds.delete(p.id);
+    else expandedIds.add(p.id);
+    setAbstract(article, p, expandedIds.has(p.id));
+    updateAbstractToggle();
   }
 };
 function setView(compact) {

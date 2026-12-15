@@ -435,7 +435,7 @@ def read_topics(filename):
     return {topic: papers for topic, papers in topics.items() if papers}
 
 
-def write_paper_table(f, papers, summary_page=None):
+def write_paper_table(f, papers, summary_page=None, expanded=False):
     f.write('<table>\n<thead><tr><th>日期</th><th>论文</th></tr></thead>\n<tbody>\n')
     for paper in papers:
         title = html.escape(paper['title'])
@@ -447,6 +447,8 @@ def write_paper_table(f, papers, summary_page=None):
         f.write(f'<tr><td>{date}</td><td>{title}')
         if summary_page:
             f.write(f' · <a href="./{summary_page}#p-{paper["id"]}">摘要</a>')
+        elif expanded:
+            f.write(f'<p>{format_summary_html(paper["summary"])}</p>')
         elif paper['summary']:
             f.write('<details><summary>摘要</summary>')
             f.write(format_summary_html(paper['summary']))
@@ -502,11 +504,22 @@ def json_to_md(filename, md_filename,
                 f.write(f'| {topic} | [{len(papers)} 篇](#{slug}) | {full} |\n')
             f.write('\n')
 
+        if topics:
+            count = sum(map(len, topics.values()))
+            f.write(f'<details>\n<summary><strong>展开全部摘要</strong> · 本页 {count} 篇</summary>\n\n')
+            for topic, papers in topics.items():
+                slug = topic_slug(topic)
+                f.write(f'<h3 id="summaries-{slug}">{html.escape(topic)}</h3>\n\n')
+                write_paper_table(f, papers, expanded=True)
+            f.write('</details>\n\n')
+
         for topic, papers in topics.items():
             slug = topic_slug(topic)
             f.write(f'<h2 id="{slug}">{html.escape(topic)}</h2>\n\n')
+            f.write(f'[连读本组 {len(papers)} 篇摘要](#summaries-{slug})')
             if topic in archive:
-                f.write(f'[查看全部 {len(archive[topic])} 篇 →]({docs}/topics/{slug}.md)\n\n')
+                f.write(f' · [查看全部 {len(archive[topic])} 篇 →]({docs}/topics/{slug}.md)')
+            f.write('\n\n')
             write_paper_table(f, papers)
             if use_b2t:
                 f.write('[↑ 返回顶部](#top)\n\n')
