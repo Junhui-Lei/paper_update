@@ -2506,6 +2506,15 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "几何退化与可观测性": [
    {
+    "id": "2612.24207",
+    "date": "2026-12-15",
+    "title": "DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception",
+    "author": "Junhyung Kim等",
+    "pdf": "https://arxiv.org/pdf/2612.24207",
+    "code": "https://bellissimo-ai.github.io/DRUM-page/",
+    "summary": "论文针对现有BEV融合方法忽视各传感器区域可靠性差异、难以应对遮挡与恶劣天气等退化的问题，提出可靠性感知的DRUM融合框架。  \n◆ 核心创新是学习空间变化的门控信号，依据相机与LiDAR特征在场景各处的信息量动态调制各模态，而非采用固定融合规则。  \n◆ 该门控能响应局部传感器退化，增强信息丰富区域并抑制退化观测，使融合表示自适应局部传感器质量。  \n◆ 在aiMotive上于多样场景、受控极端情况和长距离检测中取得最先进性能。  \n◆ 在nuScenes上具备竞争力的精度并保持高效融合模块开销，受控退化实验表明门控能选择性响应退化模态。"
+   },
+   {
     "id": "2612.21749",
     "date": "2026-12-14",
     "title": "Finite-Patch CVO for Sampling-Aware Local Point Cloud Registration",
@@ -13178,6 +13187,51 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "空间智能": [
+   {
+    "id": "2612.24114",
+    "date": "2026-12-15",
+    "title": "SIGHT-Bench: Diagnosing Reference-Frame Consistency and Global Spatial Reasoning in Multimodal Models",
+    "author": "Xinhao Xu等",
+    "pdf": "https://arxiv.org/pdf/2612.24114",
+    "code": "",
+    "summary": "本文针对多模态模型参考系一致性与全局空间推理能力的评估空白，提出SIGHT-Bench基准，利用相机中心固定而朝向变化的观测设计，构建共享观测原点下的空间推理评测。\n◆ 基准包含来自400台相机的2,688张图像和1,000道经独立验证的四选一题目，覆盖五个维度和12个子任务。\n◆ 相机位置固定使静态场景关系保持不变，模型需在图像外观和坐标变化下协调不同视角，排除了相机平移的额外干扰。\n◆ 对37个多模态大模型和5名人类参与者的评测显示能力严重不对称：领先模型在世界坐标系运动任务上达98.5%，但相对位置仅20.9%。\n◆ 推理时增强的效果同样选择性明显：世界坐标系运动占GPT-5.5净思考增益的78.6%，而SpatialClaw推理虽提升运动准确率，却降低视点和拓扑准确率。\n◆ 该基准揭示了强能力与持续弱点并存的现象，并表明额外推理仅能改善部分空间能力。"
+   },
+   {
+    "id": "2612.24106",
+    "date": "2026-12-15",
+    "title": "Learning to Understand Specified 3D Coordinate Systems for Spatial Reasoning and Action",
+    "author": "Xueying Jiang等",
+    "pdf": "https://arxiv.org/pdf/2612.24106",
+    "code": "",
+    "summary": "针对现有模型难以按指定3D坐标系理解空间关系与执行动作的问题，论文提出3DCoordBench基准及监督微调与强化学习结合的训练流程。\n◆ 实证发现自然语言描述正确并不保证坐标系方向正确，同一操作任务在不同坐标系下可能成功或失败。\n◆ 构建3DCoordBench，涵盖多选空间问题、平移与旋转数值预测及Push-T机器人操作，并包含不同坐标约定与扰动变体。\n◆ 设计结合监督微调与强化学习的训练流程，用定制奖励提升模型跨指定坐标系的鲁棒性。\n◆ 评测显示开源模型与专有模型差距显著，数值预测和Push-T操作对二者均具挑战性。\n◆ 实验表明该基准与训练流程提升了指定坐标系下的空间关系识别、平移旋转估计与目标导向操作能力。"
+   },
+   {
+    "id": "2612.23921",
+    "date": "2026-12-15",
+    "title": "RuleZero: Rule-First Self-Play for Visual Reasoning",
+    "author": "Yuan Zhang等",
+    "pdf": "https://arxiv.org/pdf/2612.23921",
+    "code": "",
+    "summary": "RuleZero提出一种不依赖预采集图像或人工干预的规则优先自博弈框架，解决现有视觉语言模型自博弈受限于外部图像集和多数投票伪标签、学习受限于集体共识的问题。\n◆ 框架从单一基座VLM初始化三个协同演化角色：Proposer规划任务规则，Synthesizer用代码程序化渲染规则驱动的视觉任务并生成代码验证的金标标签，Solver通过多模态推理求解。\n◆ 规则优先的形式支持“模态镜像视图”，即同一任务的信息等价文本与视觉编码，并据此提出视觉桥接奖励，优先选择文本可解但视觉呈现困难的实例，减少对模态特定捷径的依赖。\n◆ 三个角色均用组相对策略优化训练，Proposer和Synthesizer使用视觉桥接奖励，Solver使用正确性奖励。\n◆ 实验表明，RuleZero在零外部数据下于空间智能、数学和代码任务上取得显著提升，并泛化到自生成视觉推理任务之外。"
+   },
+   {
+    "id": "2612.23742",
+    "date": "2026-12-15",
+    "title": "Learning Affinities, Optimizing Identities: Minimum Cost Multicut for 3D Object Mapping",
+    "author": "Yuong Chen等",
+    "pdf": "https://arxiv.org/pdf/2612.23742",
+    "code": "",
+    "summary": "本文针对3D物体映射中端到端模型难以泛化、跨视角身份关联易出错的问题，提出将多视角关联建模为最小代价多割的组合优化问题，并结合学习到的亲和度估计实现全局一致的物体身份划分。\n◆ 方法核心：以现成图像检测器提取的每帧物体掩码为节点构建无向图，边权由成对亲和度决定，通过求解最小代价多割得到全局一致的分割，替代单体式端到端学习。\n◆ 创新点：提出一种新的Transformer模型，联合处理多视角2D观测中的外观与几何线索，为多割优化提供无偏的亲和度估计。\n◆ 泛化性：该亲和度模型仅在合成室内数据上训练，却能可靠泛化到域外真实场景，验证了局部感知学习与全局优化解耦的优势。\n◆ 实验结果：基于预测亲和度的多割优化显著优于以往启发式聚类方法；与现成检测器结合后，在3D实例分割和包围盒估计上取得零样本最优性能，甚至超过前沿视觉语言模型流程。\n◆ 总体启示：当任务具有清晰数学结构时，学习局部感知加原则性全局优化是扩展端到端3D训练的有力替代方案。"
+   },
+   {
+    "id": "2510.10912",
+    "date": "2026-12-15",
+    "title": "More than a Point: Adaptive Affordance Heatmaps as VLM Grounding Interfaces for Robotics",
+    "author": "Xinyu Shao等",
+    "pdf": "https://arxiv.org/pdf/2510.10912",
+    "code": "https://robo-map.github.io/",
+    "summary": "本文针对语言引导机器人系统中将空间推理坍缩为离散点导致对感知噪声和语义歧义脆弱的问题，提出RoboMAP框架，用连续自适应可操作热图表示空间目标。\n◆ 以密集热图替代离散点，捕捉空间定位中的不确定性，为下游策略提供更丰富信息。\n◆ 显著提升任务成功率与可解释性，在多数定位基准上超越此前最优方法。\n◆ 实现最高50倍的速度提升。\n◆ 在真实机器人操作任务中达到82%的成功率。\n◆ 经大量仿真与物理实验验证鲁棒性，并对导航任务展现强零样本泛化能力。"
+   },
    {
     "id": "2604.09338",
     "date": "2026-12-14",
@@ -24967,15 +25021,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2510.13375",
     "code": "",
     "summary": "DepthVLA针对现有视觉-语言-动作模型因继承视觉语言模型有限空间推理能力而在精密空间任务上表现下降的问题，提出一种通过预训练深度预测模块显式引入空间感知的简单有效架构。\n◆ 采用混合Transformer设计，将视觉语言模型、深度Transformer和动作专家统一起来，并共享全部注意力，形成端到端的增强空间推理模型。\n◆ 无需依赖大规模动作数据预训练来让视觉语言模型接地于三维空间，从而提升训练效率并改善空间理解精度。\n◆ 在真实世界任务中取得78.5%对65.0%的进度优势，优于当前最先进方法。\n◆ 在LIBERO仿真器中达到94.9%对93.6%，在Simpler仿真器中达到74.8%对58.8%，均超越对比方法。\n◆ 代码将公开，方法在真实与仿真环境中均验证有效。"
-   },
-   {
-    "id": "2510.10912",
-    "date": "2025-10-15",
-    "title": "More than A Point: Capturing Uncertainty with Adaptive Affordance Heatmaps for Spatial Grounding in Robotic Tasks",
-    "author": "Xinyu Shao等",
-    "pdf": "https://arxiv.org/pdf/2510.10912",
-    "code": "",
-    "summary": "本文针对语言引导机器人系统中将空间推理坍缩为离散点导致对感知噪声和语义歧义脆弱的问题，提出RoboMAP框架，用连续自适应可操作热图表示空间目标。\n◆ 以密集热图替代离散点，捕捉空间定位中的不确定性，为下游策略提供更丰富信息。\n◆ 显著提升任务成功率与可解释性，在多数定位基准上超越此前最优方法。\n◆ 实现最高50倍的速度提升。\n◆ 在真实机器人操作任务中达到82%的成功率。\n◆ 经大量仿真与物理实验验证鲁棒性，并对导航任务展现强零样本泛化能力。"
    },
    {
     "id": "2507.05258",
@@ -47861,7 +47906,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST_LIO": {
     "name": "FAST_LIO",
     "url": "https://github.com/hku-mars/FAST_LIO",
-    "stars": 5490,
+    "stars": 5496,
     "description": "A computationally efficient and robust LiDAR-inertial odometry (LIO) package",
     "created_at": "2020-10-12",
     "chinese_desc": "A computationally efficient and robust LiDAR-inert"
@@ -47869,7 +47914,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO2": {
     "name": "FAST-LIVO2",
     "url": "https://github.com/hku-mars/FAST-LIVO2",
-    "stars": 4974,
+    "stars": 4980,
     "description": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
     "created_at": "2024-04-22",
     "chinese_desc": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo"
@@ -47877,7 +47922,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "r3live": {
     "name": "r3live",
     "url": "https://github.com/hku-mars/r3live",
-    "stars": 2502,
+    "stars": 2503,
     "description": "A Robust, Real-time, RGB-colored, LiDAR-Inertial-Visual tightly-coupled state Estimation and mapping package",
     "created_at": "2021-09-09",
     "chinese_desc": "A Robust, Real-time, RGB-colored, LiDAR-Inertial-V"
@@ -47885,7 +47930,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "loam_livox": {
     "name": "loam_livox",
     "url": "https://github.com/hku-mars/loam_livox",
-    "stars": 1633,
+    "stars": 1634,
     "description": "A robust LiDAR Odometry and Mapping (LOAM) package for Livox-LiDAR",
     "created_at": "2019-06-07",
     "chinese_desc": "A robust LiDAR Odometry and Mapping (LOAM) package"
@@ -47901,7 +47946,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LiDAR_IMU_Init": {
     "name": "LiDAR_IMU_Init",
     "url": "https://github.com/hku-mars/LiDAR_IMU_Init",
-    "stars": 1561,
+    "stars": 1563,
     "description": "[IROS2022] Robust Real-time LiDAR-inertial Initialization Method.",
     "created_at": "2022-02-23",
     "chinese_desc": "[IROS2022] Robust Real-time LiDAR-inertial Initial"
@@ -47909,7 +47954,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "livox_camera_calib": {
     "name": "livox_camera_calib",
     "url": "https://github.com/hku-mars/livox_camera_calib",
-    "stars": 1328,
+    "stars": 1330,
     "description": "This repository is used for automatic calibration between high resolution LiDAR and camera in targetless scenes. ",
     "created_at": "2021-02-27",
     "chinese_desc": "This repository is used for automatic calibration "
@@ -47917,7 +47962,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "Point-LIO": {
     "name": "Point-LIO",
     "url": "https://github.com/hku-mars/Point-LIO",
-    "stars": 1406,
+    "stars": 1408,
     "description": "",
     "created_at": "2022-12-08",
     "chinese_desc": "Point-LIO"
@@ -47925,7 +47970,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "BALM": {
     "name": "BALM",
     "url": "https://github.com/hku-mars/BALM",
-    "stars": 963,
+    "stars": 965,
     "description": "An efficient and consistent bundle adjustment for lidar mapping",
     "created_at": "2020-10-15",
     "chinese_desc": "An efficient and consistent bundle adjustment for "
@@ -47933,7 +47978,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "SUPER": {
     "name": "SUPER",
     "url": "https://github.com/hku-mars/SUPER",
-    "stars": 1144,
+    "stars": 1143,
     "description": "",
     "created_at": "2024-12-19",
     "chinese_desc": "SUPER"
@@ -47965,7 +48010,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "ImMesh": {
     "name": "ImMesh",
     "url": "https://github.com/hku-mars/ImMesh",
-    "stars": 751,
+    "stars": 752,
     "description": "ImMesh: An Immediate LiDAR Localization and Meshing Framework",
     "created_at": "2023-01-10",
     "chinese_desc": "ImMesh: An Immediate LiDAR Localization and Meshin"
@@ -47973,7 +48018,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "STD": {
     "name": "STD",
     "url": "https://github.com/hku-mars/STD",
-    "stars": 753,
+    "stars": 754,
     "description": "A 3D point cloud descriptor for place recognition",
     "created_at": "2022-09-14",
     "chinese_desc": "A 3D point cloud descriptor for place recognition"
@@ -47989,7 +48034,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "M-detector": {
     "name": "M-detector",
     "url": "https://github.com/hku-mars/M-detector",
-    "stars": 686,
+    "stars": 687,
     "description": "",
     "created_at": "2023-10-05",
     "chinese_desc": "M-detector"
@@ -48037,7 +48082,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "MARSIM": {
     "name": "MARSIM",
     "url": "https://github.com/hku-mars/MARSIM",
-    "stars": 603,
+    "stars": 605,
     "description": "MARSIM: A light-weight point-realistic simulator for LiDAR-based UAVs",
     "created_at": "2022-11-16",
     "chinese_desc": "MARSIM是一款轻量级、点云逼真的LiDAR无人机模拟器。"
@@ -48053,7 +48098,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "GS-SDF": {
     "name": "GS-SDF",
     "url": "https://github.com/hku-mars/GS-SDF",
-    "stars": 556,
+    "stars": 555,
     "description": "[IROS 2025] LiDAR-Augmented Gaussian Splatting and Neural SDF for Geometrically Consistent Rendering and Reconstruction",
     "created_at": "2025-03-02",
     "chinese_desc": "[IROS 2025] LiDAR-Augmented Gaussian Splatting and"
@@ -48069,7 +48114,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LIV_handhold_2": {
     "name": "LIV_handhold_2",
     "url": "https://github.com/hku-mars/LIV_handhold_2",
-    "stars": 497,
+    "stars": 496,
     "description": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3D Sensor for Robotics and Embodied AI.",
     "created_at": "2025-08-21",
     "chinese_desc": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3"
@@ -48109,7 +48154,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "SLAM-HKU-MaRS-LAB": {
     "name": "SLAM-HKU-MaRS-LAB",
     "url": "https://github.com/hku-mars/SLAM-HKU-MaRS-LAB",
-    "stars": 246,
+    "stars": 247,
     "description": "In this repository, we present our research works of HKU-MaRS lab that related to SLAM",
     "created_at": "2023-04-03",
     "chinese_desc": "In this repository, we present our research works "
@@ -48133,7 +48178,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "UMI-3D": {
     "name": "UMI-3D",
     "url": "https://github.com/hku-mars/UMI-3D",
-    "stars": 284,
+    "stars": 279,
     "description": "UMI-3D SLAM and Data Processing Pipeline: https://umi-3d.github.io/",
     "created_at": "2026-04-16",
     "chinese_desc": "UMI-3D SLAM and Data Processing Pipeline: https://"
@@ -48165,7 +48210,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "BDM": {
     "name": "BDM",
     "url": "https://github.com/hku-mars/BDM",
-    "stars": 233,
+    "stars": 236,
     "description": "Memory-Efficient Boundary Map for Large-Scale Occupancy Grid Mapping (IJRR 2026)",
     "created_at": "2025-10-29",
     "chinese_desc": "Memory-Efficient Boundary Map for Large-Scale Occu"
@@ -48189,7 +48234,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "DALIO": {
     "name": "DALIO",
     "url": "https://github.com/hku-mars/DALIO",
-    "stars": 273,
+    "stars": 282,
     "description": "Degeneracy-Aware, Efficient LiDAR-Inertial Odometry With Adaptive Multiresolution Mapping",
     "created_at": "2026-12-01",
     "chinese_desc": "Degeneracy-Aware, Efficient LiDAR-Inertial Odometr"
@@ -48197,7 +48242,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO-RS": {
     "name": "FAST-LIVO-RS",
     "url": "https://github.com/hku-mars/FAST-LIVO-RS",
-    "stars": 159,
+    "stars": 163,
     "description": "Rolling-Shutter Aware LiDAR-Inertial-Visual Odometry",
     "created_at": "2026-12-01",
     "chinese_desc": "FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。"
@@ -48215,7 +48260,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "voxblox": {
     "name": "voxblox",
     "url": "https://github.com/ethz-asl/voxblox",
-    "stars": 1696,
+    "stars": 1697,
     "description": "A library for flexible voxel-based mapping, mainly focusing on truncated and Euclidean signed distance fields.",
     "created_at": "2016-04-13",
     "chinese_desc": "A library for flexible voxel-based mapping, mainly"
@@ -48223,7 +48268,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "okvis": {
     "name": "okvis",
     "url": "https://github.com/ethz-asl/okvis",
-    "stars": 1375,
+    "stars": 1376,
     "description": "OKVIS: Open Keyframe-based Visual-Inertial SLAM.",
     "created_at": "2016-02-04",
     "chinese_desc": "OKVIS: Open Keyframe-based Visual-Inertial SLAM."
@@ -48287,7 +48332,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "dynablox": {
     "name": "dynablox",
     "url": "https://github.com/ethz-asl/dynablox",
-    "stars": 627,
+    "stars": 628,
     "description": "Real-time detection of diverse dynamic objects in complex environments.",
     "created_at": "2022-12-14",
     "chinese_desc": "Real-time detection of diverse dynamic objects in "
@@ -48335,7 +48380,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "COIN-LIO": {
     "name": "COIN-LIO",
     "url": "https://github.com/ethz-asl/COIN-LIO",
-    "stars": 528,
+    "stars": 529,
     "description": "🪙 COIN-LIO: Complementary Intensity-Augmented LiDAR Inertial Odometry (ICRA 2024)",
     "created_at": "2024-04-25",
     "chinese_desc": "🪙 COIN-LIO: Complementary Intensity-Augmented LiDA"
@@ -48511,7 +48556,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "rio": {
     "name": "rio",
     "url": "https://github.com/ethz-asl/rio",
-    "stars": 158,
+    "stars": 159,
     "description": "Graph-based, sparse radar-inertial odometry estimation",
     "created_at": "2024-04-02",
     "chinese_desc": "Graph-based, sparse radar-inertial odometry estima"
@@ -48631,7 +48676,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "BIEVR-LIO": {
     "name": "BIEVR-LIO",
     "url": "https://github.com/ethz-asl/BIEVR-LIO",
-    "stars": 382,
+    "stars": 385,
     "description": "[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps",
     "created_at": "2026-07-03",
     "chinese_desc": "[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom"
