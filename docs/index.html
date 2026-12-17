@@ -380,6 +380,24 @@ article:not(.expanded) .abstract p+p { display: none; }
  "topics": {
   "SLAM": [
    {
+    "id": "2612.26110",
+    "date": "2026-12-16",
+    "title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+    "author": "Danshu Yan等",
+    "pdf": "https://arxiv.org/pdf/2612.26110",
+    "code": "https://github.com/yandanshu/AA-LIO.git",
+    "summary": "论文针对GNSS拒止道路隧道中LiDAR惯性里程计面临的高速、几何退化与动态交通导致漂移和高度发散问题，提出轴感知的AA-LIO系统。\n◆ 构建基于bump-image增强体素地图及强度扩展的框架，并设计轻量级在线隧道检测器，进入隧道后激活轴感知分支。\n◆ 利用轨迹导出的斜率平面从单帧扫描估计局部圆弧隧道轴，将扫描投影到隧道横截面以在单帧内滤除动态交通。\n◆ 将静态点云的几何残差按局部轴分为轴向与非轴向子集，在总权重守恒下归一化，增强稀疏静态轴向约束。\n◆ 在紧耦合因子图中引入4自由度保重力投影，防止退化LiDAR观测扰动横滚和俯仰，抑制长距离高度漂移。\n◆ 在GEODE和HK-MEMS共17条真实隧道序列上与9种先进方法对比均取得最高精度，GEODE三维APE RMSE为20.27-70.70米，HK-MEMS平均二维APE RMSE为24.28米、高度RMSE为4.35-21.98米。\n◆ 消融与跨隧道实验验证各模块有效性与泛化性，纯CPU实时运行，每帧耗时9.25毫秒（GEODE）和17.62毫秒（HK-MEMS），代码已开源。"
+   },
+   {
+    "id": "2612.24759",
+    "date": "2026-12-15",
+    "title": "FROG: A Field Report on Odometer & Gyroscope Odometry for Automotive Applications",
+    "author": "Cedric Le Gentil等",
+    "pdf": "https://arxiv.org/pdf/2612.24759",
+    "code": "",
+    "summary": "本文针对轮式里程计长期被视为不准确不可靠的问题，提出并系统评估了仅用单个编码器与三轴陀螺仪融合的OG里程计方法。\n◆ 利用超过1000公里实车数据验证，经简单标定后OG里程计平均相对平移误差仅0.39%，以极低计算成本超越多种先进激光雷达（惯性）里程计框架。\n◆ 标定结果跨环境、跨年份保持有效，低成本MEMS陀螺仪仅在停车时估计零偏即可接近高端陀螺仪精度。\n◆ 将OG里程计集成到两套激光雷达定位流程中，可替代激光雷达里程计完成定位与建图，保持厘米级精度。\n◆ 通过雪地漂移故意破坏无滑移假设，发现打滑严重降低里程计精度，但高频地图配准且不将里程计作为强先验时定位仍准确。\n◆ 进一步提出融合编码器与加速度计的OGA里程计，采用鲁棒损失的轻量滑窗估计器，显著改善打滑条件下的里程计性能。"
+   },
+   {
     "id": "2612.22667",
     "date": "2026-12-14",
     "title": "TTRG-Planner: A Robust Multi-Story Global Path Planner",
@@ -2505,6 +2523,42 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "几何退化与可观测性": [
+   {
+    "id": "2612.26194",
+    "date": "2026-12-16",
+    "title": "InfraGen: Metric-Anchored and Morphology-Consistent Generative 3D Reconstruction of Roadside Infrastructure from Sparse Street-view Images",
+    "author": "Chong Liu等",
+    "pdf": "https://arxiv.org/pdf/2612.26194",
+    "code": "",
+    "summary": "针对稀疏街景图像下路侧基础设施重建几何不完整、单视图生成模型尺度缺失与形态不一致的问题，提出无需重训练生成模型和LiDAR输入的测试时优化框架InfraGen，将生成式形状补全与几何约束相结合。\n◆ 选取可靠主视图用于SAM3D-Objects初始化，并通过可微多视图渲染对齐生成对象。\n◆ 设计视图空间投影对齐与度量空间空间锚定两个互补目标，实现尺度锚定。\n◆ 采用共识驱动骨架统一与逐实例多视图一致性验证，将可靠样本结构迁移至形态相似实例。\n◆ 在WHU-Infra3D上海、武汉、南京子集（10类2846个对象）上，整体micro平均Chamfer距离由0.1113 m降至0.0767 m，macro由0.1382 m降至0.0729 m。\n◆ 重建成功率（CD\u003c0.5 m）由83.59%提升至96.49%，SR@0.1 m由51.65%提升至79.13%，且比已知位姿COLMAP快20.2倍。"
+   },
+   {
+    "id": "2612.26110",
+    "date": "2026-12-16",
+    "title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+    "author": "Danshu Yan等",
+    "pdf": "https://arxiv.org/pdf/2612.26110",
+    "code": "https://github.com/yandanshu/AA-LIO.git",
+    "summary": "论文针对GNSS拒止道路隧道中LiDAR惯性里程计面临的高速、几何退化与动态交通导致漂移和高度发散问题，提出轴感知的AA-LIO系统。\n◆ 构建基于bump-image增强体素地图及强度扩展的框架，并设计轻量级在线隧道检测器，进入隧道后激活轴感知分支。\n◆ 利用轨迹导出的斜率平面从单帧扫描估计局部圆弧隧道轴，将扫描投影到隧道横截面以在单帧内滤除动态交通。\n◆ 将静态点云的几何残差按局部轴分为轴向与非轴向子集，在总权重守恒下归一化，增强稀疏静态轴向约束。\n◆ 在紧耦合因子图中引入4自由度保重力投影，防止退化LiDAR观测扰动横滚和俯仰，抑制长距离高度漂移。\n◆ 在GEODE和HK-MEMS共17条真实隧道序列上与9种先进方法对比均取得最高精度，GEODE三维APE RMSE为20.27-70.70米，HK-MEMS平均二维APE RMSE为24.28米、高度RMSE为4.35-21.98米。\n◆ 消融与跨隧道实验验证各模块有效性与泛化性，纯CPU实时运行，每帧耗时9.25毫秒（GEODE）和17.62毫秒（HK-MEMS），代码已开源。"
+   },
+   {
+    "id": "2612.25570",
+    "date": "2026-12-15",
+    "title": "A Benchmark of Knowing Unknown Things in Multi-Modal Sensor Streams",
+    "author": "Natalie Grabowsky等",
+    "pdf": "https://arxiv.org/pdf/2612.25570",
+    "code": "",
+    "summary": "针对自动驾驶感知系统难以识别训练分布外目标的问题，本文提出KnUT基准，基于货运自行车多模态传感器采集的动态驾驶场景，统一评估跨模态OoD感知与跟踪能力。\n◆ 构建了同步的相机与激光雷达序列数据集，OoD实例在时间与模态间保持一致可识别，突破传统单模态独立帧评估的局限。\n◆ 设计三项互补任务：图像像素级OoD检测、点云逐点OoD检测以及OoD实例的时序跟踪，覆盖静态帧与对齐序列。\n◆ 数据采集自真实交通流，OoD目标常被其他道路使用者遮挡且处于远距离，更贴近实际安全关键场景。\n◆ 公开标注验证集与完整评估代码，测试集标注保密以支持公平基准评测，并对现有OoD方法进行复现给出参考结果。"
+   },
+   {
+    "id": "2612.25446",
+    "date": "2026-12-15",
+    "title": "ISACMoE: Modality-Specific Expert Adaptation with CSI-Anchored Selective Fusion for Multimodal Wireless Inference",
+    "author": "Md Raihan Uddin等",
+    "pdf": "https://arxiv.org/pdf/2612.25446",
+    "code": "",
+    "summary": "论文针对车联网与自主机器人中异构预训练通信与感知编码器表征难以融合的问题，提出ISACMoE多模态架构，通过紧凑可训练接口整合冻结的雷达、LiDAR与CSI模型。\n◆ 核心创新是将模态特定适配与通信导向融合分离，各模态先经专用残差专家适配再交互。\n◆ 以CSI作为参考锚点，选择性检索并融入感知证据，形成统一的通信表征用于信道估计、方向扇区预测和角度推断。\n◆ 在Multimodal-Wireless仿真数据集上，该接口在分布内信道与方向扇区推断上优于共享适配方案，含LiDAR配置收益最明显。\n◆ 冻结表征探针实验进一步验证了其在角度估计任务上的有效性。\n◆ 为复用预训练感知与无线模型实现环境辅助波束管理和信道推断提供了可行基础。"
+   },
    {
     "id": "2612.24207",
     "date": "2026-12-15",
@@ -8351,6 +8405,15 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "气压辅助导航与高度估计": [
    {
+    "id": "2612.26110",
+    "date": "2026-12-16",
+    "title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+    "author": "Danshu Yan等",
+    "pdf": "https://arxiv.org/pdf/2612.26110",
+    "code": "https://github.com/yandanshu/AA-LIO.git",
+    "summary": "论文针对GNSS拒止道路隧道中LiDAR惯性里程计面临的高速、几何退化与动态交通导致漂移和高度发散问题，提出轴感知的AA-LIO系统。\n◆ 构建基于bump-image增强体素地图及强度扩展的框架，并设计轻量级在线隧道检测器，进入隧道后激活轴感知分支。\n◆ 利用轨迹导出的斜率平面从单帧扫描估计局部圆弧隧道轴，将扫描投影到隧道横截面以在单帧内滤除动态交通。\n◆ 将静态点云的几何残差按局部轴分为轴向与非轴向子集，在总权重守恒下归一化，增强稀疏静态轴向约束。\n◆ 在紧耦合因子图中引入4自由度保重力投影，防止退化LiDAR观测扰动横滚和俯仰，抑制长距离高度漂移。\n◆ 在GEODE和HK-MEMS共17条真实隧道序列上与9种先进方法对比均取得最高精度，GEODE三维APE RMSE为20.27-70.70米，HK-MEMS平均二维APE RMSE为24.28米、高度RMSE为4.35-21.98米。\n◆ 消融与跨隧道实验验证各模块有效性与泛化性，纯CPU实时运行，每帧耗时9.25毫秒（GEODE）和17.62毫秒（HK-MEMS），代码已开源。"
+   },
+   {
     "id": "2612.14306",
     "date": "2026-12-09",
     "title": "WOLF: Monocular Visual-Wheel Odometry with SE(3)-Lifted Wheel Motion using Foundation Model-based Ground Surface Estimation",
@@ -8659,6 +8722,15 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "VLN": [
    {
+    "id": "2612.18284",
+    "date": "2026-12-16",
+    "title": "TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation",
+    "author": "Yuhan Xiao等",
+    "pdf": "https://arxiv.org/pdf/2612.18284",
+    "code": "",
+    "summary": "针对免训练智能体视觉语言导航中模型与环境反复交互导致token开销大的问题，论文提出TERN系统，将语义推理与几何执行解耦，仅用单一通用视觉语言模型完成导航。\n◆ 方法上无需额外学习组件，通过多视角观察与图像空间目标选择，使模型单次交互即可获取周边上下文并直接以可见目的地表达导航意图，无需检测、分割或路点预测网络。\n◆ 底层执行器利用几何信息将目标落地为可行的可导航运动，而模型保留对观察时机、目标选择、离散调整与停止的控制权。\n◆ 在R2R-CE和RxR-CE完整val-unseen划分上成功率分别达87.8%和93.9%，较最强基线提升6.3和3.5个百分点。\n◆ 在R2R-CE rand100受控消融中，完整接口将成功率从77%提升至88%，同时工具调用减少62%、输入token减少43%。\n◆ 结果表明，直接视觉目标选择配合几何执行即可实现高效智能体导航，无需辅助学习感知模块。"
+   },
+   {
     "id": "2612.22486",
     "date": "2026-12-14",
     "title": "PIVOT: Local Adaptation with Global Intent for Human-Aware Vision-Language Navigation",
@@ -8711,15 +8783,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2609.06251",
     "code": "",
     "summary": "针对现有VLA系统高层语义推理与底层运动控制脱节、难以兼顾长时程决策与精确动作的问题，论文提出RL增强的MobileVLA-R1 2.0框架，显式耦合结构化具身推理与可执行移动机器人控制。\n◆ 通过监督式思维链对齐与强化学习，学习具身轨迹上的多粒度推理，提升推理与动作的一致性，超越纯行为监督。\n◆ 引入推理条件化动作解码器，将多模态推理表征映射为任务级动作目标，再由机器人控制器转换为具体本体指令，实现统一的感知-推理-动作接口并解耦高层动作生成与机器人驱动。\n◆ 在VLN-CE、QUARD及Unitree Go2和G1实机部署上评测，覆盖语言导航、四足控制与人形移动操作任务。\n◆ 在VLN-CE上SR平均提升1.6点，在G1实机移动操作全任务成功率上较MobileVLA-R1提升10.0点，并展现稳健的长时程指令跟随与闭环执行能力。"
-   },
-   {
-    "id": "2612.18284",
-    "date": "2026-12-11",
-    "title": "TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation",
-    "author": "Yuhan Xiao等",
-    "pdf": "https://arxiv.org/pdf/2612.18284",
-    "code": "",
-    "summary": "针对免训练智能体视觉语言导航中模型与环境反复交互导致token开销大的问题，论文提出TERN系统，将语义推理与几何执行解耦，仅用单一通用视觉语言模型完成导航。\n◆ 方法上无需额外学习组件，通过多视角观察与图像空间目标选择，使模型单次交互即可获取周边上下文并直接以可见目的地表达导航意图，无需检测、分割或路点预测网络。\n◆ 底层执行器利用几何信息将目标落地为可行的可导航运动，而模型保留对观察时机、目标选择、离散调整与停止的控制权。\n◆ 在R2R-CE和RxR-CE完整val-unseen划分上成功率分别达87.8%和93.9%，较最强基线提升6.3和3.5个百分点。\n◆ 在R2R-CE rand100受控消融中，完整接口将成功率从77%提升至88%，同时工具调用减少62%、输入token减少43%。\n◆ 结果表明，直接视觉目标选择配合几何执行即可实现高效智能体导航，无需辅助学习感知模块。"
    },
    {
     "id": "2612.18229",
@@ -13188,6 +13251,69 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "空间智能": [
    {
+    "id": "2612.26210",
+    "date": "2026-12-16",
+    "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+    "author": "Yiming Zhang等",
+    "pdf": "https://arxiv.org/pdf/2612.26210",
+    "code": "",
+    "summary": "SceneCompiler针对单目视频空间问答中证据分散、全视频处理token开销大的问题，提出一种免训练框架，仅构建问题所需的部分场景来回答问题。\n◆ 方法核心是按问题筛选少量能覆盖相关物体及其环境的帧，避免处理大量冗余帧。\n◆ 将所选帧编译为简化的可执行3D场景，并从能显露被查询空间关系的视角渲染给视觉语言模型。\n◆ 这一流程把分散在时间与视角上的证据统一到共同参考系中，实现按需建场景而非全视频理解。\n◆ 在ReVSI和MMSI-Video-Bench上，基于GPT、Gemini、Qwen骨干均取得高于直接视频问答的准确率，端到端推理成本约为其三之一。\n◆ 与最强免训练方法相比，准确率持平或更优，而成本仅为其一小部分。"
+   },
+   {
+    "id": "2612.25798",
+    "date": "2026-12-16",
+    "title": "MAPER: Multipath-driven Active Propagation Environment Reconstruction for Wireless Spatial Intelligence",
+    "author": "Meihui Liu等",
+    "pdf": "https://arxiv.org/pdf/2612.25798",
+    "code": "",
+    "summary": "论文针对低空通感一体化中基于多径的传播环境语义重建缺乏局部射频交互支撑、无人机航点选择难以量化观测信息增益的问题，提出多径驱动的主动传播环境重建方法MAPER，融合概率建图、多径预测与信息引导的航点选择。\n◆ 提出递归贝叶斯更新器，从多基站镜面与漫反射多径中联合推断反射体存在性、几何位置及局部射频支撑。\n◆ 以逐单元射频支撑概率刻画局部传播功能，弥补现有几何地图忽略射频交互支撑、易产生虚假多径预测的缺陷。\n◆ 航点选择结合支撑感知的期望信息增益、探索效用与飞行代价，并将未检测观测纳入不确定性量化。\n◆ 仿真中达到相同目标立面召回率时，飞行距离比有限表面和对称正定范围表示两种互信息基线分别减少47.8%和17.5%。\n◆ 在900米飞行预算内保留全部目标立面估计，缺失惩罚后的法向与偏移均方根误差分别为0.59度和0.39米，并在不增加常规探测预算下提升两个通信区域的波束候选覆盖。"
+   },
+   {
+    "id": "2612.23742",
+    "date": "2026-12-16",
+    "title": "Learning Affinities, Optimizing Identities: Minimum Cost Multicut for 3D Object Mapping",
+    "author": "Yutong Chen等",
+    "pdf": "https://arxiv.org/pdf/2612.23742",
+    "code": "",
+    "summary": "本文针对3D物体映射中端到端模型难以泛化、跨视角身份关联易出错的问题，提出将多视角关联建模为最小代价多割的组合优化问题，并结合学习到的亲和度估计实现全局一致的物体身份划分。\n◆ 方法核心：以现成图像检测器提取的每帧物体掩码为节点构建无向图，边权由成对亲和度决定，通过求解最小代价多割得到全局一致的分割，替代单体式端到端学习。\n◆ 创新点：提出一种新的Transformer模型，联合处理多视角2D观测中的外观与几何线索，为多割优化提供无偏的亲和度估计。\n◆ 泛化性：该亲和度模型仅在合成室内数据上训练，却能可靠泛化到域外真实场景，验证了局部感知学习与全局优化解耦的优势。\n◆ 实验结果：基于预测亲和度的多割优化显著优于以往启发式聚类方法；与现成检测器结合后，在3D实例分割和包围盒估计上取得零样本最优性能，甚至超过前沿视觉语言模型流程。\n◆ 总体启示：当任务具有清晰数学结构时，学习局部感知加原则性全局优化是扩展端到端3D训练的有力替代方案。"
+   },
+   {
+    "id": "2606.13673",
+    "date": "2026-12-16",
+    "title": "SpatialClaw: Rethinking Action Interface for Agentic Spatial Reasoning",
+    "author": "Seokju Cho等",
+    "pdf": "https://arxiv.org/pdf/2606.13673",
+    "code": "",
+    "summary": "本文针对现有空间推理智能体动作接口灵活性不足的问题，提出免训练框架SpatialClaw，以代码作为动作接口提升开放复杂3D/4D空间推理能力。\n◆ 指出单次代码执行与结构化工具调用两类接口在自由组合操作和按任务定制分析上均存在局限。\n◆ 核心设计是维护有状态Python内核，预载输入帧及一套感知与几何原语。\n◆ 智能体每步仅写一个可执行代码单元，并依据此前全部输出进行条件化，从而灵活组合与操作感知结果。\n◆ 支持根据中间文本与视觉观察自适应调整分析策略，适配不同任务需求。\n◆ 在20个静态与动态3D/4D空间推理基准上平均准确率达59.9%，较近期空间智能体提升11.2个百分点。\n◆ 在两个模型家族六个VLM骨干上均取得一致增益，且无需任何基准或模型特定适配。"
+   },
+   {
+    "id": "2605.15876",
+    "date": "2026-12-16",
+    "title": "DepthVLM: Unlocking Dense Metric Depth Estimation in VLMs",
+    "author": "Hanxun Yu等",
+    "pdf": "https://arxiv.org/pdf/2605.15876",
+    "code": "https://depthvlm.github.io/",
+    "summary": "针对视觉语言模型仅靠文本监督难以恢复稠密几何、现有方法存在误差累积或推理低效的问题，本文提出DepthVLM框架，将单个VLM转化为原生稠密几何预测器并保留其多模态能力。\n◆ 在LLM主干上附加轻量级深度头，采用统一的视觉-文本监督范式和两阶段训练策略，单次前向即可同时输出全分辨率深度图与语言结果。\n◆ 无需从外部视觉模型蒸馏几何，避免了误差累积，也克服了逐像素查询低效和token级输出粗糙的局限。\n◆ 提出统一的室内外度量深度基准，并以VLM兼容格式呈现。\n◆ 实验显示DepthVLM显著优于现有VLM且推理更高效，超越领先的纯视觉模型，并提升了复杂3D空间推理能力。"
+   },
+   {
+    "id": "2604.21190",
+    "date": "2026-12-16",
+    "title": "SpatiO: Adaptive Test-Time Orchestration of Vision-Language Agents for Spatial Reasoning",
+    "author": "Chan Yeong Hwang等",
+    "pdf": "https://arxiv.org/pdf/2604.21190",
+    "code": "https://cy-h1329.github.io/spatio/",
+    "summary": "本文针对空间推理中不同归纳偏置（2D外观、深度、几何约束）可靠性随情境变化的问题，提出SpatiO异构多智能体框架，通过测试时编排动态协调视觉语言专家。\n◆ SpatiO首次在空间推理中采用异构多智能体设计，聚合具有互补归纳偏置的视觉语言专家，突破以往同质智能体多样性受限的瓶颈。\n◆ 提出测试时编排（TTO）校准机制，在推理阶段根据各智能体的实际可靠性动态评估并重新加权，无需修改模型参数。\n◆ 该机制赋予模型空间自适应性，能根据输入灵活协调不同推理策略，克服单一固定空间先验在分布变化下适应性不足的缺陷。\n◆ 在3DSRBench、STVQA-7k、CV-Bench和Omni3D-Bench等多个空间推理基准上，SpatiO一致优于闭源与开源基线。"
+   },
+   {
+    "id": "2601.01547",
+    "date": "2026-12-16",
+    "title": "Vision-language models lag human performance on physical dynamics and intent reasoning",
+    "author": "Tianjun Gu等",
+    "pdf": "https://arxiv.org/pdf/2601.01547",
+    "code": "",
+    "summary": "论文针对视觉语言模型在开放世界中难以联合建模物理动态、参考系与人类潜在意图的问题，提出“目的-空间智能”（TSI）概念并构建EscherVerse大规模评测资源。\n◆ 提出TSI概念，强调将物理动态与行动目标结合以推理动作及其空间后果，填补了目的感知空间推理的评估空白。\n◆ 构建EscherVerse资源，基于11328个真实世界视频，包含8000例评测基准和35963例指令微调集，支持开放世界诊断。\n◆ 评测27个先进视觉语言模型，发现最强的闭源模型总体准确率仅57.26%，远低于人类首轮回答的84.81%至95.14%（均值90.62%），揭示持续存在的目的-空间推理差距。\n◆ 在真实世界意图感知数据上微调可缩小开源模型的差距，但无法完全弥合，表明模式识别与人类水平理解之间仍存在关键鸿沟。\n◆ EscherVerse为目的人知空间推理提供了诊断性测试平台，凸显具身AI在物理交互理解上的核心短板。"
+   },
+   {
     "id": "2612.24114",
     "date": "2026-12-15",
     "title": "SIGHT-Bench: Diagnosing Reference-Frame Consistency and Global Spatial Reasoning in Multimodal Models",
@@ -13213,15 +13339,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2612.23921",
     "code": "",
     "summary": "RuleZero提出一种不依赖预采集图像或人工干预的规则优先自博弈框架，解决现有视觉语言模型自博弈受限于外部图像集和多数投票伪标签、学习受限于集体共识的问题。\n◆ 框架从单一基座VLM初始化三个协同演化角色：Proposer规划任务规则，Synthesizer用代码程序化渲染规则驱动的视觉任务并生成代码验证的金标标签，Solver通过多模态推理求解。\n◆ 规则优先的形式支持“模态镜像视图”，即同一任务的信息等价文本与视觉编码，并据此提出视觉桥接奖励，优先选择文本可解但视觉呈现困难的实例，减少对模态特定捷径的依赖。\n◆ 三个角色均用组相对策略优化训练，Proposer和Synthesizer使用视觉桥接奖励，Solver使用正确性奖励。\n◆ 实验表明，RuleZero在零外部数据下于空间智能、数学和代码任务上取得显著提升，并泛化到自生成视觉推理任务之外。"
-   },
-   {
-    "id": "2612.23742",
-    "date": "2026-12-15",
-    "title": "Learning Affinities, Optimizing Identities: Minimum Cost Multicut for 3D Object Mapping",
-    "author": "Yuong Chen等",
-    "pdf": "https://arxiv.org/pdf/2612.23742",
-    "code": "",
-    "summary": "本文针对3D物体映射中端到端模型难以泛化、跨视角身份关联易出错的问题，提出将多视角关联建模为最小代价多割的组合优化问题，并结合学习到的亲和度估计实现全局一致的物体身份划分。\n◆ 方法核心：以现成图像检测器提取的每帧物体掩码为节点构建无向图，边权由成对亲和度决定，通过求解最小代价多割得到全局一致的分割，替代单体式端到端学习。\n◆ 创新点：提出一种新的Transformer模型，联合处理多视角2D观测中的外观与几何线索，为多割优化提供无偏的亲和度估计。\n◆ 泛化性：该亲和度模型仅在合成室内数据上训练，却能可靠泛化到域外真实场景，验证了局部感知学习与全局优化解耦的优势。\n◆ 实验结果：基于预测亲和度的多割优化显著优于以往启发式聚类方法；与现成检测器结合后，在3D实例分割和包围盒估计上取得零样本最优性能，甚至超过前沿视觉语言模型流程。\n◆ 总体启示：当任务具有清晰数学结构时，学习局部感知加原则性全局优化是扩展端到端3D训练的有力替代方案。"
    },
    {
     "id": "2510.10912",
@@ -14959,15 +15076,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2611.18298",
     "code": "https://zihaolu001.github.io/oap-project/",
     "summary": "本文提出Objectives as Policies（OaP）框架，将预训练视觉语言模型与共享采样型模型预测控制器连接起来。其核心是用可编辑目标程序作为任务表示，把任务分解为多个阶段，并组合成本库中的运行成本、终端成本与阶段完成条件。VLM根据自然语言指令和场景观测，通过real-to-sim数字孪生生成程序，并依据MPC rollout迭代更新后在真实世界部署。\n◆提出可编辑目标程序作为VLM与MPC之间的桥梁，使语义推理能够转化为可执行的物理规划目标。\n◆构建基于real-to-sim数字孪生的VLM-MPC闭环，实现仿真中生成、评估和迭代优化后再迁移真机。\n◆在仿真和真实世界的四个接触丰富桌面操作任务上验证，性能优于强基线。"
-   },
-   {
-    "id": "2601.01547",
-    "date": "2026-11-13",
-    "title": "Vision-language models lag human performance on physical dynamics and intent reasoning",
-    "author": "Tianjun Gu等",
-    "pdf": "https://arxiv.org/pdf/2601.01547",
-    "code": "",
-    "summary": "论文针对视觉语言模型在开放世界中难以联合建模物理动态、参考系与人类潜在意图的问题，提出“目的-空间智能”（TSI）概念并构建EscherVerse大规模评测资源。\n◆ 提出TSI概念，强调将物理动态与行动目标结合以推理动作及其空间后果，填补了目的感知空间推理的评估空白。\n◆ 构建EscherVerse资源，基于11328个真实世界视频，包含8000例评测基准和35963例指令微调集，支持开放世界诊断。\n◆ 评测27个先进视觉语言模型，发现最强的闭源模型总体准确率仅57.26%，远低于人类首轮回答的84.81%至95.14%（均值90.62%），揭示持续存在的目的-空间推理差距。\n◆ 在真实世界意图感知数据上微调可缩小开源模型的差距，但无法完全弥合，表明模式识别与人类水平理解之间仍存在关键鸿沟。\n◆ EscherVerse为目的人知空间推理提供了诊断性测试平台，凸显具身AI在物理交互理解上的核心短板。"
    },
    {
     "id": "2611.17318",
@@ -19209,15 +19317,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "summary": "本文针对现有3DGS自由视点视频缺乏语言交互能力且难以满足低帧大小高帧率流式传输要求的问题，提出DLGStream——一种将时变语言特征与高斯属性同步流式传输的语言嵌入FVV表示，支持4D环境交互、场景编辑与空间智能。\n◆ 提出双不透明度动态语言高斯表示，为颜色和语言特征分别维护不透明度属性，缓解联合优化导致的性能退化。\n◆ 引入基于插值的变形场以降低时间冗余，并可用于4D帧插值，将FVV序列从低帧率提升至高帧率。\n◆ 实验表明DLGStream在开放词汇分割和重建质量上均取得更优性能，平均单帧大小仅约43KB。"
    },
    {
-    "id": "2604.21190",
-    "date": "2026-06-27",
-    "title": "SpatiO: Adaptive Test-Time Orchestration of Vision-Language Agents for Spatial Reasoning",
-    "author": "Chan Yeong Hwang等",
-    "pdf": "https://arxiv.org/pdf/2604.21190",
-    "code": "https://cy-h1329.github.io/spatio/",
-    "summary": "本文针对空间推理中不同归纳偏置（2D外观、深度、几何约束）可靠性随情境变化的问题，提出SpatiO异构多智能体框架，通过测试时编排动态协调视觉语言专家。\n◆ SpatiO首次在空间推理中采用异构多智能体设计，聚合具有互补归纳偏置的视觉语言专家，突破以往同质智能体多样性受限的瓶颈。\n◆ 提出测试时编排（TTO）校准机制，在推理阶段根据各智能体的实际可靠性动态评估并重新加权，无需修改模型参数。\n◆ 该机制赋予模型空间自适应性，能根据输入灵活协调不同推理策略，克服单一固定空间先验在分布变化下适应性不足的缺陷。\n◆ 在3DSRBench、STVQA-7k、CV-Bench和Omni3D-Bench等多个空间推理基准上，SpatiO一致优于闭源与开源基线。"
-   },
-   {
     "id": "2606.28060",
     "date": "2026-06-26",
     "title": "ReScene: Structured Indoor Scene Reconstruction from Multi-View Captures",
@@ -19549,15 +19648,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2603.04976",
     "code": "",
     "summary": "本文针对视频级3D场景理解中监督微调训练目标与评测指标错位的问题，提出3D-RFT框架，首次将可验证奖励强化学习扩展至视频3D感知与推理。\n◆ 方法上先用SFT激活3D感知多模态大模型，再以GRPO进行强化微调，并设计直接源自3D IoU和F1-Score等评测指标的任务专属可验证奖励函数，使优化目标与任务性能直接对齐。\n◆ 实验表明3D-RFT-4B在多种视频3D场景理解任务上达到最先进性能。\n◆ 该4B模型在3D视频检测、3D视觉定位和空间推理基准上显著超越更大模型如VG LLM-8B。\n◆ 论文还揭示了该方法鲁棒有效等良好性质，并给出训练策略与数据影响的实用洞见。"
-   },
-   {
-    "id": "2606.13673",
-    "date": "2026-06-11",
-    "title": "SpatialClaw: Rethinking Action Interface for Agentic Spatial Reasoning",
-    "author": "Seokju Cho等",
-    "pdf": "https://arxiv.org/pdf/2606.13673",
-    "code": "",
-    "summary": "本文针对现有空间推理智能体动作接口灵活性不足的问题，提出免训练框架SpatialClaw，以代码作为动作接口提升开放复杂3D/4D空间推理能力。\n◆ 指出单次代码执行与结构化工具调用两类接口在自由组合操作和按任务定制分析上均存在局限。\n◆ 核心设计是维护有状态Python内核，预载输入帧及一套感知与几何原语。\n◆ 智能体每步仅写一个可执行代码单元，并依据此前全部输出进行条件化，从而灵活组合与操作感知结果。\n◆ 支持根据中间文本与视觉观察自适应调整分析策略，适配不同任务需求。\n◆ 在20个静态与动态3D/4D空间推理基准上平均准确率达59.9%，较近期空间智能体提升11.2个百分点。\n◆ 在两个模型家族六个VLM骨干上均取得一致增益，且无需任何基准或模型特定适配。"
    },
    {
     "id": "2606.07436",
@@ -20494,15 +20584,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2605.20784",
     "code": "",
     "summary": "论文针对空间推理中局部计算与全局规划如何协同的问题，提出交互局部性框架，用稀疏自编码器特征消融和有限噪声激活修补来测量信息流是否局限于邻近单元或语义片段。\n◆ 框架以任务几何感知方式定义局部与跨段信息流，并以结构雅可比和注意力检查作为附录验证手段。\n◆ 在HRM与TRM两个紧凑层次递归模型上，于Maze-Hard、Sudoku Extreme和ARC-AGI测试，激活修补显示高层循环状态倾向在邻近单元或同段单元内写入信息。\n◆ 重复递归更新将局部写入累积为更广的解题结构，该模式跨迷宫路径、数独约束和ARC-AGI对象邻域成立，且在TRM中最为集中。\n◆ 将框架扩展至大规模具身3D场景定位模型MTU3D，发现因果空间局部性主要出现在视觉特征移交下游定位模块的边界处，而非均匀分布于视觉编码器。\n◆ 对比表明局部到全局的交接与显式递归推理动态相关，具身3D模型则把因果空间结构集中于模块边界，从而把局部执行/全局规划直觉转化为可复现的测量框架。"
-   },
-   {
-    "id": "2605.15876",
-    "date": "2026-05-20",
-    "title": "Unlocking Dense Metric Depth Estimation in VLMs",
-    "author": "Hanxun Yu等",
-    "pdf": "https://arxiv.org/pdf/2605.15876",
-    "code": "https://depthvlm.github.io/",
-    "summary": "针对视觉语言模型仅靠文本监督难以恢复稠密几何、现有方法存在误差累积或推理低效的问题，本文提出DepthVLM框架，将单个VLM转化为原生稠密几何预测器并保留其多模态能力。\n◆ 在LLM主干上附加轻量级深度头，采用统一的视觉-文本监督范式和两阶段训练策略，单次前向即可同时输出全分辨率深度图与语言结果。\n◆ 无需从外部视觉模型蒸馏几何，避免了误差累积，也克服了逐像素查询低效和token级输出粗糙的局限。\n◆ 提出统一的室内外度量深度基准，并以VLM兼容格式呈现。\n◆ 实验显示DepthVLM显著优于现有VLM且推理更高效，超越领先的纯视觉模型，并提升了复杂3D空间推理能力。"
    },
    {
     "id": "2605.04128",
@@ -47906,7 +47987,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST_LIO": {
     "name": "FAST_LIO",
     "url": "https://github.com/hku-mars/FAST_LIO",
-    "stars": 5496,
+    "stars": 5497,
     "description": "A computationally efficient and robust LiDAR-inertial odometry (LIO) package",
     "created_at": "2020-10-12",
     "chinese_desc": "A computationally efficient and robust LiDAR-inert"
@@ -47914,7 +47995,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO2": {
     "name": "FAST-LIVO2",
     "url": "https://github.com/hku-mars/FAST-LIVO2",
-    "stars": 4980,
+    "stars": 4983,
     "description": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
     "created_at": "2024-04-22",
     "chinese_desc": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo"
@@ -47946,7 +48027,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LiDAR_IMU_Init": {
     "name": "LiDAR_IMU_Init",
     "url": "https://github.com/hku-mars/LiDAR_IMU_Init",
-    "stars": 1563,
+    "stars": 1564,
     "description": "[IROS2022] Robust Real-time LiDAR-inertial Initialization Method.",
     "created_at": "2022-02-23",
     "chinese_desc": "[IROS2022] Robust Real-time LiDAR-inertial Initial"
@@ -47978,7 +48059,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "SUPER": {
     "name": "SUPER",
     "url": "https://github.com/hku-mars/SUPER",
-    "stars": 1143,
+    "stars": 1146,
     "description": "",
     "created_at": "2024-12-19",
     "chinese_desc": "SUPER"
@@ -48026,7 +48107,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "VoxelMap": {
     "name": "VoxelMap",
     "url": "https://github.com/hku-mars/VoxelMap",
-    "stars": 740,
+    "stars": 741,
     "description": "[RA-L 2022] An efficient and probabilistic adaptive voxel mapping method for LiDAR odometry",
     "created_at": "2022-02-24",
     "chinese_desc": "一种高效的概率自适应体素映射方法，用于激光雷达里程计，提升定位精度和效率。"
@@ -48034,7 +48115,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "M-detector": {
     "name": "M-detector",
     "url": "https://github.com/hku-mars/M-detector",
-    "stars": 687,
+    "stars": 688,
     "description": "",
     "created_at": "2023-10-05",
     "chinese_desc": "M-detector"
@@ -48098,7 +48179,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "GS-SDF": {
     "name": "GS-SDF",
     "url": "https://github.com/hku-mars/GS-SDF",
-    "stars": 555,
+    "stars": 556,
     "description": "[IROS 2025] LiDAR-Augmented Gaussian Splatting and Neural SDF for Geometrically Consistent Rendering and Reconstruction",
     "created_at": "2025-03-02",
     "chinese_desc": "[IROS 2025] LiDAR-Augmented Gaussian Splatting and"
@@ -48114,7 +48195,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LIV_handhold_2": {
     "name": "LIV_handhold_2",
     "url": "https://github.com/hku-mars/LIV_handhold_2",
-    "stars": 496,
+    "stars": 497,
     "description": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3D Sensor for Robotics and Embodied AI.",
     "created_at": "2025-08-21",
     "chinese_desc": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3"
@@ -48178,7 +48259,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "UMI-3D": {
     "name": "UMI-3D",
     "url": "https://github.com/hku-mars/UMI-3D",
-    "stars": 279,
+    "stars": 274,
     "description": "UMI-3D SLAM and Data Processing Pipeline: https://umi-3d.github.io/",
     "created_at": "2026-04-16",
     "chinese_desc": "UMI-3D SLAM and Data Processing Pipeline: https://"
@@ -48194,7 +48275,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "SUPER-Hardware": {
     "name": "SUPER-Hardware",
     "url": "https://github.com/hku-mars/SUPER-Hardware",
-    "stars": 236,
+    "stars": 237,
     "description": "",
     "created_at": "2025-03-09",
     "chinese_desc": "SUPER-Hardware"
@@ -48234,7 +48315,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "DALIO": {
     "name": "DALIO",
     "url": "https://github.com/hku-mars/DALIO",
-    "stars": 282,
+    "stars": 286,
     "description": "Degeneracy-Aware, Efficient LiDAR-Inertial Odometry With Adaptive Multiresolution Mapping",
     "created_at": "2026-12-01",
     "chinese_desc": "Degeneracy-Aware, Efficient LiDAR-Inertial Odometr"
@@ -48284,7 +48365,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "lidar_align": {
     "name": "lidar_align",
     "url": "https://github.com/ethz-asl/lidar_align",
-    "stars": 1069,
+    "stars": 1070,
     "description": "A simple method for finding the extrinsic calibration between a 3D lidar and a 6-dof pose sensor",
     "created_at": "2016-10-24",
     "chinese_desc": "A simple method for finding the extrinsic calibrat"
@@ -48316,7 +48397,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "polygon_coverage_planning": {
     "name": "polygon_coverage_planning",
     "url": "https://github.com/ethz-asl/polygon_coverage_planning",
-    "stars": 671,
+    "stars": 672,
     "description": "Coverage planning in general polygons with holes.",
     "created_at": "2019-04-10",
     "chinese_desc": "Coverage planning in general polygons with holes."
@@ -48324,7 +48405,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "aerial_mapper": {
     "name": "aerial_mapper",
     "url": "https://github.com/ethz-asl/aerial_mapper",
-    "stars": 623,
+    "stars": 622,
     "description": "Real-time Dense Point Cloud, Digital Surface Map (DSM) and (Ortho-)Mosaic Generation for UAVs",
     "created_at": "2017-06-19",
     "chinese_desc": "Real-time Dense Point Cloud, Digital Surface Map ("
@@ -48372,7 +48453,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "hand_eye_calibration": {
     "name": "hand_eye_calibration",
     "url": "https://github.com/ethz-asl/hand_eye_calibration",
-    "stars": 520,
+    "stars": 521,
     "description": "Python tools to perform time-synchronization and hand-eye calibration.",
     "created_at": "2017-03-24",
     "chinese_desc": "Python tools to perform time-synchronization and h"
