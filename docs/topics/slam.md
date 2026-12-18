@@ -1,13 +1,25 @@
 # SLAM
 
-[← 全部分组](../archive.md) · 共 **238** 篇
+[← 全部分组](../archive.md) · 共 **239** 篇
 
 <details>
-<summary><strong>展开本组摘要</strong> · 238 篇</summary>
+<summary><strong>展开本组摘要</strong> · 239 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2612.28101">The Bend Is in the Data: LiDAR Beam Elevation Errors in Six Public Datasets, Estimated from Gravity</a><p>论文发现六个公开LiDAR数据集的点云存在系统性光束俯仰角标定误差，并提出利用数据集自身加速度计估计该偏差的无需真值轨迹的校正方法。<br>
+◆ 在统一协议下运行五种开源方法，发现多数数据集上所有方法的轨迹均逆重力弯曲，倾斜随距离线性增长，每100米达零点几度，且符号随LiDAR单元而非方法变化。<br>
+◆ 公开点云表现为每束俯仰角存在该单元恒定的0.075至0.24度偏差，使平坦地面呈浅锥状。<br>
+◆ 方法通过测量轨迹弯曲与加速度计重力方向的偏差，将抵消弯曲的俯仰角偏移作为该LiDAR单元的校正量。<br>
+◆ 五种方法校正后弯曲在中位数0.02度内消除（除一方法在两个单元上），七个单元中六个的留出序列验证校正精度在0.02度内。<br>
+◆ 在KITTI原始记录上五种方法零弯曲点为0.185至0.203度，留出序列为0.200度，与先前工作0.205至0.22度的校正一致；校正使118对中的116对弯曲减小，119对中90对绝对位置误差降低超3%，垂直误差减半，并发布校正数据与开源工具。</p></td></tr>
+<tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2603.16273">GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined-Open Boundaries</a> · <a href="https://github.com/cocel-postech/genz-lio">代码</a><p>本文针对野外机器人在受限与开阔空间切换时激光雷达扫描密度和局部几何结构剧烈变化导致LIO鲁棒性与效率下降的问题，提出可泛化的LIO框架GenZ-LIO以适配空间尺度变化。<br>
+◆ 提出尺度感知自适应体素化，在空间尺度变化时动态调节扫描下采样。<br>
+◆ 提出混合度量状态更新，在不同几何结构下融合点到面与点到点残差。<br>
+◆ 提出体素剪枝对应搜索，实现高效的点到点匹配。<br>
+◆ 在九个公开数据集的42个序列及新采集的NarrowWide数据集上进行了全面评估。<br>
+◆ 结果表明GenZ-LIO在各序列上保持稳定位姿估计且不发散，验证了其在测试野外条件下的实用鲁棒性。</p></td></tr>
 <tr><td>2026.12.16</td><td><a href="https://arxiv.org/pdf/2612.26110">AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels</a> · <a href="https://github.com/yandanshu/AA-LIO.git">代码</a><p>论文针对GNSS拒止道路隧道中LiDAR惯性里程计面临的高速、几何退化与动态交通导致漂移和高度发散问题，提出轴感知的AA-LIO系统。<br>
 ◆ 构建基于bump-image增强体素地图及强度扩展的框架，并设计轻量级在线隧道检测器，进入隧道后激活轴感知分支。<br>
 ◆ 利用轨迹导出的斜率平面从单帧扫描估计局部圆弧隧道轴，将扫描投影到隧道横截面以在单帧内滤除动态交通。<br>
@@ -277,12 +289,6 @@
 ◆ 由退化检测结果生成激光雷达可靠性估计，据此在LIO与雷达惯性里程计RIO之间自适应切换，可靠时保留LIO、检测到退化时交由RIO接管定位。<br>
 ◆ 在GNSS拒止的地下隧道真实地面机器人数据上验证，涵盖正常与浓烟条件，实现退化检测、模态自适应切换及严重退化下持续定位输出。<br>
 ◆ 特征族消融实验表明，在浓烟场景下精简特征表示可提升退化感知定位性能，凸显单类传感器退化检测中特征简约性的重要性，代码将开源。</p></td></tr>
-<tr><td>2026.10.06</td><td><a href="https://arxiv.org/pdf/2603.16273">GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined--Open Boundaries</a> · <a href="https://github.com/cocel-postech/genz-lio">代码</a><p>本文针对野外机器人在受限与开阔空间切换时激光雷达扫描密度和局部几何结构剧烈变化导致LIO鲁棒性与效率下降的问题，提出可泛化的LIO框架GenZ-LIO以适配空间尺度变化。<br>
-◆ 提出尺度感知自适应体素化，在空间尺度变化时动态调节扫描下采样。<br>
-◆ 提出混合度量状态更新，在不同几何结构下融合点到面与点到点残差。<br>
-◆ 提出体素剪枝对应搜索，实现高效的点到点匹配。<br>
-◆ 在九个公开数据集的42个序列及新采集的NarrowWide数据集上进行了全面评估。<br>
-◆ 结果表明GenZ-LIO在各序列上保持稳定位姿估计且不发散，验证了其在测试野外条件下的实用鲁棒性。</p></td></tr>
 <tr><td>2026.10.05</td><td><a href="https://arxiv.org/pdf/2610.07278">Embedded Bare-Metal Radar-Inertial Odometry</a> · <a href="https://github.com/ntnu-arl/embedded_rio">代码</a><p>本文针对资源受限平台在感知退化环境下难以运行高算力视觉或激光雷达状态估计的问题，提出一种面向低算力平台的嵌入式雷达惯性里程计方法。<br>
 ◆ 利用FMCW雷达直接提供速度测量且对感知退化具有鲁棒性的特点，降低对计算资源的依赖。<br>
 ◆ 将全部传感器驱动、数据处理和辅助惯性导航集成在单核微控制器上运行，验证了计算效率。<br>
@@ -1328,14 +1334,26 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 10 篇</h2>
+<h2 id="m-2026-12">2026-12 · 12 篇</h2>
 
 <details>
-<summary><strong>展开本月摘要</strong> · 10 篇</summary>
+<summary><strong>展开本月摘要</strong> · 12 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2612.28101">The Bend Is in the Data: LiDAR Beam Elevation Errors in Six Public Datasets, Estimated from Gravity</a><p>论文发现六个公开LiDAR数据集的点云存在系统性光束俯仰角标定误差，并提出利用数据集自身加速度计估计该偏差的无需真值轨迹的校正方法。<br>
+◆ 在统一协议下运行五种开源方法，发现多数数据集上所有方法的轨迹均逆重力弯曲，倾斜随距离线性增长，每100米达零点几度，且符号随LiDAR单元而非方法变化。<br>
+◆ 公开点云表现为每束俯仰角存在该单元恒定的0.075至0.24度偏差，使平坦地面呈浅锥状。<br>
+◆ 方法通过测量轨迹弯曲与加速度计重力方向的偏差，将抵消弯曲的俯仰角偏移作为该LiDAR单元的校正量。<br>
+◆ 五种方法校正后弯曲在中位数0.02度内消除（除一方法在两个单元上），七个单元中六个的留出序列验证校正精度在0.02度内。<br>
+◆ 在KITTI原始记录上五种方法零弯曲点为0.185至0.203度，留出序列为0.200度，与先前工作0.205至0.22度的校正一致；校正使118对中的116对弯曲减小，119对中90对绝对位置误差降低超3%，垂直误差减半，并发布校正数据与开源工具。</p></td></tr>
+<tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2603.16273">GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined-Open Boundaries</a> · <a href="https://github.com/cocel-postech/genz-lio">代码</a><p>本文针对野外机器人在受限与开阔空间切换时激光雷达扫描密度和局部几何结构剧烈变化导致LIO鲁棒性与效率下降的问题，提出可泛化的LIO框架GenZ-LIO以适配空间尺度变化。<br>
+◆ 提出尺度感知自适应体素化，在空间尺度变化时动态调节扫描下采样。<br>
+◆ 提出混合度量状态更新，在不同几何结构下融合点到面与点到点残差。<br>
+◆ 提出体素剪枝对应搜索，实现高效的点到点匹配。<br>
+◆ 在九个公开数据集的42个序列及新采集的NarrowWide数据集上进行了全面评估。<br>
+◆ 结果表明GenZ-LIO在各序列上保持稳定位姿估计且不发散，验证了其在测试野外条件下的实用鲁棒性。</p></td></tr>
 <tr><td>2026.12.16</td><td><a href="https://arxiv.org/pdf/2612.26110">AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels</a> · <a href="https://github.com/yandanshu/AA-LIO.git">代码</a><p>论文针对GNSS拒止道路隧道中LiDAR惯性里程计面临的高速、几何退化与动态交通导致漂移和高度发散问题，提出轴感知的AA-LIO系统。<br>
 ◆ 构建基于bump-image增强体素地图及强度扩展的框架，并设计轻量级在线隧道检测器，进入隧道后激活轴感知分支。<br>
 ◆ 利用轨迹导出的斜率平面从单帧扫描估计局部圆弧隧道轴，将扫描投影到隧道横截面以在单帧内滤除动态交通。<br>
@@ -1403,6 +1421,18 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2612.28101">The Bend Is in the Data: LiDAR Beam Elevation Errors in Six Public Datasets, Estimated from Gravity</a><details><summary>摘要</summary>论文发现六个公开LiDAR数据集的点云存在系统性光束俯仰角标定误差，并提出利用数据集自身加速度计估计该偏差的无需真值轨迹的校正方法。<br>
+◆ 在统一协议下运行五种开源方法，发现多数数据集上所有方法的轨迹均逆重力弯曲，倾斜随距离线性增长，每100米达零点几度，且符号随LiDAR单元而非方法变化。<br>
+◆ 公开点云表现为每束俯仰角存在该单元恒定的0.075至0.24度偏差，使平坦地面呈浅锥状。<br>
+◆ 方法通过测量轨迹弯曲与加速度计重力方向的偏差，将抵消弯曲的俯仰角偏移作为该LiDAR单元的校正量。<br>
+◆ 五种方法校正后弯曲在中位数0.02度内消除（除一方法在两个单元上），七个单元中六个的留出序列验证校正精度在0.02度内。<br>
+◆ 在KITTI原始记录上五种方法零弯曲点为0.185至0.203度，留出序列为0.200度，与先前工作0.205至0.22度的校正一致；校正使118对中的116对弯曲减小，119对中90对绝对位置误差降低超3%，垂直误差减半，并发布校正数据与开源工具。</details></td></tr>
+<tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2603.16273">GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined-Open Boundaries</a> · <a href="https://github.com/cocel-postech/genz-lio">代码</a><details><summary>摘要</summary>本文针对野外机器人在受限与开阔空间切换时激光雷达扫描密度和局部几何结构剧烈变化导致LIO鲁棒性与效率下降的问题，提出可泛化的LIO框架GenZ-LIO以适配空间尺度变化。<br>
+◆ 提出尺度感知自适应体素化，在空间尺度变化时动态调节扫描下采样。<br>
+◆ 提出混合度量状态更新，在不同几何结构下融合点到面与点到点残差。<br>
+◆ 提出体素剪枝对应搜索，实现高效的点到点匹配。<br>
+◆ 在九个公开数据集的42个序列及新采集的NarrowWide数据集上进行了全面评估。<br>
+◆ 结果表明GenZ-LIO在各序列上保持稳定位姿估计且不发散，验证了其在测试野外条件下的实用鲁棒性。</details></td></tr>
 <tr><td>2026.12.16</td><td><a href="https://arxiv.org/pdf/2612.26110">AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels</a> · <a href="https://github.com/yandanshu/AA-LIO.git">代码</a><details><summary>摘要</summary>论文针对GNSS拒止道路隧道中LiDAR惯性里程计面临的高速、几何退化与动态交通导致漂移和高度发散问题，提出轴感知的AA-LIO系统。<br>
 ◆ 构建基于bump-image增强体素地图及强度扩展的框架，并设计轻量级在线隧道检测器，进入隧道后激活轴感知分支。<br>
 ◆ 利用轨迹导出的斜率平面从单帧扫描估计局部圆弧隧道轴，将扫描投影到隧道横截面以在单帧内滤除动态交通。<br>
@@ -1688,10 +1718,10 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 [↑ 返回顶部](#top)
 
-<h2 id="m-2026-10">2026-10 · 27 篇</h2>
+<h2 id="m-2026-10">2026-10 · 26 篇</h2>
 
 <details>
-<summary><strong>展开本月摘要</strong> · 27 篇</summary>
+<summary><strong>展开本月摘要</strong> · 26 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
@@ -1806,12 +1836,6 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 由退化检测结果生成激光雷达可靠性估计，据此在LIO与雷达惯性里程计RIO之间自适应切换，可靠时保留LIO、检测到退化时交由RIO接管定位。<br>
 ◆ 在GNSS拒止的地下隧道真实地面机器人数据上验证，涵盖正常与浓烟条件，实现退化检测、模态自适应切换及严重退化下持续定位输出。<br>
 ◆ 特征族消融实验表明，在浓烟场景下精简特征表示可提升退化感知定位性能，凸显单类传感器退化检测中特征简约性的重要性，代码将开源。</p></td></tr>
-<tr><td>2026.10.06</td><td><a href="https://arxiv.org/pdf/2603.16273">GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined--Open Boundaries</a> · <a href="https://github.com/cocel-postech/genz-lio">代码</a><p>本文针对野外机器人在受限与开阔空间切换时激光雷达扫描密度和局部几何结构剧烈变化导致LIO鲁棒性与效率下降的问题，提出可泛化的LIO框架GenZ-LIO以适配空间尺度变化。<br>
-◆ 提出尺度感知自适应体素化，在空间尺度变化时动态调节扫描下采样。<br>
-◆ 提出混合度量状态更新，在不同几何结构下融合点到面与点到点残差。<br>
-◆ 提出体素剪枝对应搜索，实现高效的点到点匹配。<br>
-◆ 在九个公开数据集的42个序列及新采集的NarrowWide数据集上进行了全面评估。<br>
-◆ 结果表明GenZ-LIO在各序列上保持稳定位姿估计且不发散，验证了其在测试野外条件下的实用鲁棒性。</p></td></tr>
 <tr><td>2026.10.05</td><td><a href="https://arxiv.org/pdf/2610.07278">Embedded Bare-Metal Radar-Inertial Odometry</a> · <a href="https://github.com/ntnu-arl/embedded_rio">代码</a><p>本文针对资源受限平台在感知退化环境下难以运行高算力视觉或激光雷达状态估计的问题，提出一种面向低算力平台的嵌入式雷达惯性里程计方法。<br>
 ◆ 利用FMCW雷达直接提供速度测量且对感知退化具有鲁棒性的特点，降低对计算资源的依赖。<br>
 ◆ 将全部传感器驱动、数据处理和辅助惯性导航集成在单核微控制器上运行，验证了计算效率。<br>
@@ -1963,12 +1987,6 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 ◆ 由退化检测结果生成激光雷达可靠性估计，据此在LIO与雷达惯性里程计RIO之间自适应切换，可靠时保留LIO、检测到退化时交由RIO接管定位。<br>
 ◆ 在GNSS拒止的地下隧道真实地面机器人数据上验证，涵盖正常与浓烟条件，实现退化检测、模态自适应切换及严重退化下持续定位输出。<br>
 ◆ 特征族消融实验表明，在浓烟场景下精简特征表示可提升退化感知定位性能，凸显单类传感器退化检测中特征简约性的重要性，代码将开源。</details></td></tr>
-<tr><td>2026.10.06</td><td><a href="https://arxiv.org/pdf/2603.16273">GenZ-LIO: Generalizable LiDAR-Inertial Odometry Beyond Confined--Open Boundaries</a> · <a href="https://github.com/cocel-postech/genz-lio">代码</a><details><summary>摘要</summary>本文针对野外机器人在受限与开阔空间切换时激光雷达扫描密度和局部几何结构剧烈变化导致LIO鲁棒性与效率下降的问题，提出可泛化的LIO框架GenZ-LIO以适配空间尺度变化。<br>
-◆ 提出尺度感知自适应体素化，在空间尺度变化时动态调节扫描下采样。<br>
-◆ 提出混合度量状态更新，在不同几何结构下融合点到面与点到点残差。<br>
-◆ 提出体素剪枝对应搜索，实现高效的点到点匹配。<br>
-◆ 在九个公开数据集的42个序列及新采集的NarrowWide数据集上进行了全面评估。<br>
-◆ 结果表明GenZ-LIO在各序列上保持稳定位姿估计且不发散，验证了其在测试野外条件下的实用鲁棒性。</details></td></tr>
 <tr><td>2026.10.05</td><td><a href="https://arxiv.org/pdf/2610.07278">Embedded Bare-Metal Radar-Inertial Odometry</a> · <a href="https://github.com/ntnu-arl/embedded_rio">代码</a><details><summary>摘要</summary>本文针对资源受限平台在感知退化环境下难以运行高算力视觉或激光雷达状态估计的问题，提出一种面向低算力平台的嵌入式雷达惯性里程计方法。<br>
 ◆ 利用FMCW雷达直接提供速度测量且对感知退化具有鲁棒性的特点，降低对计算资源的依赖。<br>
 ◆ 将全部传感器驱动、数据处理和辅助惯性导航集成在单核微控制器上运行，验证了计算效率。<br>
