@@ -381,12 +381,21 @@ article:not(.expanded) .abstract p+p { display: none; }
   "SLAM": [
    {
     "id": "2612.28101",
-    "date": "2026-12-17",
-    "title": "The Bend Is in the Data: LiDAR Beam Elevation Errors in Six Public Datasets, Estimated from Gravity",
+    "date": "2026-12-18",
+    "title": "The Bend Is in the Data: Apparent Beam Elevation Offsets in Six Public LiDAR Datasets, Estimated from Gravity",
     "author": "Jose Luis Blanco-Claraco",
     "pdf": "https://arxiv.org/pdf/2612.28101",
     "code": "",
     "summary": "论文发现六个公开LiDAR数据集的点云存在系统性光束俯仰角标定误差，并提出利用数据集自身加速度计估计该偏差的无需真值轨迹的校正方法。\n◆ 在统一协议下运行五种开源方法，发现多数数据集上所有方法的轨迹均逆重力弯曲，倾斜随距离线性增长，每100米达零点几度，且符号随LiDAR单元而非方法变化。\n◆ 公开点云表现为每束俯仰角存在该单元恒定的0.075至0.24度偏差，使平坦地面呈浅锥状。\n◆ 方法通过测量轨迹弯曲与加速度计重力方向的偏差，将抵消弯曲的俯仰角偏移作为该LiDAR单元的校正量。\n◆ 五种方法校正后弯曲在中位数0.02度内消除（除一方法在两个单元上），七个单元中六个的留出序列验证校正精度在0.02度内。\n◆ 在KITTI原始记录上五种方法零弯曲点为0.185至0.203度，留出序列为0.200度，与先前工作0.205至0.22度的校正一致；校正使118对中的116对弯曲减小，119对中90对绝对位置误差降低超3%，垂直误差减半，并发布校正数据与开源工具。"
+   },
+   {
+    "id": "2605.22018",
+    "date": "2026-12-18",
+    "title": "FRED: A Multi-Modal Autonomous Driving Dataset for Flooded Road Environments",
+    "author": "Connor Malone等",
+    "pdf": "https://arxiv.org/pdf/2605.22018",
+    "code": "",
+    "summary": "本文提出了FRED数据集，据我们所知，这是首个专门针对道路积水灾害场景收集数据的多模态自动驾驶数据集。\n◆首次提供涵盖洪涝期间及事后五个地点的多模态数据，包含高分辨率相机图像、64线激光雷达点云及RTK GNSS校正的IMU数据。\n◆数据集同时采用KITTI风格与RTMaps两种格式发布，兼顾了现有工具的易集成性与车辆数据的直接回放需求。\n◆提供语义标注以支持水害检测的训练与评估，兼容单传感器及传感器融合方法。\n◆额外提供位置、速度及干燥条件数据，不仅助力结合地图的基于位置检测方法开发，还能评估定位与SLAM等任务。"
    },
    {
     "id": "2603.16273",
@@ -1341,15 +1350,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2606.03340",
     "code": "",
     "summary": "本文基于Unitree Go2 Edu四足机器人，提出了一套适用于图书馆场景的ROS 2自主导航系统。系统集成了4D激光雷达、深度相机和IMU，利用RTAB-Map实现视觉与激光融合SLAM，结合AMCL和EKF定位，并通过Nav2栈实现路径规划与局部避障。\n◆针对图书馆真实部署中的地面过渡、临时杂物和部分受阻通道等移动不连续性问题进行优化，克服了低底盘轮式平台的局限。\n◆将四足机器人引入图书馆狭窄通道与动态人群环境，并通过多传感器融合方案提升了复杂场景下的导航鲁棒性。\n◆在真实图书馆中验证了系统的卓越性能，静态、低动态和高动态场景下导航成功率分别达100%、96%和88%，建图平均度量误差仅3.7厘米。"
-   },
-   {
-    "id": "2605.22018",
-    "date": "2026-06-02",
-    "title": "FRED: A Multi-Modal Autonomous Driving Dataset for Flooded Road Environments",
-    "author": "Connor Malone等",
-    "pdf": "https://arxiv.org/pdf/2605.22018",
-    "code": "",
-    "summary": "本文提出了FRED数据集，据我们所知，这是首个专门针对道路积水灾害场景收集数据的多模态自动驾驶数据集。\n◆首次提供涵盖洪涝期间及事后五个地点的多模态数据，包含高分辨率相机图像、64线激光雷达点云及RTK GNSS校正的IMU数据。\n◆数据集同时采用KITTI风格与RTMaps两种格式发布，兼顾了现有工具的易集成性与车辆数据的直接回放需求。\n◆提供语义标注以支持水害检测的训练与评估，兼容单传感器及传感器融合方法。\n◆额外提供位置、速度及干燥条件数据，不仅助力结合地图的基于位置检测方法开发，还能评估定位与SLAM等任务。"
    },
    {
     "id": "2606.00576",
@@ -2532,6 +2532,15 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "几何退化与可观测性": [
+   {
+    "id": "2612.29779",
+    "date": "2026-12-17",
+    "title": "Conscious Frontier Analysis Model: Learning-Based Path Planning for PointGoal Navigation",
+    "author": "Shri Harish Manoharan等",
+    "pdf": "https://arxiv.org/pdf/2612.29779",
+    "code": "",
+    "summary": "本文针对无先验地图下PointGoal导航受环境不确定性影响的问题，提出一种基于部分可观测马尔可夫决策过程的有意识前沿分析模型，利用合成地图训练并结合强化学习进行路径规划。\n◆ 模型通过选择已知与未知区域之间的前沿点，在无先验建图条件下高效探索并规划路径。\n◆ 采用改进的基于信念的贝尔曼方程评估未达目标的代价，从而选取代价最小的前沿。\n◆ 训练改进的ResNet18模型识别各前沿的代价与有价值属性。\n◆ 在Matterport3D数据集与Habitat仿真器上验证，路径成功完成率达90.7%，分别优于传统前沿模型27.9%、主动神经SLAM 14.3%和学习增强模型2.8%。\n◆ 部分路径上归一化路径长度优于Habitat最先进基线3.6%，并在真实机器人上验证有效，支持3D激光雷达、2D激光雷达和RGB-D感知。"
+   },
    {
     "id": "2612.29328",
     "date": "2026-12-17",
@@ -13305,6 +13314,87 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "空间智能": [
    {
+    "id": "2612.31362",
+    "date": "2026-12-18",
+    "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+    "author": "Shengqiong Wu等",
+    "pdf": "https://arxiv.org/pdf/2612.31362",
+    "code": "",
+    "summary": "本文旨在系统梳理空间智能这一通向AGI的基础支柱，通过整合计算机视觉、自然语言处理、3D/4D建模、机器人与认知推理等领域，构建从感知到行动的统一框架。\n◆ 提出空间智能的工作定义，追溯空间表征的演化脉络，并阐明其当下受到关注的原因与战略意义。\n◆ 建立空间感知表征基础，覆盖2D、3D、4D、语言、音频等单模态表征及其跨模态对齐方法。\n◆ 贯通从感知到生成的完整 pipeline，涵盖检测分割等感知任务、符号/几何/LLM驱动的推理，以及场景、视频与世界合成等生成任务。\n◆ 系统梳理具身智能体、虚拟/增强现实、地理空间系统、生物医学、智能助手及建筑、体育、文化遗产等应用场景。\n◆ 讨论空间智能的能力要求、研究空白、基准评测与真实部署方向，为研究者提供参考、为开发者提供实践指南。"
+   },
+   {
+    "id": "2612.30970",
+    "date": "2026-12-18",
+    "title": "Onboard 3D Spatial Reasoning for Safe and Interactive Language-Guided UAV Planning",
+    "author": "Rongqian Chen等",
+    "pdf": "https://arxiv.org/pdf/2612.30970",
+    "code": "",
+    "summary": "本文提出SARA-3D，用单一语言模型解决室内无人机跟随自然语言指令时的三维空间理解、自主规划与歧义消解问题。\n◆ 其三维编码器捕捉房间占用与空闲空间及每个物体的形状、外观、范围和可接近、降落、观察位置，使模型具备几何锚定的空间推理能力。\n◆ 模型先推理后行动，将目标物体与各航段航点写成短链再由无人机执行，并在请求歧义时由校准头读取候选计划概率，逐个开放决策向用户提问直至计划唯一。\n◆ 训练分四阶段：空间问答、模仿专家计划、带几何奖励的航点级强化学习、在冻结规划器上拟合校准头，且规划模型可部署于Jetson Orin Nano Super机载运行。\n◆ 在留出场景中完成87.2%的飞行任务，澄清机制有助于遵循用户意图；在三个扫描场景的41次真实飞行中完成73.2%的任务。"
+   },
+   {
+    "id": "2612.30876",
+    "date": "2026-12-18",
+    "title": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+    "author": "Yunheng Li等",
+    "pdf": "https://arxiv.org/pdf/2612.30876",
+    "code": "",
+    "summary": "论文针对现有空间理解方法对语义等价问题回答不一致、预测与物体几何关系脱节的问题，提出SpaceNeXt框架，通过识别每个被引用实例并将其观测提升到共享3D空间来显式建立语言-几何一致性。\n◆ 核心思路是让VLM专注于为几何计算做实例识别，而非学习任务特定的答案映射或工具使用策略，从而统一多种空间任务。\n◆ 该方法将不同空间任务归结为同一范式，借助共享3D空间中的几何计算保证语言描述与几何事实一致。\n◆ 冻结的27B VLM在ReVSI-1K上平均得分85.9，超过GPT-6-Astra及所评估的空间智能体。\n◆ 仅用17K样本训练的SpaceNeXt-4B在完整ReVSI上达76.5、VSTI-Bench上达86.5，均超过最强开源基线。\n◆ 在OST-Bench、OVO-S-Bench和OSI-Bench上同样优于所评估的基线方法。"
+   },
+   {
+    "id": "2612.30357",
+    "date": "2026-12-18",
+    "title": "LR-Bench: Diagnosing and Mitigating Left-Right Confusion in MLLMs for Human-Centric Spatial Understanding",
+    "author": "Jiahang Zhang等",
+    "pdf": "https://arxiv.org/pdf/2612.30357",
+    "code": "",
+    "summary": "论文针对多模态大模型在人物自身参考系下左右判断上存在的系统性混淆问题，提出诊断基准LR-Bench与轻量插件Spatial Latent Prompt（SLP）加以评测和缓解。\n◆ LR-Bench包含8048个人工标注二元QA对，覆盖2942张真实图像和1809段视频，涵盖外观、动作姿态、空间关系与时序动态四个维度。\n◆ 评测采用二元准确率、镜像配对一致性分数和LLM评判的描述协议三项指标，发现多数开源模型接近随机水平，且输入水平翻转后预测常保持不变，说明错误是系统性的而非随机的。\n◆ SLP将现成网格恢复模型得到的Mesh-Derived Part Map作为人体结构先验，通过可学习的部位嵌入和人物相对位置通道注入冻结的视觉token中。\n◆ 在冻结主干、可训练参数不足0.1M的条件下，SLP使三个MLLM主干在图像上提升36.9至48.7个百分点、视频上提升27.9至35.8个百分点，并明显优于全参数SFT和LoRA。\n◆ 结果表明增益源于结构先验的表示与注入方式而非单纯的域内监督，为多模态大模型的人物中心空间感知提供了轻量、参数高效的范式。"
+   },
+   {
+    "id": "2612.30223",
+    "date": "2026-12-18",
+    "title": "LSM-VLM: Combining Long- and Short-Term Memory with a World Model for 3D Spatial Reasoning",
+    "author": "Jiageng Liu等",
+    "pdf": "https://arxiv.org/pdf/2612.30223",
+    "code": "",
+    "summary": "论文针对视频中物体可见但缺失回答问题所需视角的问题，提出LSM-VLM，将长期场景图与短期鸟瞰地图结合以实现3D空间推理。\n◆ 方法上，视觉语言模型在场景图中选定目标节点，若视频覆盖目标位姿则检索对应帧，否则由世界模型沿地图规划路径生成新视角。\n◆ 为抑制幻觉影响，系统利用几何置信度更新地图单元，并且仅在地图支持时才将物体纳入场景图。\n◆ 通过复用已观测视角，将每个问题的世界模型调用次数从2.4次降至1.7次。\n◆ 在Qwen3-VL-8B基础上，VSI-Bench得分69.2%、SQA3D得分63.6%。\n◆ 相比微调主干，VSI-Bench提升7.7分，其中相对方向提升27.4分、路径规划提升18.8分。"
+   },
+   {
+    "id": "2609.39166",
+    "date": "2026-12-18",
+    "title": "Beyond the Remembered World: Predictive 4D Belief for Persistent Navigation in Evolving Worlds",
+    "author": "Mingjian Gao等",
+    "pdf": "https://arxiv.org/pdf/2609.39166",
+    "code": "",
+    "summary": "论文针对目标在未观测期间及导航过程中发生移动导致记忆位置失效的问题，提出EvolvingNav，通过构建时间索引信念并持续修正来支持演化世界中的持续导航。\n◆ 方法核心是基于带时间戳的三维物体历史构建结构化“持续—迁移”模型，区分目标停留在最后观测位置与迁移到其他位置，并保留已知候选集之外的概率质量。\n◆ 设计事件驱动滤波器随时间传播信念，预测候选检查时刻的目标占据概率，并融合新的RGB-D视觉证据。\n◆ 对负面观测按经校准、依赖可见性的检测概率降低位置假设权重，并通过证据追踪避免重复使用同一观测。\n◆ 采用冻结的零样本视觉语言控制器，依据更新后的信念选择动作并重新规划。\n◆ 提出EvoWorld-Bench基准，含54个场景、803,680个任务，覆盖导航前与导航中的受控变化；仿真与真机实验显示其导航成功率和搜索效率优于基线，在可学习时间模式下增益最明显，消融验证了保留不确定性与可见性感知证据的价值。"
+   },
+   {
+    "id": "2609.34347",
+    "date": "2026-12-18",
+    "title": "SAIL: Spatial Audio Intelligence with Large Language Models via Disentangled Acoustic-Spatial Encoding and Dual-Stream Q-Former",
+    "author": "Zhengding Luo等",
+    "pdf": "https://arxiv.org/pdf/2609.34347",
+    "code": "",
+    "summary": "SAIL针对现有空间音频大语言模型因早期融合声学与空间特征、采用源无关的token表示而难以保持多声源场景中事件与空间属性对应关系的问题，提出一种从音频编码到LLM对齐全过程保留声学-空间结构与源级对应关系的空间音频智能框架。\n◆ 方法上提出解耦空间音频Transformer，将Mel频谱图与双耳相位差特征分别建模为独立的声学流和空间流，避免早期融合造成的信息混淆。\n◆ 引入源判别任务查询，使模型能够为每个声源分别学习事件类别、方向和距离信息，增强多源场景下的源级区分能力。\n◆ 设计双流Q-Former，以按声源槽位组织的声学查询和空间查询将两路特征对齐到LLM，实现结构化、源可区分的音频表示与语言模型的有效衔接。\n◆ 实验表明，与早期融合基线相比，SAIL在双声源事件检测、方向与距离估计以及空间推理任务上均取得一致性提升，验证了结构化源判别表示对多源空间理解与推理的重要性。"
+   },
+   {
+    "id": "2603.17980",
+    "date": "2026-12-18",
+    "title": "Feeling the Space: Egomotion-Aware Video Representation for Efficient and Accurate 3D Scene Understanding",
+    "author": "Shuyao Shi等",
+    "pdf": "https://arxiv.org/pdf/2603.17980",
+    "code": "",
+    "summary": "本文针对多模态大模型在3D场景理解中依赖昂贵3D表示或缺乏物理尺度 grounding 的问题，提出引入IMU自运动模态的 Motion-MLLM 框架。\n◆ 提出级联运动-视觉关键帧过滤模块，联合IMU数据与视觉特征高效筛选稀疏但具代表性的关键帧。\n◆ 设计非对称跨模态融合模块，以运动token为中介将自运动线索与跨帧视觉上下文注入视觉表示。\n◆ 通过将视觉内容锚定于物理自运动轨迹，使模型能够推理绝对尺度与场景空间关系。\n◆ 在多项3D场景理解与空间推理任务上显著提升，与基于视频帧和显式3D数据的SOTA方法相比保持竞争力精度。\n◆ 运行速度分别提升1.30倍和1.61倍，兼顾效率与准确性。"
+   },
+   {
+    "id": "2603.14669",
+    "date": "2026-12-18",
+    "title": "RenderMem: Rendering as a Spatial Memory Read",
+    "author": "JooHyun Park等",
+    "pdf": "https://arxiv.org/pdf/2603.14669",
+    "code": "",
+    "summary": "RenderMem针对具身智能体空间记忆缺乏显式几何基础、难以处理视角依赖推理的问题，提出将渲染作为3D世界表示与空间推理之间的接口，通过维护3D场景表示并按查询隐含视角渲染生成条件化视觉证据。\n◆ 方法核心是用查询条件化的渲染替代存储固定多视角观测或物体中心抽象，使智能体能从任意视角直接推理视线、可见性与遮挡关系。\n◆ 框架完全兼容现有视觉语言模型，无需修改标准架构即可接入使用。\n◆ 在AI2-THOR环境中，针对视角依赖的可见性与遮挡查询任务，RenderMem相较已有记忆基线取得一致性提升。"
+   },
+   {
     "id": "2612.28977",
     "date": "2026-12-17",
     "title": "Your Large Vision-Language Model Already Knows How to Localize Changes",
@@ -16500,15 +16590,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "summary": "本文针对通用编码智能体难以直接驱动机器人完成具身导航与操作的问题，提出ASENA系统，通过统一机器人接口让智能体读取传感器、编写并执行程序、检查结果并修复失败，在固定模型权重下实现自我进化。\n◆ 方法上，ASENA让编码智能体在统一harness中编程控制人形机器人的导航、操作与交互，并持久化复用笔记和可执行技能。\n◆ 提出ASENA-VLN，一个4B单目导航策略，共享视觉语言解码器在路径指令、VQA和新构建的几何原子导航任务数据上训练，可预测长程与短程轨迹。\n◆ 作为独立策略，ASENA-VLN在R2R上成功率达68.7%，在RxR上达70.2%，均为当前最优。\n◆ 与编码智能体集成后，在两个智能体基准上成功率均提升11个百分点并缩短执行时间；经十轮100任务子集迭代，R2R成功率从72%升至98%，RxR从65%升至89%。\n◆ 在具身问答上以更少交互步数取得最优准确率，并在Unitree G1上无预建地图演示了搜索、视觉检查、空间推理、手势合成及取物搬运交接等移动操作。"
    },
    {
-    "id": "2609.39166",
-    "date": "2026-10-12",
-    "title": "Beyond the Remembered World: Predictive 4D Belief for Persistent Navigation in Evolving Worlds",
-    "author": "Mingjian Gao等",
-    "pdf": "https://arxiv.org/pdf/2609.39166",
-    "code": "",
-    "summary": "论文针对目标在未观测期间及导航过程中发生移动导致记忆位置失效的问题，提出EvolvingNav，通过构建时间索引信念并持续修正来支持演化世界中的持续导航。\n◆ 方法核心是基于带时间戳的三维物体历史构建结构化“持续—迁移”模型，区分目标停留在最后观测位置与迁移到其他位置，并保留已知候选集之外的概率质量。\n◆ 设计事件驱动滤波器随时间传播信念，预测候选检查时刻的目标占据概率，并融合新的RGB-D视觉证据。\n◆ 对负面观测按经校准、依赖可见性的检测概率降低位置假设权重，并通过证据追踪避免重复使用同一观测。\n◆ 采用冻结的零样本视觉语言控制器，依据更新后的信念选择动作并重新规划。\n◆ 提出EvoWorld-Bench基准，含54个场景、803,680个任务，覆盖导航前与导航中的受控变化；仿真与真机实验显示其导航成功率和搜索效率优于基线，在可学习时间模式下增益最明显，消融验证了保留不确定性与可见性感知证据的价值。"
-   },
-   {
     "id": "2609.23038",
     "date": "2026-10-12",
     "title": "Spatial-Interactor: Learning Spatial Reasoning through Interaction with the Observable Physical World",
@@ -17182,15 +17263,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2609.34687",
     "code": "",
     "summary": "论文针对现有空间推理基准多止于离线预测、导航基准缺乏对先验视觉经验闭式推理评估的问题，提出VCN-Bench视频语境化导航基准及基线模型MV-DualVLN。\n◆ 构建于Matterport3D之上，给定覆盖起点与终点的先验视频，要求智能体推理出指令目标并借助推断的空间语境导航至目标。\n◆ 包含五种指令类型、10万训练回合与1250个评测回合，以导航为主评测，并设目标识别诊断以区分目的地解析错误与后续导航失败。\n◆ 提出MV-DualVLN规划导向基线，联合利用先验视频与回合内观测进行决策。\n◆ 实验显示MLLM导航性能有限，目的地解析与导航之间存在显著差距，且即使正确识别目的地后仍频繁出现导航失败。\n◆ 揭示了空间理解向序列交互迁移的困难，为闭式空间推理评测提供了新范式。"
-   },
-   {
-    "id": "2609.34347",
-    "date": "2026-09-28",
-    "title": "SAIL: Spatial Audio Intelligence with Large Language Models via Disentangled Acoustic-Spatial Encoding and Dual-Stream Q-Former",
-    "author": "Zhengding Luo等",
-    "pdf": "https://arxiv.org/pdf/2609.34347",
-    "code": "",
-    "summary": "SAIL针对现有空间音频大语言模型因早期融合声学与空间特征、采用源无关的token表示而难以保持多声源场景中事件与空间属性对应关系的问题，提出一种从音频编码到LLM对齐全过程保留声学-空间结构与源级对应关系的空间音频智能框架。\n◆ 方法上提出解耦空间音频Transformer，将Mel频谱图与双耳相位差特征分别建模为独立的声学流和空间流，避免早期融合造成的信息混淆。\n◆ 引入源判别任务查询，使模型能够为每个声源分别学习事件类别、方向和距离信息，增强多源场景下的源级区分能力。\n◆ 设计双流Q-Former，以按声源槽位组织的声学查询和空间查询将两路特征对齐到LLM，实现结构化、源可区分的音频表示与语言模型的有效衔接。\n◆ 实验表明，与早期融合基线相比，SAIL在双声源事件检测、方向与距离估计以及空间推理任务上均取得一致性提升，验证了结构化源判别表示对多源空间理解与推理的重要性。"
    },
    {
     "id": "2609.34196",
@@ -21081,15 +21153,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "summary": "本文研究视觉语言模型是否在内部构建了类似人类认知地图的三维拓扑表征，并提出通过跨场景线性特征提取分离空间子空间、用Dirichlet能量正则化塑造该表征的方法。  \n◆ 论文证明当前VLM确实内蕴三维场景的潜在拓扑地图，但被颜色、形状等非几何视觉语义严重遮蔽。  \n◆ 作者通过跨场景线性特征提取分离出干净的空间子空间，并验证其能因果性地控制模型的空间输出。  \n◆ 研究进一步从数学上刻画该潜在表征，证明其对应场景三维高斯核图的拉普拉斯特征映射，并在连续极限下收敛到物理三维空间。  \n◆ 基于该几何识别，作者提出以Dirichlet能量为基础的单项目标潜在正则化方法，用于VLM微调。  \n◆ 在简单合成数据上仅做500步监督微调，该方法在真实世界空间基准上显著提升场景拓扑理解任务，最高超过标准SFT和强基线12.1%。"
    },
    {
-    "id": "2603.17980",
-    "date": "2026-05-07",
-    "title": "Feeling the Space: Egomotion-Aware Video Representation for Efficient and Accurate 3D Scene Understanding",
-    "author": "Shuyao Shi等",
-    "pdf": "https://arxiv.org/pdf/2603.17980",
-    "code": "",
-    "summary": "本文针对多模态大模型在3D场景理解中依赖昂贵3D表示或缺乏物理尺度 grounding 的问题，提出引入IMU自运动模态的 Motion-MLLM 框架。\n◆ 提出级联运动-视觉关键帧过滤模块，联合IMU数据与视觉特征高效筛选稀疏但具代表性的关键帧。\n◆ 设计非对称跨模态融合模块，以运动token为中介将自运动线索与跨帧视觉上下文注入视觉表示。\n◆ 通过将视觉内容锚定于物理自运动轨迹，使模型能够推理绝对尺度与场景空间关系。\n◆ 在多项3D场景理解与空间推理任务上显著提升，与基于视频帧和显式3D数据的SOTA方法相比保持竞争力精度。\n◆ 运行速度分别提升1.30倍和1.61倍，兼顾效率与准确性。"
-   },
-   {
     "id": "2602.19974",
     "date": "2026-05-07",
     "title": "RL-RIG: A Generative Spatial Reasoner via Intrinsic Reflection",
@@ -22474,15 +22537,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2507.06993",
     "code": "",
     "summary": "本文针对传统地图应用以点选为主、难以进行地图中心问答及将相机画面与周边地理上下文关联的问题，提出交互式地图AI助手IMAIA，实现自然语言与矢量街道地图和卫星影像的交互。\n◆ 提出Maps Plus组件，将地图作为一等上下文，把瓦片化矢量/卫星视图解析为网格对齐表示，供语言模型查询以消解指示性指代（如“右上角公园旁的 flower 形建筑”）。\n◆ 提出PAISA组件，融合图像-地点嵌入与地理位置、朝向、邻近度等地理信号，实现相机感知的地点理解、显著属性提取与简洁解释生成。\n◆ 采用轻量级多智能体设计，保持低延迟并暴露可解释的中间决策。\n◆ 在地图中心问答与相机到地点 grounding 任务上，IMAIA相较强基线提升了准确率与响应速度，且适合面向用户部署。\n◆ 通过统一语言、地图与地理线索，推动地图从脚本化工具走向空间落地、广泛可用的对话式制图。"
-   },
-   {
-    "id": "2603.14669",
-    "date": "2026-03-15",
-    "title": "RenderMem: Rendering as Spatial Memory Retrieval",
-    "author": "JooHyun Park等",
-    "pdf": "https://arxiv.org/pdf/2603.14669",
-    "code": "",
-    "summary": "RenderMem针对具身智能体空间记忆缺乏显式几何基础、难以处理视角依赖推理的问题，提出将渲染作为3D世界表示与空间推理之间的接口，通过维护3D场景表示并按查询隐含视角渲染生成条件化视觉证据。\n◆ 方法核心是用查询条件化的渲染替代存储固定多视角观测或物体中心抽象，使智能体能从任意视角直接推理视线、可见性与遮挡关系。\n◆ 框架完全兼容现有视觉语言模型，无需修改标准架构即可接入使用。\n◆ 在AI2-THOR环境中，针对视角依赖的可见性与遮挡查询任务，RenderMem相较已有记忆基线取得一致性提升。"
    },
    {
     "id": "2509.18953",
@@ -48113,7 +48167,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST_LIO": {
     "name": "FAST_LIO",
     "url": "https://github.com/hku-mars/FAST_LIO",
-    "stars": 5502,
+    "stars": 5507,
     "description": "A computationally efficient and robust LiDAR-inertial odometry (LIO) package",
     "created_at": "2020-10-12",
     "chinese_desc": "A computationally efficient and robust LiDAR-inert"
@@ -48121,7 +48175,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO2": {
     "name": "FAST-LIVO2",
     "url": "https://github.com/hku-mars/FAST-LIVO2",
-    "stars": 4992,
+    "stars": 4996,
     "description": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
     "created_at": "2024-04-22",
     "chinese_desc": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo"
@@ -48185,7 +48239,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "SUPER": {
     "name": "SUPER",
     "url": "https://github.com/hku-mars/SUPER",
-    "stars": 1149,
+    "stars": 1151,
     "description": "",
     "created_at": "2024-12-19",
     "chinese_desc": "SUPER"
@@ -48249,7 +48303,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "Voxel-SLAM": {
     "name": "Voxel-SLAM",
     "url": "https://github.com/hku-mars/Voxel-SLAM",
-    "stars": 714,
+    "stars": 713,
     "description": "",
     "created_at": "2024-06-03",
     "chinese_desc": "Voxel-SLAM"
@@ -48281,7 +48335,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "IKFoM": {
     "name": "IKFoM",
     "url": "https://github.com/hku-mars/IKFoM",
-    "stars": 574,
+    "stars": 575,
     "description": "A computationally efficient and convenient toolkit of iterated Kalman filter.",
     "created_at": "2021-01-29",
     "chinese_desc": "A computationally efficient and convenient toolkit"
@@ -48313,7 +48367,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "Swarm-LIO2": {
     "name": "Swarm-LIO2",
     "url": "https://github.com/hku-mars/Swarm-LIO2",
-    "stars": 477,
+    "stars": 478,
     "description": "[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiDAR-inertial Odometry for UAV Swarms",
     "created_at": "2024-03-25",
     "chinese_desc": "[T-RO 24] Swarm-LIO2: Decentralized, Efficient LiD"
@@ -48329,7 +48383,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "D-Map": {
     "name": "D-Map",
     "url": "https://github.com/hku-mars/D-Map",
-    "stars": 351,
+    "stars": 352,
     "description": "D-Map provides an efficient occupancy mapping approach for high-resolution LiDAR sensors.",
     "created_at": "2023-03-10",
     "chinese_desc": "D-Map provides an efficient occupancy mapping appr"
@@ -48337,7 +48391,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "btc_descriptor": {
     "name": "btc_descriptor",
     "url": "https://github.com/hku-mars/btc_descriptor",
-    "stars": 382,
+    "stars": 383,
     "description": "",
     "created_at": "2023-06-08",
     "chinese_desc": "btc_descriptor"
@@ -48385,7 +48439,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "UMI-3D": {
     "name": "UMI-3D",
     "url": "https://github.com/hku-mars/UMI-3D",
-    "stars": 283,
+    "stars": 286,
     "description": "UMI-3D SLAM and Data Processing Pipeline: https://umi-3d.github.io/",
     "created_at": "2026-04-16",
     "chinese_desc": "UMI-3D SLAM and Data Processing Pipeline: https://"
@@ -48611,7 +48665,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "mav_control_rw": {
     "name": "mav_control_rw",
     "url": "https://github.com/ethz-asl/mav_control_rw",
-    "stars": 460,
+    "stars": 461,
     "description": "Control strategies for rotary wing Micro Aerial Vehicles using ROS",
     "created_at": "2016-09-30",
     "chinese_desc": "Control strategies for rotary wing Micro Aerial Ve"
@@ -48627,7 +48681,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "vgn": {
     "name": "vgn",
     "url": "https://github.com/ethz-asl/vgn",
-    "stars": 312,
+    "stars": 313,
     "description": "Real-time 6 DOF grasp detection in clutter.",
     "created_at": "2019-06-19",
     "chinese_desc": "Real-time 6 DOF grasp detection in clutter."
@@ -48883,7 +48937,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "BIEVR-LIO": {
     "name": "BIEVR-LIO",
     "url": "https://github.com/ethz-asl/BIEVR-LIO",
-    "stars": 386,
+    "stars": 387,
     "description": "[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps",
     "created_at": "2026-07-03",
     "chinese_desc": "[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom"
