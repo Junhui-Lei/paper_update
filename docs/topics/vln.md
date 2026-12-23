@@ -1,13 +1,48 @@
 # VLN
 
-[← 全部分组](../archive.md) · 共 **512** 篇
+[← 全部分组](../archive.md) · 共 **517** 篇
 
 <details>
-<summary><strong>展开本组摘要</strong> · 512 篇</summary>
+<summary><strong>展开本组摘要</strong> · 517 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36646">Grounding Visual Evidence for Long-Range Language-Conditioned Navigation</a><p>论文针对长距离语言条件视觉导航中外观相似导致检索混淆、视觉冗余与关键信息难辨、外观变化引发路径点误差累积的问题，提出统一的地基化拓扑导航框架GRONav，使视觉证据与具体决策对齐。<br>
+◆ 该方法将检索建立于动作与轨迹上下文之上，避免仅凭外观匹配目标而受相似地标干扰。<br>
+◆ 地图压缩依托语义组合，仅保留与指令相关的信息，可减少视觉冗余带来的拓扑膨胀。<br>
+◆ 导航决策利用单目深度蒸馏出的几何结构，抑制外观变化造成的路径点漂移与误差累积。<br>
+◆ 实验在CARLA仿真与真实四足机器人上均取得检索准确率、导航成功率与鲁棒性的稳定提升，并保持最低推理延迟。<br>
+◆ GRONav实现91.7%的目标检索准确率，将拓扑规模缩减68.0%，在60至200米真实任务中导航性能提升超过25.0%。</p></td></tr>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36200">SkyWard: Learning Visual Lookahead Risk When Local Geometry Fails in UAV-VLN</a><p>论文研究无人机视觉语言导航中局部三维几何线索导致模型忽视RGB、难以预判远处风险的多模态捷径问题，并提出单次前向多头的SkyWard策略。<br>
+◆ SkyWard沿未来路径预测20米前向风险，用视觉风险门控重路由，并将巡航控制与独立着陆程序结合以确保实体触地。<br>
+◆ 通过几何与视觉输入的受控干预揭示捷径，提出走廊丢弃训练，在掩蔽净空时提升高风险召回，并在干净几何下增强RGB敏感度。<br>
+◆ 跨轨迹冲突感知训练（+CAT）进一步提升虚假安全冲突场景下的召回率。<br>
+◆ 在300个AirSim回合中，SkyWard Full实现73.3%验证触地成功率，决策延迟中位数89.1毫秒。<br>
+◆ 对比方法中StartLux +CAT以干净深度成功率降至67.3%换取冲突鲁棒性，Qwen2.5-VL-3B经单标量停止logit校准达67.3%，零重训练中值滤波可在严重深度噪声下恢复触地成功率。</p></td></tr>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.30218">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a> · <a href="https://github.com/I-ESC/Etak">代码</a><p>论文针对通用具身导航中机器人需理解任意形式请求并到达任意环境正确位置的问题，提出Etak方法，将现成视觉语言模型与现成VLN模型相结合。<br>
+◆ 核心创新是演化关联记忆EAM，其理念是环境知识应贴近原始经验并随每次任务演化，存储机器人轨迹、原始帧和任务结果。<br>
+◆ EAM通过语义区域关联不同轨迹片段，推断机器人从未完整走过的路线，且每个新任务都会确认或修正这些关联。<br>
+◆ 提出智能体导航框架，由VLM监督整个任务、VLN模型执行局部目标，并通过多级验证在执行中捕捉和纠正错误。<br>
+◆ 在HM3D-OVON、A-EQA及新提出的多模态指令导航基准MMI-Nav上，与15种最先进方法对比，无需训练即在所有指标上超越所有基线。<br>
+◆ 相对各基准最强基线，成功率在HM3D-OVON绝对提升25.0%，A-EQA的LLM-Match提升24.2%，MMI-Nav成功率提升29.4%至39.1%。</p></td></tr>
+<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.35640">Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution</a><p>本文针对离散动作视觉语言导航中规划器预测动作块而智能体逐步执行、无法应对执行中突发障碍的规划-执行脱节问题，提出在冻结VLM规划器与仿真器之间插入学习型低层反应控制器。<br>
+◆ 控制器在每步动作接收深度观测与VLM指令，决定执行、覆盖或原地保持，实现逐步反应式安全。<br>
+◆ 采用仅144K参数的紧凑CNN策略，通过PPO训练并结合预录VLM序列的离线回放，消除单GPU训练的推理开销。<br>
+◆ 奖励函数融合意图遵循、意图缺失惩罚、碰撞惩罚与邻近塑形四项。<br>
+◆ 在HM3D minival 100回合上实现22%无碰撞导航、99%任务完成率和86.6% VLM意图率，显著优于原始VLM执行的6%无碰撞率。<br>
+◆ 消融实验表明碰撞惩罚与邻近塑形均不可或缺：去掉碰撞惩罚碰撞激增96倍，去掉邻近塑形则过度保守、拒绝71%前进指令。<br>
+◆ 模块化设计可为任意离散VLN规划器提供逐步反应式安全保障。</p></td></tr>
+<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34907">ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation</a><p>针对多任务联合强化学习导致各导航任务性能下降的问题，论文提出ConfluxNav框架，将任务专业化与策略统一解耦，先为每个任务族训练专用RL专家，再通过多教师在线蒸馏（MOPD）将专家能力整合为单一通才策略。<br>
+◆ 方法核心是分两阶段：先独立训练指令跟随、物体目标导航和具身视觉跟踪的RL专家，再由学生自身生成的轨迹接受多专家在线监督蒸馏。<br>
+◆ 在R2R、MP3D和EVT-Bench DT三个基准上，RL将平均成功率从监督微调的63.3%提升至专家的76.0%，4B通才学生保留75.8%，比多任务RL高1.6个百分点。<br>
+◆ 全景RGB输入下，在十个公开基准中的八个取得最先进成功率；2B和0.8B学生分别比监督微调高13.6和11.7个百分点，比多任务RL高1.1和3.1个百分点。<br>
+◆ 真实世界实验验证了策略可迁移至四足和人形机器人，表明先专业化再蒸馏是跨模型规模学习通用导航策略的有效方案。</p></td></tr>
+<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a><p>OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。<br>
+◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。<br>
+◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。<br>
+◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。<br>
+◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。</p></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34667">Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation</a><p>本文针对通用视觉语言导航中跨场景、指令风格、任务泛化及仿真到真实迁移的挑战，提出频率引导学习与动作精炼方法FLARE-Nav。<br>
 ◆ 创新点一：引入全景观测的角度低频空间表示，并通过频率引导的空间表示学习将其融入世界模型训练，以提升空间理解与泛化能力。<br>
 ◆ 创新点二：设计时空动作精炼模块STAR，将预测的空间表示与导航历史结合，通过停止调整、候选评估和按需重采样来精炼导航决策。<br>
@@ -47,12 +82,6 @@
 ◆ 为支持连续飞行，作者从飞行员最早能融合所需视图的位置及推理与制动所需距离推导出速度上界。<br>
 ◆ 论文还将下降地点选择与最终悬停位置关联，并分析1750次决策以区分跟踪错误、错失接近和错误停止。<br>
 ◆ 在TravelUAV未见物体（UO）划分的评测任务上，AeroDive取得57.89%成功率和50.21%按路径长度加权的成功率（SPL）。</p></td></tr>
-<tr><td>2026.12.18</td><td><a href="https://arxiv.org/pdf/2612.30218">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a> · <a href="https://github.com/I-ESC/Etak">代码</a><p>论文针对通用具身导航中机器人需理解任意形式请求并到达任意环境正确位置的问题，提出Etak方法，将现成视觉语言模型与现成VLN模型相结合。<br>
-◆ 核心创新是演化关联记忆EAM，其理念是环境知识应贴近原始经验并随每次任务演化，存储机器人轨迹、原始帧和任务结果。<br>
-◆ EAM通过语义区域关联不同轨迹片段，推断机器人从未完整走过的路线，且每个新任务都会确认或修正这些关联。<br>
-◆ 提出智能体导航框架，由VLM监督整个任务、VLN模型执行局部目标，并通过多级验证在执行中捕捉和纠正错误。<br>
-◆ 在HM3D-OVON、A-EQA及新提出的多模态指令导航基准MMI-Nav上，与15种最先进方法对比，无需训练即在所有指标上超越所有基线。<br>
-◆ 相对各基准最强基线，成功率在HM3D-OVON绝对提升25.0%，A-EQA的LLM-Match提升24.2%，MMI-Nav成功率提升29.4%至39.1%。</p></td></tr>
 <tr><td>2026.12.18</td><td><a href="https://arxiv.org/pdf/2612.30215">WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents</a><p>本文针对现有具身导航系统交互循环固定、难以适应长程复杂导航与通用任务的问题，提出WorldWalker，通过扩展通用编程智能体构建导航能力框架，并结合SFT与闭环RL训练通用智能体完成具身导航。<br>
 ◆ 构建WorldWalker-Harness，将通用编程智能体扩展为可同时与物理世界和数字世界交互的导航框架，打破专用VLN系统的固定交互循环限制。<br>
 ◆ 采用图文交错导航轨迹与通用智能体数据的监督微调，再进行大规模模拟环境中的闭环强化学习，使导航成为通用智能体的一个子任务而非独立系统。<br>
@@ -2836,13 +2865,19 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 54 篇</h2>
+<h2 id="m-2026-12">2026-12 · 59 篇</h2>
 
-[展开本月摘要 · 54 篇](./vln/摘要.md#m-2026-12)
+[展开本月摘要 · 59 篇](./vln/摘要.md#m-2026-12)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36646">Grounding Visual Evidence for Long-Range Language-Conditioned Navigation</a> · <a href="./vln/摘要.md#p-2612.36646">摘要</a></td></tr>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36200">SkyWard: Learning Visual Lookahead Risk When Local Geometry Fails in UAV-VLN</a> · <a href="./vln/摘要.md#p-2612.36200">摘要</a></td></tr>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.30218">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a> · <a href="https://github.com/I-ESC/Etak">代码</a> · <a href="./vln/摘要.md#p-2612.30218">摘要</a></td></tr>
+<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.35640">Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution</a> · <a href="./vln/摘要.md#p-2612.35640">摘要</a></td></tr>
+<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34907">ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation</a> · <a href="./vln/摘要.md#p-2612.34907">摘要</a></td></tr>
+<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.34840">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34667">Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.34667">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.33969">Let Tokens Compete Across Frames: Event-Structured Visual Memory Compression for VLN</a> · <a href="./vln/摘要.md#p-2612.33969">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2608.03143">From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation</a> · <a href="https://sisyphus-hxy.github.io/Route2Step/">代码</a> · <a href="./vln/摘要.md#p-2608.03143">摘要</a></td></tr>
@@ -2850,7 +2885,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 <tr><td>2026.12.19</td><td><a href="https://arxiv.org/pdf/2612.32189">TriNav-UAV: Benchmarking Task-Dependent Behavior in Aerial Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.32189">摘要</a></td></tr>
 <tr><td>2026.12.19</td><td><a href="https://arxiv.org/pdf/2612.11564">GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.11564">摘要</a></td></tr>
 <tr><td>2026.12.18</td><td><a href="https://arxiv.org/pdf/2612.30655">AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation</a> · <a href="https://github.com/Admire-ljb/AeroDive">代码</a> · <a href="./vln/摘要.md#p-2612.30655">摘要</a></td></tr>
-<tr><td>2026.12.18</td><td><a href="https://arxiv.org/pdf/2612.30218">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a> · <a href="https://github.com/I-ESC/Etak">代码</a> · <a href="./vln/摘要.md#p-2612.30218">摘要</a></td></tr>
 <tr><td>2026.12.18</td><td><a href="https://arxiv.org/pdf/2612.30215">WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents</a> · <a href="./vln/摘要.md#p-2612.30215">摘要</a></td></tr>
 <tr><td>2026.12.18</td><td><a href="https://arxiv.org/pdf/2612.29957">Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation</a> · <a href="https://github.com/Haidarshow/Canvas-VLN">代码</a> · <a href="./vln/摘要.md#p-2612.29957">摘要</a></td></tr>
 <tr><td>2026.12.17</td><td><a href="https://arxiv.org/pdf/2612.28726">RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments</a> · <a href="./vln/摘要.md#p-2612.28726">摘要</a></td></tr>

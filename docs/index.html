@@ -399,7 +399,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    },
    {
     "id": "2612.28101",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "title": "The Bend Is in the Data: Apparent Beam Elevation Offsets in Six Public LiDAR Datasets, Estimated from Gravity",
     "author": "Jose Luis Blanco-Claraco",
     "pdf": "https://arxiv.org/pdf/2612.28101",
@@ -2550,6 +2550,15 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "几何退化与可观测性": [
+   {
+    "id": "2612.37025",
+    "date": "2026-12-22",
+    "title": "R$^2$: Geometric Regressors Are Effective Point Cloud Registration Learners",
+    "author": "Hao Deng等",
+    "pdf": "https://arxiv.org/pdf/2612.37025",
+    "code": "",
+    "summary": "论文针对点云配准中依赖显式对应或描述子学习的问题，提出R²框架，将配准重构为一次性共享几何回归任务。\n◆ 方法核心是预测一个共享的、成对条件化的规范空间，用紧凑几何锚点为两视角采样点（含非重叠区域点）分配规范坐标，而非学习显式对应或描述子。\n◆ 对应关系由预测的规范几何通过互为最近邻匹配自然导出，刚性变换则在原始欧氏空间中用基于SVD的Kabsch闭式解恢复。\n◆ 针对部分重叠场景引入跨视角几何耦合损失，以关系监督补充坐标回归损失，提升规范化质量。\n◆ 框架仅需成对位姿监督构建规范目标，不依赖逐点对应标注，且推理流程无需RANSAC。\n◆ 在3DMatch和3DLoMatch上取得有竞争力的配准精度，并展现良好的速度与精度权衡。"
+   },
    {
     "id": "2612.34406",
     "date": "2026-12-21",
@@ -8848,6 +8857,60 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "VLN": [
    {
+    "id": "2612.36646",
+    "date": "2026-12-22",
+    "title": "Grounding Visual Evidence for Long-Range Language-Conditioned Navigation",
+    "author": "Yufei Zhang等",
+    "pdf": "https://arxiv.org/pdf/2612.36646",
+    "code": "",
+    "summary": "论文针对长距离语言条件视觉导航中外观相似导致检索混淆、视觉冗余与关键信息难辨、外观变化引发路径点误差累积的问题，提出统一的地基化拓扑导航框架GRONav，使视觉证据与具体决策对齐。\n◆ 该方法将检索建立于动作与轨迹上下文之上，避免仅凭外观匹配目标而受相似地标干扰。\n◆ 地图压缩依托语义组合，仅保留与指令相关的信息，可减少视觉冗余带来的拓扑膨胀。\n◆ 导航决策利用单目深度蒸馏出的几何结构，抑制外观变化造成的路径点漂移与误差累积。\n◆ 实验在CARLA仿真与真实四足机器人上均取得检索准确率、导航成功率与鲁棒性的稳定提升，并保持最低推理延迟。\n◆ GRONav实现91.7%的目标检索准确率，将拓扑规模缩减68.0%，在60至200米真实任务中导航性能提升超过25.0%。"
+   },
+   {
+    "id": "2612.36200",
+    "date": "2026-12-22",
+    "title": "SkyWard: Learning Visual Lookahead Risk When Local Geometry Fails in UAV-VLN",
+    "author": "Xiaoyu Zhai等",
+    "pdf": "https://arxiv.org/pdf/2612.36200",
+    "code": "",
+    "summary": "论文研究无人机视觉语言导航中局部三维几何线索导致模型忽视RGB、难以预判远处风险的多模态捷径问题，并提出单次前向多头的SkyWard策略。\n◆ SkyWard沿未来路径预测20米前向风险，用视觉风险门控重路由，并将巡航控制与独立着陆程序结合以确保实体触地。\n◆ 通过几何与视觉输入的受控干预揭示捷径，提出走廊丢弃训练，在掩蔽净空时提升高风险召回，并在干净几何下增强RGB敏感度。\n◆ 跨轨迹冲突感知训练（+CAT）进一步提升虚假安全冲突场景下的召回率。\n◆ 在300个AirSim回合中，SkyWard Full实现73.3%验证触地成功率，决策延迟中位数89.1毫秒。\n◆ 对比方法中StartLux +CAT以干净深度成功率降至67.3%换取冲突鲁棒性，Qwen2.5-VL-3B经单标量停止logit校准达67.3%，零重训练中值滤波可在严重深度噪声下恢复触地成功率。"
+   },
+   {
+    "id": "2612.30218",
+    "date": "2026-12-22",
+    "title": "Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness",
+    "author": "Yuxuan Yan等",
+    "pdf": "https://arxiv.org/pdf/2612.30218",
+    "code": "https://github.com/I-ESC/Etak",
+    "summary": "论文针对通用具身导航中机器人需理解任意形式请求并到达任意环境正确位置的问题，提出Etak方法，将现成视觉语言模型与现成VLN模型相结合。\n◆ 核心创新是演化关联记忆EAM，其理念是环境知识应贴近原始经验并随每次任务演化，存储机器人轨迹、原始帧和任务结果。\n◆ EAM通过语义区域关联不同轨迹片段，推断机器人从未完整走过的路线，且每个新任务都会确认或修正这些关联。\n◆ 提出智能体导航框架，由VLM监督整个任务、VLN模型执行局部目标，并通过多级验证在执行中捕捉和纠正错误。\n◆ 在HM3D-OVON、A-EQA及新提出的多模态指令导航基准MMI-Nav上，与15种最先进方法对比，无需训练即在所有指标上超越所有基线。\n◆ 相对各基准最强基线，成功率在HM3D-OVON绝对提升25.0%，A-EQA的LLM-Match提升24.2%，MMI-Nav成功率提升29.4%至39.1%。"
+   },
+   {
+    "id": "2612.35640",
+    "date": "2026-12-21",
+    "title": "Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution",
+    "author": "Lakmina Gamage等",
+    "pdf": "https://arxiv.org/pdf/2612.35640",
+    "code": "",
+    "summary": "本文针对离散动作视觉语言导航中规划器预测动作块而智能体逐步执行、无法应对执行中突发障碍的规划-执行脱节问题，提出在冻结VLM规划器与仿真器之间插入学习型低层反应控制器。\n◆ 控制器在每步动作接收深度观测与VLM指令，决定执行、覆盖或原地保持，实现逐步反应式安全。\n◆ 采用仅144K参数的紧凑CNN策略，通过PPO训练并结合预录VLM序列的离线回放，消除单GPU训练的推理开销。\n◆ 奖励函数融合意图遵循、意图缺失惩罚、碰撞惩罚与邻近塑形四项。\n◆ 在HM3D minival 100回合上实现22%无碰撞导航、99%任务完成率和86.6% VLM意图率，显著优于原始VLM执行的6%无碰撞率。\n◆ 消融实验表明碰撞惩罚与邻近塑形均不可或缺：去掉碰撞惩罚碰撞激增96倍，去掉邻近塑形则过度保守、拒绝71%前进指令。\n◆ 模块化设计可为任意离散VLN规划器提供逐步反应式安全保障。"
+   },
+   {
+    "id": "2612.34907",
+    "date": "2026-12-21",
+    "title": "ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation",
+    "author": "Aocheng Luo等",
+    "pdf": "https://arxiv.org/pdf/2612.34907",
+    "code": "",
+    "summary": "针对多任务联合强化学习导致各导航任务性能下降的问题，论文提出ConfluxNav框架，将任务专业化与策略统一解耦，先为每个任务族训练专用RL专家，再通过多教师在线蒸馏（MOPD）将专家能力整合为单一通才策略。\n◆ 方法核心是分两阶段：先独立训练指令跟随、物体目标导航和具身视觉跟踪的RL专家，再由学生自身生成的轨迹接受多专家在线监督蒸馏。\n◆ 在R2R、MP3D和EVT-Bench DT三个基准上，RL将平均成功率从监督微调的63.3%提升至专家的76.0%，4B通才学生保留75.8%，比多任务RL高1.6个百分点。\n◆ 全景RGB输入下，在十个公开基准中的八个取得最先进成功率；2B和0.8B学生分别比监督微调高13.6和11.7个百分点，比多任务RL高1.1和3.1个百分点。\n◆ 真实世界实验验证了策略可迁移至四足和人形机器人，表明先专业化再蒸馏是跨模型规模学习通用导航策略的有效方案。"
+   },
+   {
+    "id": "2612.34840",
+    "date": "2026-12-21",
+    "title": "OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation",
+    "author": "Zihao Xin等",
+    "pdf": "https://arxiv.org/pdf/2612.34840",
+    "code": "",
+    "summary": "OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。\n◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。\n◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。\n◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。\n◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。"
+   },
+   {
     "id": "2612.34667",
     "date": "2026-12-21",
     "title": "Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation",
@@ -8909,15 +8972,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2612.30655",
     "code": "https://github.com/Admire-ljb/AeroDive",
     "summary": "论文针对空中视觉语言导航中地标常在目标细节可见前离开视野的问题，提出零样本框架AeroDive，使Skydive能作为机器人代理操控模拟无人机完成导航。\n◆ 方法上，AeroDive将五个同步视图与运动反馈结合，让Skydive根据语言指令规划短路径、选择下降地点并做深度引导下降，靠近后决定是否停止。\n◆ 为支持连续飞行，作者从飞行员最早能融合所需视图的位置及推理与制动所需距离推导出速度上界。\n◆ 论文还将下降地点选择与最终悬停位置关联，并分析1750次决策以区分跟踪错误、错失接近和错误停止。\n◆ 在TravelUAV未见物体（UO）划分的评测任务上，AeroDive取得57.89%成功率和50.21%按路径长度加权的成功率（SPL）。"
-   },
-   {
-    "id": "2612.30218",
-    "date": "2026-12-18",
-    "title": "Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness",
-    "author": "Yuxuan Yan等",
-    "pdf": "https://arxiv.org/pdf/2612.30218",
-    "code": "https://github.com/I-ESC/Etak",
-    "summary": "论文针对通用具身导航中机器人需理解任意形式请求并到达任意环境正确位置的问题，提出Etak方法，将现成视觉语言模型与现成VLN模型相结合。\n◆ 核心创新是演化关联记忆EAM，其理念是环境知识应贴近原始经验并随每次任务演化，存储机器人轨迹、原始帧和任务结果。\n◆ EAM通过语义区域关联不同轨迹片段，推断机器人从未完整走过的路线，且每个新任务都会确认或修正这些关联。\n◆ 提出智能体导航框架，由VLM监督整个任务、VLN模型执行局部目标，并通过多级验证在执行中捕捉和纠正错误。\n◆ 在HM3D-OVON、A-EQA及新提出的多模态指令导航基准MMI-Nav上，与15种最先进方法对比，无需训练即在所有指标上超越所有基线。\n◆ 相对各基准最强基线，成功率在HM3D-OVON绝对提升25.0%，A-EQA的LLM-Match提升24.2%，MMI-Nav成功率提升29.4%至39.1%。"
    },
    {
     "id": "2612.30215",
@@ -13458,6 +13512,42 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "空间智能": [
    {
+    "id": "2612.36166",
+    "date": "2026-12-22",
+    "title": "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs",
+    "author": "Daesol Cho等",
+    "pdf": "https://arxiv.org/pdf/2612.36166",
+    "code": "https://dscho1234.github.io/MemSeek/",
+    "summary": "论文针对部分可观测场景中机器人需协调主动视觉搜索与空间记忆返回的问题，提出MemSeek——一种从地图锚定物体记忆中选取当前目标、并统一视觉搜索与记忆回返两条路径的全身视觉语言动作（VLA）策略。\n◆ 方法核心：策略从地图锚定物体记忆中选取当前目标，解耦视觉搜索路径（基于当前图像、配头部跟随颈相机演示学习）与门控记忆路径（基于记忆回返视野外目标），以协调同一身体与注视运动在不同信息源下的控制。\n◆ 训练数据：采集60小时含全身、灵巧手与颈部动作的遥操作演示，联合训练两条路径。\n◆ 硬件与任务：在真实Unitree G1上依语言指令完成端煎锅、推洗衣篮、踢球等需找视野外物体的任务。\n◆ 搜索结果：学习式搜索到达未观测物体比脚本扫描快39.8%。\n◆ 记忆结果：记忆回返隐藏目标比π0.5快64.2%。"
+   },
+   {
+    "id": "2611.36163",
+    "date": "2026-12-22",
+    "title": "Constella:Learning What Goes Where through Configurational Binding in Vision-Language Models",
+    "author": "Ziyu Fan等",
+    "pdf": "https://arxiv.org/pdf/2611.36163",
+    "code": "",
+    "summary": "本文针对视觉语言模型在空间关系推理上难以将视觉线索组织为连贯空间表征的问题，提出后训练框架Constella，通过配置绑定增强空间推理能力。\n◆ 构建特权教师上下文，结合联合空间视角与对应感知注意力，在共享空间框架内组织局部物体证据。\n◆ 通过在线自蒸馏将该能力迁移至学生模型，推理时仅需原始图像，无需额外输入。\n◆ 引入梯度分解以减少空间学习与通用能力保持之间的干扰，在空间适配中保住通用能力。\n◆ 提出FineBind基准，专门评估物体-位置关联与全局空间配置。\n◆ 实验表明Constella在多个空间基准上稳定优于强基线，并在多样场景中具备稳健的分布外泛化能力。"
+   },
+   {
+    "id": "2610.00613",
+    "date": "2026-12-22",
+    "title": "Spatial Strategies, Not Actions: Vector-Quantized Geodesics as Tools for LLM-Driven Agents",
+    "author": "Gabriel Turinici",
+    "pdf": "https://arxiv.org/pdf/2610.00613",
+    "code": "",
+    "summary": "本文核心贡献是提出一种将几何工具与LLM高层编排结合的智能体架构，以检验LLM在网格世界中的空间理解。\n◆ 将智能体收集的测地线轨迹进行向量量化，提取代表性轨迹子集，从而以无监督方式发现可复用的空间策略工具。\n◆ 离线用LLM为每条入选轨迹生成自然语言行为模式描述，使其成为可被在线调用的工具。\n◆ 在线由LLM依据当前状态和目标选择合适工具，底层再由原始动作执行该工具对应轨迹，实现高层推理与低层控制解耦。\n◆ 从智能体学习角度看，该方法把学习分为工具发现的无监督量化与推理决策的LLM两层。\n◆ 在部分可观察动态二维网格中，结合几何工具库、智能体中心缩放和碰撞检测，快速非推理配置可媲美昂贵思维链的目标到达率，并把决策成本从分钟降至秒。"
+   },
+   {
+    "id": "2612.34840",
+    "date": "2026-12-21",
+    "title": "OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation",
+    "author": "Zihao Xin等",
+    "pdf": "https://arxiv.org/pdf/2612.34840",
+    "code": "",
+    "summary": "OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。\n◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。\n◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。\n◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。\n◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。"
+   },
+   {
     "id": "2612.34170",
     "date": "2026-12-21",
     "title": "A Mobility-Centered Survey of Federated Learning in Mobile Networks: Challenges, Taxonomy, Applications, and Open Issues",
@@ -13474,6 +13564,15 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2612.33932",
     "code": "https://github.com/xuyou-yang/SpaCE-Eval",
     "summary": "论文针对现有多模态大模型评测无法全面衡量真实环境推理能力的问题，提出SpaCE-Eval视觉问答基准，用于评估模型在空间推理、物理常识和环境交互方面的能力。\n◆ 基准覆盖房间、建筑乃至城市等复杂环境尺度空间，要求模型进行空间推理、调用物理世界常识并与环境交互。\n◆ 数据集全部由人工专门绘制新图，图问对经过严格流程精修与筛选。\n◆ 名称SpaCE-Eval对应空间推理（Spatial Reasoning）、常识知识（Commonsense Knowledge）与环境交互（Environment Interaction）三大评测维度。\n◆ 使用该基准评测了多个主流闭源与开源多模态大模型。\n◆ 结果表明现有模型在真实物理世界推理方面仍有明显不足，需显著提升才能实现更高级的通用人工智能。"
+   },
+   {
+    "id": "2607.25243",
+    "date": "2026-12-21",
+    "title": "AuthentiCity: A Multi-Source Provenance-Aware Knowledge Graph and Benchmark for 3D City Models",
+    "author": "Huynh Duc An Son Nguyen等",
+    "pdf": "https://arxiv.org/pdf/2607.25243",
+    "code": "",
+    "summary": "针对城市数字孪生中多源数据可靠性、覆盖范围与语义不一且缺乏统一表示的问题，本文提出AuthentiCity——一个多源、溯源感知的3D城市知识图谱与基准，覆盖三大洲五座城市（汉堡、赫尔辛基、苏黎世、纽约、东京）。\n◆ 数据规模达180 GiB、1.8亿节点、2.2亿边、12亿属性、360万栋建筑，整合权威CityGML与OpenStreetMap数据，并为汉堡补充屋顶材质预测与重建LoD3几何。\n◆ 采用派生信息不替代权威数据的溯源模型，以置信度加权边解析跨源对应关系，构建规范城市实体并保留可追溯证据链接。\n◆ 提出第一类基准，评估自然语言到查询的转换，涵盖3D空间推理、溯源感知过滤、跨源一致与分歧、覆盖感知聚合及不可行查询检测。\n◆ 提出第二类基准，通过多源属性预测、节点分类与跨源匹配预测评估图表示学习，支持比较溯源无关与溯源感知嵌入。\n◆ 实验显示强商用LLM执行准确率仅54-69%，7B开源模型仅6-19%，且开源模型对不可回答问题从不弃答。"
    },
    {
     "id": "2612.33522",
@@ -14005,15 +14104,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2612.04911",
     "code": "",
     "summary": "论文针对机器人策略在执行前无法预判物理后果的问题，提出将仿真世界作为策略的框架，在重建场景中并行评估候选动作后再执行。\n◆ 利用RGB-D观测构建任务相关几何与碰撞模型，形成可交互的仿真场景，对策略提议的有界扰动并行评估。\n◆ 依据任务进度与交互稳定性选择候选，仅执行短前缀并根据新观测重新对齐场景，在不更新冻结策略权重的前提下实现物理动作搜索。\n◆ 在RoboColiseum排行榜以93.45分位列第一，并在指令跟随与空间推理两项领先。\n◆ 在RoboTwin的50项任务中成功744/750（99.20%），其中48项达100%。\n◆ 在RoboDojo两个塔楼搭建匹配案例中，仿真引导的续接完成了冻结策略名义续接失败的任务，消融实验表明保留任务相关几何可提升仿真抓持稳定性。"
-   },
-   {
-    "id": "2610.00613",
-    "date": "2026-12-10",
-    "title": "Spatial Strategies, Not Actions: Vector-Quantized Geodesics as Tools for LLM-Driven Agents",
-    "author": "Gabriel Turinici",
-    "pdf": "https://arxiv.org/pdf/2610.00613",
-    "code": "",
-    "summary": "本文核心贡献是提出一种将几何工具与LLM高层编排结合的智能体架构，以检验LLM在网格世界中的空间理解。\n◆ 将智能体收集的测地线轨迹进行向量量化，提取代表性轨迹子集，从而以无监督方式发现可复用的空间策略工具。\n◆ 离线用LLM为每条入选轨迹生成自然语言行为模式描述，使其成为可被在线调用的工具。\n◆ 在线由LLM依据当前状态和目标选择合适工具，底层再由原始动作执行该工具对应轨迹，实现高层推理与低层控制解耦。\n◆ 从智能体学习角度看，该方法把学习分为工具发现的无监督量化与推理决策的LLM两层。\n◆ 在部分可观察动态二维网格中，结合几何工具库、智能体中心缩放和碰撞检测，快速非推理配置可媲美昂贵思维链的目标到达率，并把决策成本从分钟降至秒。"
    },
    {
     "id": "2608.13344",
@@ -14896,15 +14986,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2511.11440",
     "code": "",
     "summary": "本文针对VLM微调依赖真实数据采集标注易产生偏差、错误和分布失衡的问题，提出一种完全可控的合成数据生成与标注流程，并以物体绝对位置识别的空间推理任务为用例进行验证。\n◆ 构建了无偏、分布均衡且标注干净的合成数据生成与标注管线，实现对数据分布和标注质量的完全控制。\n◆ 在合成与真实基准上对最先进VLM进行微调与全面评估，涵盖向真实场景的迁移能力测试。\n◆ 发现仅用130个均衡样本微调即可在视觉场景上获得均匀性能并缓解常见偏差。\n◆ 合成刺激微调使真实数据COCO上的性能提升13%，超过在完整COCO训练集上微调的模型。"
-   },
-   {
-    "id": "2611.36163",
-    "date": "2026-11-26",
-    "title": "Constella:Learning What Goes Where through Configurational Binding in Vision-Language Models",
-    "author": "Ziyu Fan等",
-    "pdf": "https://arxiv.org/pdf/2611.36163",
-    "code": "",
-    "summary": "本文针对视觉语言模型在空间关系推理上难以将视觉线索组织为连贯空间表征的问题，提出后训练框架Constella，通过配置绑定增强空间推理能力。\n◆ 构建特权教师上下文，结合联合空间视角与对应感知注意力，在共享空间框架内组织局部物体证据。\n◆ 通过在线自蒸馏将该能力迁移至学生模型，推理时仅需原始图像，无需额外输入。\n◆ 引入梯度分解以减少空间学习与通用能力保持之间的干扰，在空间适配中保住通用能力。\n◆ 提出FineBind基准，专门评估物体-位置关联与全局空间配置。\n◆ 实验表明Constella在多个空间基准上稳定优于强基线，并在多样场景中具备稳健的分布外泛化能力。"
    },
    {
     "id": "2611.35950",
@@ -18910,15 +18991,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2606.11719",
     "code": "",
     "summary": "论文针对多模态大模型空间推理训练中静态数据集效率低、样本难度与模型能力不匹配的问题，提出Ouroboros-Spatial自进化训练框架，让模型同时充当出题者与解题者形成数据-模型闭环。\n◆ 框架采用双角色设计：冻结的出题者根据3D场景元数据和原始视频帧生成空间问答对及可执行标注代码，可学习的解题者在接受的样本上微调。\n◆ 利用解题者对每个样本的预测置信度作为难度信号反馈给出题者，引导下一轮生成更匹配模型当前能力的问题，实现训练分布与模型能力协同进化。\n◆ 闭环机制减少冗余简单样本，并过滤模糊或无信息量的低价值样本，显著提升数据效率。\n◆ 在六个空间推理基准上大幅提升Qwen3-VL-4B和Qwen3-VL-8B，所用训练样本比近期大规模精选数据集少一个数量级。\n◆ 在VSI-Bench上4B和8B模型分别获得9.9和6.8个绝对点提升，均超越众多强开源与闭源基线。"
-   },
-   {
-    "id": "2607.25243",
-    "date": "2026-07-28",
-    "title": "AuthentiCity: A Multi-Source Provenance-Aware Knowledge Graph and Benchmark for 3D City Models",
-    "author": "Huynh Duc An Son Nguyen等",
-    "pdf": "https://arxiv.org/pdf/2607.25243",
-    "code": "",
-    "summary": "针对城市数字孪生中多源数据可靠性、覆盖范围与语义不一且缺乏统一表示的问题，本文提出AuthentiCity——一个多源、溯源感知的3D城市知识图谱与基准，覆盖三大洲五座城市（汉堡、赫尔辛基、苏黎世、纽约、东京）。\n◆ 数据规模达180 GiB、1.8亿节点、2.2亿边、12亿属性、360万栋建筑，整合权威CityGML与OpenStreetMap数据，并为汉堡补充屋顶材质预测与重建LoD3几何。\n◆ 采用派生信息不替代权威数据的溯源模型，以置信度加权边解析跨源对应关系，构建规范城市实体并保留可追溯证据链接。\n◆ 提出第一类基准，评估自然语言到查询的转换，涵盖3D空间推理、溯源感知过滤、跨源一致与分歧、覆盖感知聚合及不可行查询检测。\n◆ 提出第二类基准，通过多源属性预测、节点分类与跨源匹配预测评估图表示学习，支持比较溯源无关与溯源感知嵌入。\n◆ 实验显示强商用LLM执行准确率仅54-69%，7B开源模型仅6-19%，且开源模型对不可回答问题从不弃答。"
    },
    {
     "id": "2607.13454",
@@ -48374,7 +48446,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST_LIO": {
     "name": "FAST_LIO",
     "url": "https://github.com/hku-mars/FAST_LIO",
-    "stars": 5508,
+    "stars": 5510,
     "description": "A computationally efficient and robust LiDAR-inertial odometry (LIO) package",
     "created_at": "2020-10-12",
     "chinese_desc": "A computationally efficient and robust LiDAR-inert"
@@ -48382,7 +48454,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO2": {
     "name": "FAST-LIVO2",
     "url": "https://github.com/hku-mars/FAST-LIVO2",
-    "stars": 4997,
+    "stars": 4999,
     "description": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
     "created_at": "2024-04-22",
     "chinese_desc": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo"
@@ -48398,7 +48470,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "loam_livox": {
     "name": "loam_livox",
     "url": "https://github.com/hku-mars/loam_livox",
-    "stars": 1633,
+    "stars": 1634,
     "description": "A robust LiDAR Odometry and Mapping (LOAM) package for Livox-LiDAR",
     "created_at": "2019-06-07",
     "chinese_desc": "A robust LiDAR Odometry and Mapping (LOAM) package"
@@ -48406,7 +48478,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO": {
     "name": "FAST-LIVO",
     "url": "https://github.com/hku-mars/FAST-LIVO",
-    "stars": 1669,
+    "stars": 1668,
     "description": "A Fast and Tightly-coupled Sparse-Direct LiDAR-Inertial-Visual Odometry (LIVO).",
     "created_at": "2022-03-03",
     "chinese_desc": "A Fast and Tightly-coupled Sparse-Direct LiDAR-Ine"
@@ -48414,7 +48486,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LiDAR_IMU_Init": {
     "name": "LiDAR_IMU_Init",
     "url": "https://github.com/hku-mars/LiDAR_IMU_Init",
-    "stars": 1565,
+    "stars": 1567,
     "description": "[IROS2022] Robust Real-time LiDAR-inertial Initialization Method.",
     "created_at": "2022-02-23",
     "chinese_desc": "[IROS2022] Robust Real-time LiDAR-inertial Initial"
@@ -48430,7 +48502,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "Point-LIO": {
     "name": "Point-LIO",
     "url": "https://github.com/hku-mars/Point-LIO",
-    "stars": 1411,
+    "stars": 1412,
     "description": "",
     "created_at": "2022-12-08",
     "chinese_desc": "Point-LIO"
@@ -48446,7 +48518,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "SUPER": {
     "name": "SUPER",
     "url": "https://github.com/hku-mars/SUPER",
-    "stars": 1152,
+    "stars": 1153,
     "description": "",
     "created_at": "2024-12-19",
     "chinese_desc": "SUPER"
@@ -48454,7 +48526,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-Calib": {
     "name": "FAST-Calib",
     "url": "https://github.com/hku-mars/FAST-Calib",
-    "stars": 1166,
+    "stars": 1167,
     "description": "A Handy Extrinsic Calibration Tool for LiDAR-camera Systems.",
     "created_at": "2025-04-19",
     "chinese_desc": "A Handy Extrinsic Calibration Tool for LiDAR-camer"
@@ -48494,7 +48566,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "VoxelMap": {
     "name": "VoxelMap",
     "url": "https://github.com/hku-mars/VoxelMap",
-    "stars": 741,
+    "stars": 742,
     "description": "[RA-L 2022] An efficient and probabilistic adaptive voxel mapping method for LiDAR odometry",
     "created_at": "2022-02-24",
     "chinese_desc": "一种高效的概率自适应体素映射方法，用于激光雷达里程计，提升定位精度和效率。"
@@ -48534,7 +48606,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "ROG-Map": {
     "name": "ROG-Map",
     "url": "https://github.com/hku-mars/ROG-Map",
-    "stars": 646,
+    "stars": 647,
     "description": "",
     "created_at": "2023-02-24",
     "chinese_desc": "ROG-Map"
@@ -48582,7 +48654,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LIV_handhold_2": {
     "name": "LIV_handhold_2",
     "url": "https://github.com/hku-mars/LIV_handhold_2",
-    "stars": 498,
+    "stars": 499,
     "description": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3D Sensor for Robotics and Embodied AI.",
     "created_at": "2025-08-21",
     "chinese_desc": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3"
@@ -48710,7 +48782,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO-RS": {
     "name": "FAST-LIVO-RS",
     "url": "https://github.com/hku-mars/FAST-LIVO-RS",
-    "stars": 169,
+    "stars": 172,
     "description": "Rolling-Shutter Aware LiDAR-Inertial-Visual Odometry",
     "created_at": "2026-12-01",
     "chinese_desc": "FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。"
@@ -49144,7 +49216,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "BIEVR-LIO": {
     "name": "BIEVR-LIO",
     "url": "https://github.com/ethz-asl/BIEVR-LIO",
-    "stars": 388,
+    "stars": 390,
     "description": "[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odometry through Bump-Image-Enhanced Voxel Maps",
     "created_at": "2026-07-03",
     "chinese_desc": "[RSS 2026] 🦫 BIEVR-LIO: Robust LiDAR-Inertial Odom"
