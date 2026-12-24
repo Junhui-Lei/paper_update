@@ -380,6 +380,24 @@ article:not(.expanded) .abstract p+p { display: none; }
  "topics": {
   "SLAM": [
    {
+    "id": "2612.39231",
+    "date": "2026-12-23",
+    "title": "MARO: Bounding Heading Drift in Single-Chip Radar Odometry with Indoor Walls",
+    "author": "Tingwei Chen等",
+    "pdf": "https://arxiv.org/pdf/2612.39231",
+    "code": "",
+    "summary": "论文针对单芯片毫米波雷达里程计航向漂移无界增长的问题，提出利用室内正交墙体作为不漂移的航向参考，实现无需IMU和回环检测的纯雷达里程计方法MARO。\n◆ 方法核心：从学习的鸟瞰占据扫描中估计墙体方向，在四个90°模糊候选中通过仅偏航配准选出正确航向。\n◆ 创新点：对配准航向施加在模糊边界处衰减至零的修正增益，避免惯性传感器依赖。\n◆ 数据支撑：IQ1M数据集三个测试建筑中91%的激光雷达帧可见正交墙体，验证了墙体参考的普遍性。\n◆ 主要结果：18条留出轨迹上平均误差1.56米（无墙体读数时为6.40米），250米内航向误差中位数低于4°。\n◆ 泛化与兼容：同一锚定使Radarize误差从0.86降至0.52米、雷达惯性里程计从1.30降至0.93米；自采12个闭环零样本测试中位漂移3.4%（Radarize为8.0%）。"
+   },
+   {
+    "id": "2612.39182",
+    "date": "2026-12-23",
+    "title": "ZeroSync: Learning Motion Matching from Paired Relative Timestamp Shifts",
+    "author": "Yangfan Xu等",
+    "pdf": "https://arxiv.org/pdf/2612.39182",
+    "code": "",
+    "summary": "论文针对异构传感器间未知时间偏移估计中稀疏或重复运动导致对齐模糊的问题，提出ZeroSync方法，通过在共享运动表示中学习受控时间戳偏移下的时间匹配。\n◆ 各传感器前端将观测转换为角速度序列，输入共享评分网络进行跨传感器匹配。\n◆ 仅对单路信号施加时间偏移，既保留真实运动又无需绝对时钟标签即可提供监督信号。\n◆ 共享估计器设有两个分支，分别细化分量级和块级相关性，已知偏移用于监督两者的相对偏移分布。\n◆ 置信度头从运动充分且质量良好的正例和人为置零运动的负例中学习恢复成功率。\n◆ 在相机-IMU和LiDAR-IMU机器人数据上，学习到的残差评分提升了配对恢复且无需置信度筛选，改进在数据集内等权、跨评分骨干与未见数据集上均保持，并能在大幅注入时延下恢复下游视觉惯性与激光惯性里程计。"
+   },
+   {
     "id": "2612.34621",
     "date": "2026-12-21",
     "title": "LEVEL: Calibrating the LiDAR Elevation Offset to Suppress Vertical Drift in LiDAR Odometry",
@@ -2550,6 +2568,51 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "几何退化与可观测性": [
+   {
+    "id": "2612.39400",
+    "date": "2026-12-23",
+    "title": "Temporal Prediction and Perception-Guided Compression of Roadside LiDAR Features for Cooperative 3D Detection and Tracking",
+    "author": "Zhenwei Yang等",
+    "pdf": "https://arxiv.org/pdf/2612.39400",
+    "code": "",
+    "summary": "本文针对路侧LiDAR在传输延迟下车辆位置漂移及消息预算受限的问题，提出一种面向协同3D检测与跟踪的时间预测与感知引导压缩方法。\n◆ 方法上，路侧单元根据调度查询时间，利用连续两帧扫描估计速度场，并通过学习门控将最新特征与中点积分传播到查询时刻的特征融合。\n◆ 为保留相机-LiDAR融合所需的几何线索，设计多尺度编解码器，并引入车辆感知网络的分类与边界框回归损失进行感知引导训练，且对观测特征与预测特征分别训练编解码器。\n◆ 在真实与仿真序列（10Hz和5Hz）、200/400ms延迟及25,000/50,000字节预算下评估，400ms与50,000字节时用预测替代最新观测使真实序列车辆mAP从30.26%升至45.28%，仿真序列从47.45%升至53.41%。\n◆ 跟踪性能同步提升：真实与仿真序列的平均MOTA分别从32.78%升至52.20%、从45.39%升至52.54%，平均MOTP分别从1.405降至1.141m、从1.036降至0.989m。\n◆ 对预测特征，感知监督在全部八种设置下均使三项指标优于仅重建方案。"
+   },
+   {
+    "id": "2612.39339",
+    "date": "2026-12-23",
+    "title": "Ground Steering of BIOMASS Interferometric Data and its Application to Terrain Topography Retrieval",
+    "author": "Naomi Petrushevsky等",
+    "pdf": "https://arxiv.org/pdf/2612.39339",
+    "code": "",
+    "summary": "本文针对BIOMASS干涉数据科学利用缺乏可靠垂直基准的问题，提出并验证了一种顾及观测信号体散射特性的地面导向方法，将地形响应对齐至零高度。\n◆ 方法以BIOMASS P波段层析数据为基础，考虑森林信号的体散射本质，将数据参考至下伏地形。\n◆ 通过两项互补实验评估性能：一是将地理编码层析图与机载LiDAR冠层高度模型比较，验证森林垂直结构正确聚焦并参考至地面。\n◆ 二是利用地面导向相位反演局部数字地形模型，分离残余电离层相位贡献，并与LiDAR参考数据对比实现地形基准的绝对验证。\n◆ BIOMASS反演DTM相对LiDAR的标准差最高为5.5米，远低于约25米的标称垂直分辨率，证明该方法能以亚分辨率精度定位地形响应。\n◆ 结果证实P波段信号对林下地面保持敏感性，支持地面导向用于BIOMASS森林产品，并为未来大规模DTM反演奠定基础。"
+   },
+   {
+    "id": "2612.39240",
+    "date": "2026-12-23",
+    "title": "Align to Cooperate: AI-RAN Coordination for Multi-Robot Spatial Alignment",
+    "author": "Seung-Woo Ko等",
+    "pdf": "https://arxiv.org/pdf/2612.39240",
+    "code": "",
+    "summary": "本文从通信视角研究多机器人空间对齐问题，提出联合通信与计算的AI-RAN协调框架以实现可扩展的空间对齐。\n◆ 通过三机器人5G旁链路激光雷达SLAM实验，揭示直接与间接空间对齐机制及选择性观测请求的协作模式。\n◆ 提出AI-RAN协调框架，联合利用Transformer预测的对齐似然与当前对齐图，避免不必要的特征点云上传和几何验证。\n◆ 基于Isaac Sim与Sionna RT的无线机器人联合仿真表明，21台机器人场景下端到端平均对齐时延较全点云上传降低81%，较似然感知协调降低68%。\n◆ 在保持可比对齐精度的同时显著降低通信与计算开销，并讨论实际部署与大规模空间对齐的研究方向。"
+   },
+   {
+    "id": "2612.39231",
+    "date": "2026-12-23",
+    "title": "MARO: Bounding Heading Drift in Single-Chip Radar Odometry with Indoor Walls",
+    "author": "Tingwei Chen等",
+    "pdf": "https://arxiv.org/pdf/2612.39231",
+    "code": "",
+    "summary": "论文针对单芯片毫米波雷达里程计航向漂移无界增长的问题，提出利用室内正交墙体作为不漂移的航向参考，实现无需IMU和回环检测的纯雷达里程计方法MARO。\n◆ 方法核心：从学习的鸟瞰占据扫描中估计墙体方向，在四个90°模糊候选中通过仅偏航配准选出正确航向。\n◆ 创新点：对配准航向施加在模糊边界处衰减至零的修正增益，避免惯性传感器依赖。\n◆ 数据支撑：IQ1M数据集三个测试建筑中91%的激光雷达帧可见正交墙体，验证了墙体参考的普遍性。\n◆ 主要结果：18条留出轨迹上平均误差1.56米（无墙体读数时为6.40米），250米内航向误差中位数低于4°。\n◆ 泛化与兼容：同一锚定使Radarize误差从0.86降至0.52米、雷达惯性里程计从1.30降至0.93米；自采12个闭环零样本测试中位漂移3.4%（Radarize为8.0%）。"
+   },
+   {
+    "id": "2612.39182",
+    "date": "2026-12-23",
+    "title": "ZeroSync: Learning Motion Matching from Paired Relative Timestamp Shifts",
+    "author": "Yangfan Xu等",
+    "pdf": "https://arxiv.org/pdf/2612.39182",
+    "code": "",
+    "summary": "论文针对异构传感器间未知时间偏移估计中稀疏或重复运动导致对齐模糊的问题，提出ZeroSync方法，通过在共享运动表示中学习受控时间戳偏移下的时间匹配。\n◆ 各传感器前端将观测转换为角速度序列，输入共享评分网络进行跨传感器匹配。\n◆ 仅对单路信号施加时间偏移，既保留真实运动又无需绝对时钟标签即可提供监督信号。\n◆ 共享估计器设有两个分支，分别细化分量级和块级相关性，已知偏移用于监督两者的相对偏移分布。\n◆ 置信度头从运动充分且质量良好的正例和人为置零运动的负例中学习恢复成功率。\n◆ 在相机-IMU和LiDAR-IMU机器人数据上，学习到的残差评分提升了配对恢复且无需置信度筛选，改进在数据集内等权、跨评分骨干与未见数据集上均保持，并能在大幅注入时延下恢复下游视觉惯性与激光惯性里程计。"
+   },
    {
     "id": "2612.37025",
     "date": "2026-12-22",
@@ -8857,6 +8920,51 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "VLN": [
    {
+    "id": "2612.38133",
+    "date": "2026-12-23",
+    "title": "ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation",
+    "author": "Seungtae Hong等",
+    "pdf": "https://arxiv.org/pdf/2612.38133",
+    "code": "",
+    "summary": "论文针对端侧流式视觉语言导航策略在重建有界上下文时虽满足平均决策预算却会卡顿的问题，提出ResetGuard，通过协调可预测的重建与实时服务来回收决策时间。\n◆ 方法核心是Exact生命周期，按观察身份复用视觉特征而无需重新训练。\n◆ Early生命周期在隔离的未来键值状态中预先准备确定性的重置前缀，并在实时工作线程的transformer块间恢复准备，仅当完整计划匹配重置请求时才激活。\n◆ 在两个官方StreamVLN检查点及32步和64步重置下，共同输入上的动作与生成token均与完整重算一致。\n◆ 在Jetson AGX Orin上，基准检查点的32步重置往返从2.1秒降至0.51秒，八决策周期在部署ROS边界缩短21.1%、在基准请求边界缩短28.7%。\n◆ 在800毫秒决策周期的88回合闭环研究中，设计加权成功率从11.31%升至17.46%，延迟响应从55.4%降至4.1%，且三种控制器设置下Early均取得最高或并列最高成功数及最低延迟响应率。"
+   },
+   {
+    "id": "2612.38127",
+    "date": "2026-12-23",
+    "title": "Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN",
+    "author": "Hoseong Kim等",
+    "pdf": "https://arxiv.org/pdf/2612.38127",
+    "code": "",
+    "summary": "论文面向人机共处场景下的视觉语言导航，提出将路线理解与运动规划解耦的两阶段方案：由微调VLM导航器提议短步动作，再由格点地图执行器完成安全避人规划。\n◆ 导航器基于Qwen3-VL-4B并以SimpleVLN初始化，负责解释路线指令并输出短距离移动提议。\n◆ 地图执行器利用机载RGB-D与智能体位姿，以lattice A*规划每步运动，同时考虑附近行人和学习得到的碰撞风险。\n◆ 训练采用拒绝采样微调（RFT）与GRPO，并将执行器置于训练回路中形成闭环优化。\n◆ 仅加入地图执行器即使SimpleVLN的局部得分从20.58提升至38.57，最终系统得分达45.05。\n◆ 团队在官方测试集Track 2中获第五名，并通过 organizers 的可复现性检查。"
+   },
+   {
+    "id": "2612.34840",
+    "date": "2026-12-23",
+    "title": "OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation",
+    "author": "Zihao Xin等",
+    "pdf": "https://arxiv.org/pdf/2612.34840",
+    "code": "",
+    "summary": "OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。\n◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。\n◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。\n◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。\n◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。"
+   },
+   {
+    "id": "2606.28049",
+    "date": "2026-12-23",
+    "title": "AirGroundBench: How Well Do Multimodal Large Language Models Perceive, Align, Reason, and Act in Air-Ground Embodied Environments?",
+    "author": "Haotian Li等",
+    "pdf": "https://arxiv.org/pdf/2606.28049",
+    "code": "",
+    "summary": "针对多模态大模型在异构空地多视角具身协作中几何一致空间理解评估缺失的问题，论文提出AirGroundBench诊断基准。  \n◆ 构建包含11个高保真仿真环境、1021对同步空地观测的基准，生成约62000道双视角四选一视觉问答和115个闭环视觉语言导航任务。  \n◆ 覆盖空间感知、跨视角对齐、空间变换与推理、具身决策四类递进能力维度，共10种任务类型。  \n◆ 提供跨视角物体身份对应及2D/3D度量边界框等结构化空间标注，支持几何 grounded 评估。  \n◆ 评测13个代表性MLLM在仅无人机、仅地面车和双视角输入下的表现，发现模型空间感知较好但对齐与变换推理薄弱，且缺陷传导至导航决策。  \n◆ 双视角输入较单视角有可测提升，但与人性能仍有持续差距，表明几何一致性是当前具身MLLM的关键瓶颈。"
+   },
+   {
+    "id": "2612.37792",
+    "date": "2026-12-22",
+    "title": "NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation",
+    "author": "Jing Zuo等",
+    "pdf": "https://arxiv.org/pdf/2612.37792",
+    "code": "",
+    "summary": "论文针对序列式多目标导航中动作选择、空间理解、目标组织与完成判断等能力割裂学习的问题，提出统一的多模态框架NavInOne，通过联合监督让这些能力共享同一模型并协同作用于连续搜索任务。\n◆ 方法上将动作选择、空间理解、目标组织和完成评估纳入单一多模态模型的联合监督训练，模型预测借助持久空间记忆引导后续搜索。\n◆ 引入运行时执行框架维护空间记忆与任务状态，并在接受每个候选停止点前执行视觉核查。\n◆ 构建NavInOne-Spatial训练数据，包含19977条探索轨迹、覆盖212个带空间标注的室内场景，并配对五类问答任务连接探索行为与空间及任务级判断。\n◆ 在LHPR-VLN上联合训练实现11.40%的整回合成功率，而同一框架下分别训练的能力专用模型仅为4.39%，成功率提升2.6倍。\n◆ 相比最强LHPR-VLN基线高出6.14%，在MultiON 2.0的四个设置上比MOPA高出7.81%至12.57%，且更大模型与更多训练数据进一步提升整回合成功率。"
+   },
+   {
     "id": "2612.36646",
     "date": "2026-12-22",
     "title": "Grounding Visual Evidence for Long-Range Language-Conditioned Navigation",
@@ -8900,15 +9008,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2612.34907",
     "code": "",
     "summary": "针对多任务联合强化学习导致各导航任务性能下降的问题，论文提出ConfluxNav框架，将任务专业化与策略统一解耦，先为每个任务族训练专用RL专家，再通过多教师在线蒸馏（MOPD）将专家能力整合为单一通才策略。\n◆ 方法核心是分两阶段：先独立训练指令跟随、物体目标导航和具身视觉跟踪的RL专家，再由学生自身生成的轨迹接受多专家在线监督蒸馏。\n◆ 在R2R、MP3D和EVT-Bench DT三个基准上，RL将平均成功率从监督微调的63.3%提升至专家的76.0%，4B通才学生保留75.8%，比多任务RL高1.6个百分点。\n◆ 全景RGB输入下，在十个公开基准中的八个取得最先进成功率；2B和0.8B学生分别比监督微调高13.6和11.7个百分点，比多任务RL高1.1和3.1个百分点。\n◆ 真实世界实验验证了策略可迁移至四足和人形机器人，表明先专业化再蒸馏是跨模型规模学习通用导航策略的有效方案。"
-   },
-   {
-    "id": "2612.34840",
-    "date": "2026-12-21",
-    "title": "OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation",
-    "author": "Zihao Xin等",
-    "pdf": "https://arxiv.org/pdf/2612.34840",
-    "code": "",
-    "summary": "OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。\n◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。\n◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。\n◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。\n◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。"
    },
    {
     "id": "2612.34667",
@@ -11276,15 +11375,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2603.05377",
     "code": "",
     "summary": "论文针对开放世界导航中传统方法依赖稠密三维重建与手工目标度量、现有视觉语言导航与视觉语言动作模型又需交互训练或任务微调的问题，提出将导航建模为稀疏子目标识别与到达问题，并以视觉前沿作为语义锚点的OpenFrontier框架。  \n◆ 核心洞察是为高层语义先验提供视觉锚定目标，即可实现高效的目标条件导航。  \n◆ 方法上选取视觉前沿作为语义锚点，无需任务特定训练或微调，可无缝集成多种视觉语言先验模型。  \n◆ 系统设计轻量，不需要稠密三维语义建图、任务特定策略训练或模型微调。  \n◆ 在多个导航基准上验证，展现出强零样本性能。  \n◆ 在移动机器人上实现有效真实世界部署。"
-   },
-   {
-    "id": "2606.28049",
-    "date": "2026-06-26",
-    "title": "AirGroundBench: Probing Spatial Intelligence in Multimodal Large Models under Heterogeneous Multi-View Embodied Collaboration",
-    "author": "Haotian Li等",
-    "pdf": "https://arxiv.org/pdf/2606.28049",
-    "code": "",
-    "summary": "针对多模态大模型在异构空地多视角具身协作中几何一致空间理解评估缺失的问题，论文提出AirGroundBench诊断基准。  \n◆ 构建包含11个高保真仿真环境、1021对同步空地观测的基准，生成约62000道双视角四选一视觉问答和115个闭环视觉语言导航任务。  \n◆ 覆盖空间感知、跨视角对齐、空间变换与推理、具身决策四类递进能力维度，共10种任务类型。  \n◆ 提供跨视角物体身份对应及2D/3D度量边界框等结构化空间标注，支持几何 grounded 评估。  \n◆ 评测13个代表性MLLM在仅无人机、仅地面车和双视角输入下的表现，发现模型空间感知较好但对齐与变换推理薄弱，且缺陷传导至导航决策。  \n◆ 双视角输入较单视角有可测提升，但与人性能仍有持续差距，表明几何一致性是当前具身MLLM的关键瓶颈。"
    },
    {
     "id": "2606.28397",
@@ -48446,7 +48536,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST_LIO": {
     "name": "FAST_LIO",
     "url": "https://github.com/hku-mars/FAST_LIO",
-    "stars": 5510,
+    "stars": 5513,
     "description": "A computationally efficient and robust LiDAR-inertial odometry (LIO) package",
     "created_at": "2020-10-12",
     "chinese_desc": "A computationally efficient and robust LiDAR-inert"
@@ -48454,7 +48544,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO2": {
     "name": "FAST-LIVO2",
     "url": "https://github.com/hku-mars/FAST-LIVO2",
-    "stars": 4999,
+    "stars": 5002,
     "description": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
     "created_at": "2024-04-22",
     "chinese_desc": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo"
@@ -48486,7 +48576,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LiDAR_IMU_Init": {
     "name": "LiDAR_IMU_Init",
     "url": "https://github.com/hku-mars/LiDAR_IMU_Init",
-    "stars": 1567,
+    "stars": 1568,
     "description": "[IROS2022] Robust Real-time LiDAR-inertial Initialization Method.",
     "created_at": "2022-02-23",
     "chinese_desc": "[IROS2022] Robust Real-time LiDAR-inertial Initial"
@@ -48526,7 +48616,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-Calib": {
     "name": "FAST-Calib",
     "url": "https://github.com/hku-mars/FAST-Calib",
-    "stars": 1167,
+    "stars": 1169,
     "description": "A Handy Extrinsic Calibration Tool for LiDAR-camera Systems.",
     "created_at": "2025-04-19",
     "chinese_desc": "A Handy Extrinsic Calibration Tool for LiDAR-camer"
@@ -48582,7 +48672,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "Voxel-SLAM": {
     "name": "Voxel-SLAM",
     "url": "https://github.com/hku-mars/Voxel-SLAM",
-    "stars": 715,
+    "stars": 716,
     "description": "",
     "created_at": "2024-06-03",
     "chinese_desc": "Voxel-SLAM"
@@ -48606,7 +48696,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "ROG-Map": {
     "name": "ROG-Map",
     "url": "https://github.com/hku-mars/ROG-Map",
-    "stars": 647,
+    "stars": 648,
     "description": "",
     "created_at": "2023-02-24",
     "chinese_desc": "ROG-Map"
@@ -48622,7 +48712,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "MARSIM": {
     "name": "MARSIM",
     "url": "https://github.com/hku-mars/MARSIM",
-    "stars": 608,
+    "stars": 609,
     "description": "MARSIM: A light-weight point-realistic simulator for LiDAR-based UAVs",
     "created_at": "2022-11-16",
     "chinese_desc": "MARSIM是一款轻量级、点云逼真的LiDAR无人机模拟器。"
@@ -48654,7 +48744,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "LIV_handhold_2": {
     "name": "LIV_handhold_2",
     "url": "https://github.com/hku-mars/LIV_handhold_2",
-    "stars": 499,
+    "stars": 501,
     "description": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3D Sensor for Robotics and Embodied AI.",
     "created_at": "2025-08-21",
     "chinese_desc": "LIV-Eye: A Low-Cost LiDAR-Inertial-Visual Fusion 3"
@@ -48774,7 +48864,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "DALIO": {
     "name": "DALIO",
     "url": "https://github.com/hku-mars/DALIO",
-    "stars": 294,
+    "stars": 297,
     "description": "Degeneracy-Aware, Efficient LiDAR-Inertial Odometry With Adaptive Multiresolution Mapping",
     "created_at": "2026-12-01",
     "chinese_desc": "Degeneracy-Aware, Efficient LiDAR-Inertial Odometr"
@@ -48782,7 +48872,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO-RS": {
     "name": "FAST-LIVO-RS",
     "url": "https://github.com/hku-mars/FAST-LIVO-RS",
-    "stars": 172,
+    "stars": 173,
     "description": "Rolling-Shutter Aware LiDAR-Inertial-Visual Odometry",
     "created_at": "2026-12-01",
     "chinese_desc": "FAST-LIVO-RS 是一种考虑卷帘快门效应的激光雷达-惯性-视觉里程计系统。"
@@ -48824,7 +48914,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "lidar_align": {
     "name": "lidar_align",
     "url": "https://github.com/ethz-asl/lidar_align",
-    "stars": 1072,
+    "stars": 1073,
     "description": "A simple method for finding the extrinsic calibration between a 3D lidar and a 6-dof pose sensor",
     "created_at": "2016-10-24",
     "chinese_desc": "A simple method for finding the extrinsic calibrat"
@@ -48960,7 +49050,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "vgn": {
     "name": "vgn",
     "url": "https://github.com/ethz-asl/vgn",
-    "stars": 313,
+    "stars": 314,
     "description": "Real-time 6 DOF grasp detection in clutter.",
     "created_at": "2019-06-19",
     "chinese_desc": "Real-time 6 DOF grasp detection in clutter."
@@ -49144,7 +49234,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "ssc_exploration": {
     "name": "ssc_exploration",
     "url": "https://github.com/ethz-asl/ssc_exploration",
-    "stars": 112,
+    "stars": 113,
     "description": "Incremental 3D Scene Completion for Safe and Efficient Exploration Mapping and Planning",
     "created_at": "2022-08-17",
     "chinese_desc": "Incremental 3D Scene Completion for Safe and Effic"

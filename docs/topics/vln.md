@@ -1,13 +1,42 @@
 # VLN
 
-[← 全部分组](../archive.md) · 共 **517** 篇
+[← 全部分组](../archive.md) · 共 **520** 篇
 
 <details>
-<summary><strong>展开本组摘要</strong> · 517 篇</summary>
+<summary><strong>展开本组摘要</strong> · 520 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38133">ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation</a><p>论文针对端侧流式视觉语言导航策略在重建有界上下文时虽满足平均决策预算却会卡顿的问题，提出ResetGuard，通过协调可预测的重建与实时服务来回收决策时间。<br>
+◆ 方法核心是Exact生命周期，按观察身份复用视觉特征而无需重新训练。<br>
+◆ Early生命周期在隔离的未来键值状态中预先准备确定性的重置前缀，并在实时工作线程的transformer块间恢复准备，仅当完整计划匹配重置请求时才激活。<br>
+◆ 在两个官方StreamVLN检查点及32步和64步重置下，共同输入上的动作与生成token均与完整重算一致。<br>
+◆ 在Jetson AGX Orin上，基准检查点的32步重置往返从2.1秒降至0.51秒，八决策周期在部署ROS边界缩短21.1%、在基准请求边界缩短28.7%。<br>
+◆ 在800毫秒决策周期的88回合闭环研究中，设计加权成功率从11.31%升至17.46%，延迟响应从55.4%降至4.1%，且三种控制器设置下Early均取得最高或并列最高成功数及最低延迟响应率。</p></td></tr>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38127">Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN</a><p>论文面向人机共处场景下的视觉语言导航，提出将路线理解与运动规划解耦的两阶段方案：由微调VLM导航器提议短步动作，再由格点地图执行器完成安全避人规划。<br>
+◆ 导航器基于Qwen3-VL-4B并以SimpleVLN初始化，负责解释路线指令并输出短距离移动提议。<br>
+◆ 地图执行器利用机载RGB-D与智能体位姿，以lattice A*规划每步运动，同时考虑附近行人和学习得到的碰撞风险。<br>
+◆ 训练采用拒绝采样微调（RFT）与GRPO，并将执行器置于训练回路中形成闭环优化。<br>
+◆ 仅加入地图执行器即使SimpleVLN的局部得分从20.58提升至38.57，最终系统得分达45.05。<br>
+◆ 团队在官方测试集Track 2中获第五名，并通过 organizers 的可复现性检查。</p></td></tr>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a><p>OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。<br>
+◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。<br>
+◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。<br>
+◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。<br>
+◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。</p></td></tr>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2606.28049">AirGroundBench: How Well Do Multimodal Large Language Models Perceive, Align, Reason, and Act in Air-Ground Embodied Environments?</a><p>针对多模态大模型在异构空地多视角具身协作中几何一致空间理解评估缺失的问题，论文提出AirGroundBench诊断基准。<br>
+◆ 构建包含11个高保真仿真环境、1021对同步空地观测的基准，生成约62000道双视角四选一视觉问答和115个闭环视觉语言导航任务。<br>
+◆ 覆盖空间感知、跨视角对齐、空间变换与推理、具身决策四类递进能力维度，共10种任务类型。<br>
+◆ 提供跨视角物体身份对应及2D/3D度量边界框等结构化空间标注，支持几何 grounded 评估。<br>
+◆ 评测13个代表性MLLM在仅无人机、仅地面车和双视角输入下的表现，发现模型空间感知较好但对齐与变换推理薄弱，且缺陷传导至导航决策。<br>
+◆ 双视角输入较单视角有可测提升，但与人性能仍有持续差距，表明几何一致性是当前具身MLLM的关键瓶颈。</p></td></tr>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.37792">NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation</a><p>论文针对序列式多目标导航中动作选择、空间理解、目标组织与完成判断等能力割裂学习的问题，提出统一的多模态框架NavInOne，通过联合监督让这些能力共享同一模型并协同作用于连续搜索任务。<br>
+◆ 方法上将动作选择、空间理解、目标组织和完成评估纳入单一多模态模型的联合监督训练，模型预测借助持久空间记忆引导后续搜索。<br>
+◆ 引入运行时执行框架维护空间记忆与任务状态，并在接受每个候选停止点前执行视觉核查。<br>
+◆ 构建NavInOne-Spatial训练数据，包含19977条探索轨迹、覆盖212个带空间标注的室内场景，并配对五类问答任务连接探索行为与空间及任务级判断。<br>
+◆ 在LHPR-VLN上联合训练实现11.40%的整回合成功率，而同一框架下分别训练的能力专用模型仅为4.39%，成功率提升2.6倍。<br>
+◆ 相比最强LHPR-VLN基线高出6.14%，在MultiON 2.0的四个设置上比MOPA高出7.81%至12.57%，且更大模型与更多训练数据进一步提升整回合成功率。</p></td></tr>
 <tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36646">Grounding Visual Evidence for Long-Range Language-Conditioned Navigation</a><p>论文针对长距离语言条件视觉导航中外观相似导致检索混淆、视觉冗余与关键信息难辨、外观变化引发路径点误差累积的问题，提出统一的地基化拓扑导航框架GRONav，使视觉证据与具体决策对齐。<br>
 ◆ 该方法将检索建立于动作与轨迹上下文之上，避免仅凭外观匹配目标而受相似地标干扰。<br>
 ◆ 地图压缩依托语义组合，仅保留与指令相关的信息，可减少视觉冗余带来的拓扑膨胀。<br>
@@ -38,11 +67,6 @@
 ◆ 在R2R、MP3D和EVT-Bench DT三个基准上，RL将平均成功率从监督微调的63.3%提升至专家的76.0%，4B通才学生保留75.8%，比多任务RL高1.6个百分点。<br>
 ◆ 全景RGB输入下，在十个公开基准中的八个取得最先进成功率；2B和0.8B学生分别比监督微调高13.6和11.7个百分点，比多任务RL高1.1和3.1个百分点。<br>
 ◆ 真实世界实验验证了策略可迁移至四足和人形机器人，表明先专业化再蒸馏是跨模型规模学习通用导航策略的有效方案。</p></td></tr>
-<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a><p>OrbitVLN针对全景VLN中视觉冗余、计算开销大、方向语义模糊及视觉几何不一致等问题，提出一种技能编排、可边缘部署的全景导航框架，融合环形空间推理、主动全景感知与模块化技能执行。<br>
-◆ 架构上分为感知、规划与控制三层，由高层视觉语言模型统一协调，VLM专注指令理解与空间推理，底层视觉处理、几何目标定位和运动执行交给专用技能。<br>
-◆ 提出自适应全景查询APQ策略，采用“前视优先、按需全景”的感知方式，由VLM根据指令、历史上下文和前视线索自主决定是否请求同一位姿的全景。<br>
-◆ 通过将空间推理锚定在前视图并按需补充环形证据，APQ在减少冗余视觉输入的同时为关键导航决策提供更充分的空间信息。<br>
-◆ 框架将高层语义导航与低层传感器处理和机器人运动学解耦，可跨传感器配置和机器人平台扩展部署。</p></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34667">Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation</a><p>本文针对通用视觉语言导航中跨场景、指令风格、任务泛化及仿真到真实迁移的挑战，提出频率引导学习与动作精炼方法FLARE-Nav。<br>
 ◆ 创新点一：引入全景观测的角度低频空间表示，并通过频率引导的空间表示学习将其融入世界模型训练，以提升空间理解与泛化能力。<br>
 ◆ 创新点二：设计时空动作精炼模块STAR，将预测的空间表示与导航历史结合，通过停止调整、候选评估和按需重采样来精炼导航决策。<br>
@@ -1509,12 +1533,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 ◆ 系统设计轻量，不需要稠密三维语义建图、任务特定策略训练或模型微调。<br>
 ◆ 在多个导航基准上验证，展现出强零样本性能。<br>
 ◆ 在移动机器人上实现有效真实世界部署。</p></td></tr>
-<tr><td>2026.06.26</td><td><a href="https://arxiv.org/pdf/2606.28049">AirGroundBench: Probing Spatial Intelligence in Multimodal Large Models under Heterogeneous Multi-View Embodied Collaboration</a><p>针对多模态大模型在异构空地多视角具身协作中几何一致空间理解评估缺失的问题，论文提出AirGroundBench诊断基准。<br>
-◆ 构建包含11个高保真仿真环境、1021对同步空地观测的基准，生成约62000道双视角四选一视觉问答和115个闭环视觉语言导航任务。<br>
-◆ 覆盖空间感知、跨视角对齐、空间变换与推理、具身决策四类递进能力维度，共10种任务类型。<br>
-◆ 提供跨视角物体身份对应及2D/3D度量边界框等结构化空间标注，支持几何 grounded 评估。<br>
-◆ 评测13个代表性MLLM在仅无人机、仅地面车和双视角输入下的表现，发现模型空间感知较好但对齐与变换推理薄弱，且缺陷传导至导航决策。<br>
-◆ 双视角输入较单视角有可测提升，但与人性能仍有持续差距，表明几何一致性是当前具身MLLM的关键瓶颈。</p></td></tr>
 <tr><td>2026.06.24</td><td><a href="https://arxiv.org/pdf/2606.28397">CLOSER-VLN: Closed-Loop Self-Verified Retrieval-Augmented Reasoning for Aerial Vision-Language Navigation</a><p>本文针对空中视觉语言导航中开环决策易导致误差累积和目标丢失的问题，提出免训练策略的闭环自验证检索增强推理方法CLOSER及CLOSER-VLN框架。<br>
 ◆ 方法核心是执行动作前依次进行动作推理、可靠性验证、定向检索和动作纠正的闭环流程。<br>
 ◆ 设计分层推理器基于可用信息生成候选动作，实现候选动作的初步生成。<br>
@@ -2865,19 +2883,23 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 59 篇</h2>
+<h2 id="m-2026-12">2026-12 · 63 篇</h2>
 
-[展开本月摘要 · 59 篇](./vln/摘要.md#m-2026-12)
+[展开本月摘要 · 63 篇](./vln/摘要.md#m-2026-12)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38133">ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.38133">摘要</a></td></tr>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38127">Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN</a> · <a href="./vln/摘要.md#p-2612.38127">摘要</a></td></tr>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.34840">摘要</a></td></tr>
+<tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2606.28049">AirGroundBench: How Well Do Multimodal Large Language Models Perceive, Align, Reason, and Act in Air-Ground Embodied Environments?</a> · <a href="./vln/摘要.md#p-2606.28049">摘要</a></td></tr>
+<tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.37792">NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation</a> · <a href="./vln/摘要.md#p-2612.37792">摘要</a></td></tr>
 <tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36646">Grounding Visual Evidence for Long-Range Language-Conditioned Navigation</a> · <a href="./vln/摘要.md#p-2612.36646">摘要</a></td></tr>
 <tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.36200">SkyWard: Learning Visual Lookahead Risk When Local Geometry Fails in UAV-VLN</a> · <a href="./vln/摘要.md#p-2612.36200">摘要</a></td></tr>
 <tr><td>2026.12.22</td><td><a href="https://arxiv.org/pdf/2612.30218">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a> · <a href="https://github.com/I-ESC/Etak">代码</a> · <a href="./vln/摘要.md#p-2612.30218">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.35640">Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution</a> · <a href="./vln/摘要.md#p-2612.35640">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34907">ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation</a> · <a href="./vln/摘要.md#p-2612.34907">摘要</a></td></tr>
-<tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.34840">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.34667">Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.34667">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2612.33969">Let Tokens Compete Across Frames: Event-Structured Visual Memory Compression for VLN</a> · <a href="./vln/摘要.md#p-2612.33969">摘要</a></td></tr>
 <tr><td>2026.12.21</td><td><a href="https://arxiv.org/pdf/2608.03143">From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation</a> · <a href="https://sisyphus-hxy.github.io/Route2Step/">代码</a> · <a href="./vln/摘要.md#p-2608.03143">摘要</a></td></tr>
@@ -3202,9 +3224,9 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [↑ 返回顶部](#top)
 
-<h2 id="m-2026-06">2026-06 · 22 篇</h2>
+<h2 id="m-2026-06">2026-06 · 21 篇</h2>
 
-[展开本月摘要 · 22 篇](./vln/摘要.md#m-2026-06)
+[展开本月摘要 · 21 篇](./vln/摘要.md#m-2026-06)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
@@ -3213,7 +3235,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 <tr><td>2026.06.29</td><td><a href="https://arxiv.org/pdf/2606.30151">AERIS: Aerial-Edge Role-Driven Intelligence at Runtime via Orchestrated Language-Model Swarm</a> · <a href="./vln/摘要.md#p-2606.30151">摘要</a></td></tr>
 <tr><td>2026.06.29</td><td><a href="https://arxiv.org/pdf/2512.10310">Efficient-VLN: A Simple yet Strong Baseline for Efficient Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2512.10310">摘要</a></td></tr>
 <tr><td>2026.06.28</td><td><a href="https://arxiv.org/pdf/2603.05377">OpenFrontier: General Navigation with Visual-Language Grounded Frontiers</a> · <a href="./vln/摘要.md#p-2603.05377">摘要</a></td></tr>
-<tr><td>2026.06.26</td><td><a href="https://arxiv.org/pdf/2606.28049">AirGroundBench: Probing Spatial Intelligence in Multimodal Large Models under Heterogeneous Multi-View Embodied Collaboration</a> · <a href="./vln/摘要.md#p-2606.28049">摘要</a></td></tr>
 <tr><td>2026.06.24</td><td><a href="https://arxiv.org/pdf/2606.28397">CLOSER-VLN: Closed-Loop Self-Verified Retrieval-Augmented Reasoning for Aerial Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2606.28397">摘要</a></td></tr>
 <tr><td>2026.06.23</td><td><a href="https://arxiv.org/pdf/2604.17473">Dual-Anchoring: Addressing State Drift in Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2604.17473">摘要</a></td></tr>
 <tr><td>2026.06.18</td><td><a href="https://arxiv.org/pdf/2606.20479">GroundControl: Anticipating Navigation Failures in Vision-Language Agents via Trajectory-Consistent Uncertainty Estimates</a> · <a href="./vln/摘要.md#p-2606.20479">摘要</a></td></tr>
