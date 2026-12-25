@@ -8,6 +8,11 @@
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.24</td><td><a href="https://arxiv.org/pdf/2608.12860">HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments</a> · <a href="https://humanoid-vln.github.io/">代码</a><p>本文针对人形机器人视觉语言导航中双足运动物理约束、形态差异与自我中心观测失真等现有基准无法覆盖的问题，提出基于NVIDIA Isaac Sim的物理仿真器与基准HumanoidVLN。<br>
+◆ 平台通过分层控制栈（强化学习运动策略加可替换PD或MPC路径跟踪器）支持可扩展人形配置，在Unitree G1、H1及Internal-A、B四款机器人上验证，覆盖10-12个下肢自由度与1.17至1.80米身高。<br>
+◆ 环境取自艺术设计场景与3D高斯泼溅重建，筛选可导航面积超100平方米，指令由双生成器-审核器加改写器的多智能体流程并辅以人工验证生成，产出933个碰撞感知参考回合，每回合配一条细粒度指令与三条粗粒度风格变体。<br>
+◆ 平台以最小改动兼容NaVILA、DualVLN、StreamVLN与JanusVLN等VLN模型，在四模型四形态评测中JanusVLN取得最高平均成功率43.55%与nDTW 48.38。<br>
+◆ 20回合DualVLN与Unitree G1的仿真到实机试点显示导航误差强相关（r=0.935），平均绝对差0.68米，平均轨迹相似度0.782 nDTW，揭示了VLN模型、控制器与人形形态在物理执行下的交互作用。</p></td></tr>
 <tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38133">ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation</a><p>论文针对端侧流式视觉语言导航策略在重建有界上下文时虽满足平均决策预算却会卡顿的问题，提出ResetGuard，通过协调可预测的重建与实时服务来回收决策时间。<br>
 ◆ 方法核心是Exact生命周期，按观察身份复用视觉特征而无需重新训练。<br>
 ◆ Early生命周期在隔离的未来键值状态中预先准备确定性的重置前缀，并在实时工作线程的transformer块间恢复准备，仅当完整计划匹配重置请求时才激活。<br>
@@ -1274,11 +1279,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 ◆ 在五个ScanNet200和八个Replica场景上，完整信念投影的mIoU分别为0.2742和0.2912，优于匹配的早期固化读出的0.2393和0.2701。<br>
 ◆ 在78次HM3D-YCB导航试验中，共识检索与早期固化检索各成功60/78，信念加权检索为58/78，DualMap为55/78。<br>
 ◆ 在20次Unitree G1运行（10组匹配评估）中，允许最多两次验证候选尝试的修正策略将目标确认成功率从6/10提升至8/10。</p></td></tr>
-<tr><td>2026.08.13</td><td><a href="https://arxiv.org/pdf/2608.12860">HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments</a> · <a href="https://humanoid-vln.github.io/">代码</a><p>本文针对人形机器人视觉语言导航中双足运动物理约束、形态差异与自我中心观测失真等现有基准无法覆盖的问题，提出基于NVIDIA Isaac Sim的物理仿真器与基准HumanoidVLN。<br>
-◆ 平台通过分层控制栈（强化学习运动策略加可替换PD或MPC路径跟踪器）支持可扩展人形配置，在Unitree G1、H1及Internal-A、B四款机器人上验证，覆盖10-12个下肢自由度与1.17至1.80米身高。<br>
-◆ 环境取自艺术设计场景与3D高斯泼溅重建，筛选可导航面积超100平方米，指令由双生成器-审核器加改写器的多智能体流程并辅以人工验证生成，产出933个碰撞感知参考回合，每回合配一条细粒度指令与三条粗粒度风格变体。<br>
-◆ 平台以最小改动兼容NaVILA、DualVLN、StreamVLN与JanusVLN等VLN模型，在四模型四形态评测中JanusVLN取得最高平均成功率43.55%与nDTW 48.38。<br>
-◆ 20回合DualVLN与Unitree G1的仿真到实机试点显示导航误差强相关（r=0.935），平均绝对差0.68米，平均轨迹相似度0.782 nDTW，揭示了VLN模型、控制器与人形形态在物理执行下的交互作用。</p></td></tr>
 <tr><td>2026.08.13</td><td><a href="https://arxiv.org/pdf/2608.12835">AirForesight: Current-to-Future Spatial Map Imagination with Cross-Space Planning Consistency for UAV-VLN</a><p>论文针对UAV-VLN中现有方法直接由视觉语言映射到动作、缺乏显式场景 grounding 与未来感知空间推理的问题，提出AirForesight当前到未来空间地图想象框架。<br>
 ◆ 从多视角观测学习结构化当前地图表示，并联合用当前地图重建与未来轨迹预测监督，使表示同时编码当前场景结构和未来运动意图。<br>
 ◆ 在结构化因果注意力下将当前空间知识传播到未来地图推理，聚合当前与未来表示以预测下一3D航点。<br>
@@ -2883,13 +2883,14 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 63 篇</h2>
+<h2 id="m-2026-12">2026-12 · 64 篇</h2>
 
-[展开本月摘要 · 63 篇](./vln/摘要.md#m-2026-12)
+[展开本月摘要 · 64 篇](./vln/摘要.md#m-2026-12)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.24</td><td><a href="https://arxiv.org/pdf/2608.12860">HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments</a> · <a href="https://humanoid-vln.github.io/">代码</a> · <a href="./vln/摘要.md#p-2608.12860">摘要</a></td></tr>
 <tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38133">ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.38133">摘要</a></td></tr>
 <tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38127">Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN</a> · <a href="./vln/摘要.md#p-2612.38127">摘要</a></td></tr>
 <tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.34840">OrbitVLN: Circular Spatial Reasoning for Panoramic Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.34840">摘要</a></td></tr>
@@ -3144,9 +3145,9 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [↑ 返回顶部](#top)
 
-<h2 id="m-2026-08">2026-08 · 24 篇</h2>
+<h2 id="m-2026-08">2026-08 · 23 篇</h2>
 
-[展开本月摘要 · 24 篇](./vln/摘要.md#m-2026-08)
+[展开本月摘要 · 23 篇](./vln/摘要.md#m-2026-08)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
@@ -3164,7 +3165,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 <tr><td>2026.08.17</td><td><a href="https://arxiv.org/pdf/2506.02917">Language-Guided Generation for Personalized Inspection Planning</a> · <a href="./vln/摘要.md#p-2506.02917">摘要</a></td></tr>
 <tr><td>2026.08.15</td><td><a href="https://arxiv.org/pdf/2608.15284">VTInstructor: Visual Trajectory Prompting for Navigation Instruction Generation in Continuous Environments</a> · <a href="./vln/摘要.md#p-2608.15284">摘要</a></td></tr>
 <tr><td>2026.08.14</td><td><a href="https://arxiv.org/pdf/2608.13923">OpenBelief-Nav: Evidence-Preserving Object Memory for Open-Vocabulary Language-Guided Navigation</a> · <a href="https://openbelief-nav.github.io/">代码</a> · <a href="./vln/摘要.md#p-2608.13923">摘要</a></td></tr>
-<tr><td>2026.08.13</td><td><a href="https://arxiv.org/pdf/2608.12860">HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments</a> · <a href="https://humanoid-vln.github.io/">代码</a> · <a href="./vln/摘要.md#p-2608.12860">摘要</a></td></tr>
 <tr><td>2026.08.13</td><td><a href="https://arxiv.org/pdf/2608.12835">AirForesight: Current-to-Future Spatial Map Imagination with Cross-Space Planning Consistency for UAV-VLN</a> · <a href="./vln/摘要.md#p-2608.12835">摘要</a></td></tr>
 <tr><td>2026.08.12</td><td><a href="https://arxiv.org/pdf/2608.12308">DreamFly: Causal Memory and Receding-Horizon Diffusion Planning for Aerial Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2608.12308">摘要</a></td></tr>
 <tr><td>2026.08.12</td><td><a href="https://arxiv.org/pdf/2608.11901">DaViNCi: A Dataset Towards Outdoor Vision-and-Language Navigation with Continuous Actions and Dynamic Elements</a> · <a href="https://xzh0312.github.io/DaViNCi/">代码</a> · <a href="./vln/摘要.md#p-2608.11901">摘要</a></td></tr>
