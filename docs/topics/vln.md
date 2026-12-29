@@ -8,6 +8,27 @@
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2609.33097">Query, Align, and Distill: Navigation-Aware Cross-Modal Interaction for Efficient Vision-and-Language Navigation</a><p>本文针对大规模视觉语言导航模型参数多、部署成本高的问题，提出先构建高性能教师模型、再通过蒸馏训练紧凑学生模型的两阶段高效导航方法。<br>
+◆ 教师模型引入少量可学习查询槽，通过可导航查询生成器从全景观测中显式提取全局与局部可导航证据，使导航证据选择明确且可压缩。<br>
+◆ 教师模型借助指令-查询对齐器将证据token逐步与指令接地，用于策略预测，形成显式的查询瓶颈。<br>
+◆ 以该查询瓶颈作为蒸馏接口，通过导航感知的token自适应目标迁移教师关注的全局与局部可导航查询，实现“关注何处”和“如何行动”的双重迁移。<br>
+◆ 在微调阶段进一步匹配动作分布，提升学生模型的动作决策一致性。<br>
+◆ 标准VLN基准实验表明，学生模型导航性能几乎与教师持平，同时参数量相比教师减少93.65%。</p></td></tr>
+<tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2605.19600">FlyMirage: A Fully Automated Generation Pipeline for Diverse and Scalable UAV Flight Data via Generative World Model</a> · <a href="https://lij1500.github.io/flymirage_website/">代码</a><p>本文针对空中视觉语言导航数据集难以兼顾规模、多样性与真实感的问题，提出FlyMirage全自动数据生成流水线，利用大语言模型设计场景并由生成式世界模型实例化为高保真3DGS场景。<br>
+◆ 以LLM作为环境设计器促进场景多样性，配合生成式世界模型将设计转化为高保真3D高斯泼溅场景。<br>
+◆ 自动化场景探索与语义信息获取，大幅降低人工成本并保证飞行数据可行性。<br>
+◆ 集成动态可行的规划器生成无人机轨迹，形成可扩展的全自动工具链。<br>
+◆ 基于该工具链构建大规模、多样且照片级真实的空中VLN数据集。<br>
+◆ 在生成数据上微调pi_0模型，仿真与真实环境中均验证其在完全未见场景下导航能力的提升。</p></td></tr>
+<tr><td>2026.12.26</td><td><a href="https://arxiv.org/pdf/2609.32292">Affordance-Conditioned Decision Making: Bridging the Semantic-Spatial Gap in Zero-Shot Cross-Floor Vision-and-Language Navigation</a><p>论文针对零样本跨楼层视觉语言导航中高层语义规划难以转化为可靠物理执行的问题，提出PACE（偏好精炼的可供性条件执行）监督式局部执行模块，通过将过渡语义 grounding 为可执行可供性位姿来弥合语义-空间鸿沟。<br>
+◆ 方法核心是将楼梯、门道等过渡相关语义映射为以智能体为中心的长时域可通行可供性位姿，并以此空间目标条件化短时域动作生成，实现语义目标与物理执行对齐。<br>
+◆ 提出失败感知的偏好精炼后训练策略，利用 rollout 衍生的成对样本对比正常/恢复行为与偏差放大行为，提升闭环纠错能力。<br>
+◆ 将PACE集成到六个开源零样本VLN导航器中，在R2R-CE跨楼层子集上平均成功率从16.35%提升至27.65%，在RxR-CE上从4.76%提升至12.06%。<br>
+◆ 真实世界实验验证了PACE在未见环境中的适用性，表明可通行可供性能够有效桥接语义意图与可靠具身行为。</p></td></tr>
+<tr><td>2026.12.25</td><td><a href="https://arxiv.org/pdf/2606.01788">PlatonicNav: Unveiling Semantic Correspondence in Navigation with Platonic Topological Maps</a> · <a href="https://github.com/AIGeeksGroup/PlatonicNav">代码</a><p>本文将柏拉图表示假设扩展至具身导航领域，把纯视觉对象导航、跨模态对象导航和视觉语言导航统一为同一对象中心语义流形的三种接口，提出了免训练的PlatonicNav框架。该框架通过构建柏拉图拓扑图并融合几何与语义节点距离，在仿真基准和实体机器人上验证了其无需显式跨模态训练即可跨任务、跨模态与跨实体泛化的能力。<br>
+◆提出免训练框架PlatonicNav，构建柏拉图拓扑图，融合自监督视觉编码器中的几何与语义节点距离。<br>
+◆利用盲匹配机制实现语言目标对齐，无需任何配对的视觉-语言数据或显式跨模态监督。<br>
+◆验证了独立训练的视觉与语言编码器共享通用语义结构，揭示了纯视觉建图即可实现语言对齐的潜力。</p></td></tr>
 <tr><td>2026.12.24</td><td><a href="https://arxiv.org/pdf/2608.12860">HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments</a> · <a href="https://humanoid-vln.github.io/">代码</a><p>本文针对人形机器人视觉语言导航中双足运动物理约束、形态差异与自我中心观测失真等现有基准无法覆盖的问题，提出基于NVIDIA Isaac Sim的物理仿真器与基准HumanoidVLN。<br>
 ◆ 平台通过分层控制栈（强化学习运动策略加可替换PD或MPC路径跟踪器）支持可扩展人形配置，在Unitree G1、H1及Internal-A、B四款机器人上验证，覆盖10-12个下肢自由度与1.17至1.80米身高。<br>
 ◆ 环境取自艺术设计场景与3D高斯泼溅重建，筛选可导航面积超100平方米，指令由双生成器-审核器加改写器的多智能体流程并辅以人工验证生成，产出933个碰撞感知参考回合，每回合配一条细粒度指令与三条粗粒度风格变体。<br>
@@ -997,11 +1018,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 ◆ 构建对齐的RGB-D数据管线，以统一接口支持导航、视觉问答、情境推理和3D定位等多类任务。<br>
 ◆ 在R2R-CE和RxR-CE未见验证集上分别达到56.9%和54.9%的成功率，加入地图预测监督使R2R-CE成功率提升4.3个百分点、SPL提升3.2个百分点。<br>
 ◆ 静态空间任务上ScanQA达103.7 CIDEr、SQA3D精确匹配60.1%、ScanRefer在0.5 IoU下定位准确率53.1%，并在Unitree Go2的走廊、实验室和办公室环境中优于NaVid和NaVILA。</p></td></tr>
-<tr><td>2026.09.29</td><td><a href="https://arxiv.org/pdf/2609.32292">Affordance-Conditioned Decision Making: Bridging the Semantic-Spatial Gap in Zero-Shot Cross-Floor Vision-and-Language Navigation</a><p>论文针对零样本跨楼层视觉语言导航中高层语义规划难以转化为可靠物理执行的问题，提出PACE（偏好精炼的可供性条件执行）监督式局部执行模块，通过将过渡语义 grounding 为可执行可供性位姿来弥合语义-空间鸿沟。<br>
-◆ 方法核心是将楼梯、门道等过渡相关语义映射为以智能体为中心的长时域可通行可供性位姿，并以此空间目标条件化短时域动作生成，实现语义目标与物理执行对齐。<br>
-◆ 提出失败感知的偏好精炼后训练策略，利用 rollout 衍生的成对样本对比正常/恢复行为与偏差放大行为，提升闭环纠错能力。<br>
-◆ 将PACE集成到六个开源零样本VLN导航器中，在R2R-CE跨楼层子集上平均成功率从16.35%提升至27.65%，在RxR-CE上从4.76%提升至12.06%。<br>
-◆ 真实世界实验验证了PACE在未见环境中的适用性，表明可通行可供性能够有效桥接语义意图与可靠具身行为。</p></td></tr>
 <tr><td>2026.09.28</td><td><a href="https://arxiv.org/pdf/2609.35570">EdgeVLN: Runtime-Aware Deployment Ready Quantized Vision Language Navigation Model</a><p>论文针对VLN模型在内存和功耗受限机器人边缘设备上难以部署的问题，提出运行时感知、可部署的量化VLN模型EdgeVLN，将量化StreamVLN与轻量因果Transformer停止模块LATTE结合，并通过自研llama.cpp VLN驱动实现流式上下文重建与内存token剪枝。<br>
 ◆ 方法要点：系统刻画预训练StreamVLN在不同权重精度（8至2比特）与多种推理运行时下的表现，确定可行工作点，并利用量化释放的预算复用主干隐藏状态，LATTE无需第二视觉编码器或额外主干前向。<br>
 ◆ 实验在R2R VLN-CE val-unseen全部1839个回合上进行，评估六种主干精度与七种候选停止头，并在Jetson Orin NX 16GB上测量延迟、能耗与常驻内存。<br>
@@ -1028,18 +1044,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 ◆ 采用时域特定的前瞻查询，分别以近期视觉记忆和路线关键视觉记忆进行初始化，为未来预测提供历史感知上下文。<br>
 ◆ 提出前瞻引导动作细化模块FGAR，非对称地利用近端前瞻增强局部动作、利用路线关键前瞻进行特征级校正和路线级引导。<br>
 ◆ 在TravelUAV和UAV-ON两个基准上，ForeFly在已见和未见场景中均持续优于强基线，验证了双时域前瞻与FGAR学习的有效性。</p></td></tr>
-<tr><td>2026.09.27</td><td><a href="https://arxiv.org/pdf/2609.33097">Query, Align, and Distill: Navigation-Aware Cross-Modal Interaction for Efficient Vision-and-Language Navigation</a><p>本文针对大规模视觉语言导航模型参数多、部署成本高的问题，提出先构建高性能教师模型、再通过蒸馏训练紧凑学生模型的两阶段高效导航方法。<br>
-◆ 教师模型引入少量可学习查询槽，通过可导航查询生成器从全景观测中显式提取全局与局部可导航证据，使导航证据选择明确且可压缩。<br>
-◆ 教师模型借助指令-查询对齐器将证据token逐步与指令接地，用于策略预测，形成显式的查询瓶颈。<br>
-◆ 以该查询瓶颈作为蒸馏接口，通过导航感知的token自适应目标迁移教师关注的全局与局部可导航查询，实现“关注何处”和“如何行动”的双重迁移。<br>
-◆ 在微调阶段进一步匹配动作分布，提升学生模型的动作决策一致性。<br>
-◆ 标准VLN基准实验表明，学生模型导航性能几乎与教师持平，同时参数量相比教师减少93.65%。</p></td></tr>
-<tr><td>2026.09.27</td><td><a href="https://arxiv.org/pdf/2605.19600">FlyMirage: A Fully Automated Generation Pipeline for Diverse and Scalable UAV Flight Data via Generative World Model</a> · <a href="https://lij1500.github.io/flymirage_website/">代码</a><p>本文针对空中视觉语言导航数据集难以兼顾规模、多样性与真实感的问题，提出FlyMirage全自动数据生成流水线，利用大语言模型设计场景并由生成式世界模型实例化为高保真3DGS场景。<br>
-◆ 以LLM作为环境设计器促进场景多样性，配合生成式世界模型将设计转化为高保真3D高斯泼溅场景。<br>
-◆ 自动化场景探索与语义信息获取，大幅降低人工成本并保证飞行数据可行性。<br>
-◆ 集成动态可行的规划器生成无人机轨迹，形成可扩展的全自动工具链。<br>
-◆ 基于该工具链构建大规模、多样且照片级真实的空中VLN数据集。<br>
-◆ 在生成数据上微调pi_0模型，仿真与真实环境中均验证其在完全未见场景下导航能力的提升。</p></td></tr>
 <tr><td>2026.09.26</td><td><a href="https://arxiv.org/pdf/2609.32855">FINE: Future-Informed Navigation Encoding for Data-Efficient Vision-Language Navigation</a> · <a href="https://finevln.github.io/">代码</a><p>本文针对视觉语言导航策略在新环境中适配成本高、标准训练未充分利用轨迹中未来观测信息的问题，提出FINE框架，从已有示范中提取未来信息作为潜在监督。<br>
 ◆ 引入显式地标token，按指令指定的地标顺序训练其预测未来地标区域，同时覆盖语义2D图像块特征空间和视角相关的3D几何特征空间。<br>
 ◆ 引入隐式未来token，利用视频世界模型生成同场景的反事实未来，学习区分实际到达的地标状态与合理但未发生的未来。<br>
@@ -1610,10 +1614,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 ◆ 设计RL驱动的导航基础模型BAE，经监督学习与DAgger暴露于 rollout 状态后打破专家分布局限，支持下游RL探索。<br>
 ◆ GN-BAE将3DGS渲染的BEV表征作为紧凑记忆，激发视觉语言模型的潜在空间推理能力。<br>
 ◆ 在GN-Bench与VLN-CE上评估，GN0优于现有最先进VLN方法，形成数据、仿真与学习统一框架。</p></td></tr>
-<tr><td>2026.06.01</td><td><a href="https://arxiv.org/pdf/2606.01788">PlatonicNav: Unveiling Semantic Correspondence in Navigation with Platonic Topological Maps</a> · <a href="https://github.com/AIGeeksGroup/PlatonicNav">代码</a><p>本文将柏拉图表示假设扩展至具身导航领域，把纯视觉对象导航、跨模态对象导航和视觉语言导航统一为同一对象中心语义流形的三种接口，提出了免训练的PlatonicNav框架。该框架通过构建柏拉图拓扑图并融合几何与语义节点距离，在仿真基准和实体机器人上验证了其无需显式跨模态训练即可跨任务、跨模态与跨实体泛化的能力。<br>
-◆提出免训练框架PlatonicNav，构建柏拉图拓扑图，融合自监督视觉编码器中的几何与语义节点距离。<br>
-◆利用盲匹配机制实现语言目标对齐，无需任何配对的视觉-语言数据或显式跨模态监督。<br>
-◆验证了独立训练的视觉与语言编码器共享通用语义结构，揭示了纯视觉建图即可实现语言对齐的潜力。</p></td></tr>
 <tr><td>2026.06.01</td><td><a href="https://arxiv.org/pdf/2606.01565">Hierarchical Semantic-Augmented Navigation: Optimal Transport and Graph-Driven Reasoning for Vision-Language Navigation</a><p>本文针对连续环境视觉语言导航中长程任务场景理解有限、规划效率低和决策框架不稳健的问题，提出分层语义增强导航（HSAN）框架。<br>
 ◆ 构建动态分层语义场景图，利用视觉语言模型捕获从物体到区域到地带的多层级环境表示，实现精细空间推理。<br>
 ◆ 提出基于最优传输的拓扑规划器，以Kantorovich对偶为理论基础，在语义相关性与空间可达性之间取得平衡，并具备最优性理论保证。<br>
@@ -2883,13 +2883,17 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 64 篇</h2>
+<h2 id="m-2026-12">2026-12 · 68 篇</h2>
 
-[展开本月摘要 · 64 篇](./vln/摘要.md#m-2026-12)
+[展开本月摘要 · 68 篇](./vln/摘要.md#m-2026-12)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2609.33097">Query, Align, and Distill: Navigation-Aware Cross-Modal Interaction for Efficient Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.33097">摘要</a></td></tr>
+<tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2605.19600">FlyMirage: A Fully Automated Generation Pipeline for Diverse and Scalable UAV Flight Data via Generative World Model</a> · <a href="https://lij1500.github.io/flymirage_website/">代码</a> · <a href="./vln/摘要.md#p-2605.19600">摘要</a></td></tr>
+<tr><td>2026.12.26</td><td><a href="https://arxiv.org/pdf/2609.32292">Affordance-Conditioned Decision Making: Bridging the Semantic-Spatial Gap in Zero-Shot Cross-Floor Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.32292">摘要</a></td></tr>
+<tr><td>2026.12.25</td><td><a href="https://arxiv.org/pdf/2606.01788">PlatonicNav: Unveiling Semantic Correspondence in Navigation with Platonic Topological Maps</a> · <a href="https://github.com/AIGeeksGroup/PlatonicNav">代码</a> · <a href="./vln/摘要.md#p-2606.01788">摘要</a></td></tr>
 <tr><td>2026.12.24</td><td><a href="https://arxiv.org/pdf/2608.12860">HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments</a> · <a href="https://humanoid-vln.github.io/">代码</a> · <a href="./vln/摘要.md#p-2608.12860">摘要</a></td></tr>
 <tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38133">ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.38133">摘要</a></td></tr>
 <tr><td>2026.12.23</td><td><a href="https://arxiv.org/pdf/2612.38127">Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN</a> · <a href="./vln/摘要.md#p-2612.38127">摘要</a></td></tr>
@@ -3089,9 +3093,9 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [↑ 返回顶部](#top)
 
-<h2 id="m-2026-09">2026-09 · 44 篇</h2>
+<h2 id="m-2026-09">2026-09 · 41 篇</h2>
 
-[展开本月摘要 · 44 篇](./vln/摘要.md#m-2026-09)
+[展开本月摘要 · 41 篇](./vln/摘要.md#m-2026-09)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
@@ -3101,14 +3105,11 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 <tr><td>2026.09.29</td><td><a href="https://arxiv.org/pdf/2609.37591">Credit-Guided Policy Improvement for Test-time Adaptive Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.37591">摘要</a></td></tr>
 <tr><td>2026.09.29</td><td><a href="https://arxiv.org/pdf/2609.37353">Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.37353">摘要</a></td></tr>
 <tr><td>2026.09.29</td><td><a href="https://arxiv.org/pdf/2609.37187">InsightMap: Structured Spatial Modeling for Embodied Multimodal Reasoning</a> · <a href="./vln/摘要.md#p-2609.37187">摘要</a></td></tr>
-<tr><td>2026.09.29</td><td><a href="https://arxiv.org/pdf/2609.32292">Affordance-Conditioned Decision Making: Bridging the Semantic-Spatial Gap in Zero-Shot Cross-Floor Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.32292">摘要</a></td></tr>
 <tr><td>2026.09.28</td><td><a href="https://arxiv.org/pdf/2609.35570">EdgeVLN: Runtime-Aware Deployment Ready Quantized Vision Language Navigation Model</a> · <a href="./vln/摘要.md#p-2609.35570">摘要</a></td></tr>
 <tr><td>2026.09.28</td><td><a href="https://arxiv.org/pdf/2609.34969">NavJev: Efficient Vision-Language Navigation via Action-Centric Visual Compression and Discriminative Action-Semantic Memory</a> · <a href="https://kai-sheng-caesar.github.io/NavJev/">代码</a> · <a href="./vln/摘要.md#p-2609.34969">摘要</a></td></tr>
 <tr><td>2026.09.28</td><td><a href="https://arxiv.org/pdf/2609.34759">PanoVLN: Towards Effective Panoramic Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.34759">摘要</a></td></tr>
 <tr><td>2026.09.28</td><td><a href="https://arxiv.org/pdf/2609.34163">Reliability-Aware Sparse Route Memory for Round-Trip Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.34163">摘要</a></td></tr>
 <tr><td>2026.09.27</td><td><a href="https://arxiv.org/pdf/2609.33581">ForeFly: A Dual-Horizon World Action Model for Aerial Vision-Language Navigation</a> · <a href="https://github.com/kunhuiW/ForeFly">代码</a> · <a href="./vln/摘要.md#p-2609.33581">摘要</a></td></tr>
-<tr><td>2026.09.27</td><td><a href="https://arxiv.org/pdf/2609.33097">Query, Align, and Distill: Navigation-Aware Cross-Modal Interaction for Efficient Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.33097">摘要</a></td></tr>
-<tr><td>2026.09.27</td><td><a href="https://arxiv.org/pdf/2605.19600">FlyMirage: A Fully Automated Generation Pipeline for Diverse and Scalable UAV Flight Data via Generative World Model</a> · <a href="https://lij1500.github.io/flymirage_website/">代码</a> · <a href="./vln/摘要.md#p-2605.19600">摘要</a></td></tr>
 <tr><td>2026.09.26</td><td><a href="https://arxiv.org/pdf/2609.32855">FINE: Future-Informed Navigation Encoding for Data-Efficient Vision-Language Navigation</a> · <a href="https://finevln.github.io/">代码</a> · <a href="./vln/摘要.md#p-2609.32855">摘要</a></td></tr>
 <tr><td>2026.09.26</td><td><a href="https://arxiv.org/pdf/2608.09467">RefineFly: Failure-Aware Post-Training for Aerial Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2608.09467">摘要</a></td></tr>
 <tr><td>2026.09.25</td><td><a href="https://arxiv.org/pdf/2609.31507">SatNav: A Scalable Benchmark for Long-Horizon UAV Vision-Language Navigation from Satellite Imagery</a> · <a href="https://eku127.github.io/SatNav/">代码</a> · <a href="./vln/摘要.md#p-2609.31507">摘要</a></td></tr>
@@ -3224,9 +3225,9 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [↑ 返回顶部](#top)
 
-<h2 id="m-2026-06">2026-06 · 21 篇</h2>
+<h2 id="m-2026-06">2026-06 · 20 篇</h2>
 
-[展开本月摘要 · 21 篇](./vln/摘要.md#m-2026-06)
+[展开本月摘要 · 20 篇](./vln/摘要.md#m-2026-06)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
@@ -3249,7 +3250,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 <tr><td>2026.06.05</td><td><a href="https://arxiv.org/pdf/2606.07244">Beyond Waypoints: A Trajectory-Centric Waypointing Paradigm for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2606.07244">摘要</a></td></tr>
 <tr><td>2026.06.05</td><td><a href="https://arxiv.org/pdf/2606.06836">Think Like a Pilot: Fine-Grained Long-Horizon UAV Navigation</a> · <a href="./vln/摘要.md#p-2606.06836">摘要</a></td></tr>
 <tr><td>2026.06.02</td><td><a href="https://arxiv.org/pdf/2606.03682">GN0: Toward a Unified Paradigm for Generation, Evaluation, and Policy Learning in Visual-Language Navigation</a> · <a href="./vln/摘要.md#p-2606.03682">摘要</a></td></tr>
-<tr><td>2026.06.01</td><td><a href="https://arxiv.org/pdf/2606.01788">PlatonicNav: Unveiling Semantic Correspondence in Navigation with Platonic Topological Maps</a> · <a href="https://github.com/AIGeeksGroup/PlatonicNav">代码</a> · <a href="./vln/摘要.md#p-2606.01788">摘要</a></td></tr>
 <tr><td>2026.06.01</td><td><a href="https://arxiv.org/pdf/2606.01565">Hierarchical Semantic-Augmented Navigation: Optimal Transport and Graph-Driven Reasoning for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2606.01565">摘要</a></td></tr>
 <tr><td>2026.06.01</td><td><a href="https://arxiv.org/pdf/2605.30280">Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</a> · <a href="./vln/摘要.md#p-2605.30280">摘要</a></td></tr>
 </tbody>
