@@ -1,13 +1,30 @@
 # VLN
 
-[← 全部分组](../archive.md) · 共 **520** 篇
+[← 全部分组](../archive.md) · 共 **522** 篇
 
 <details>
-<summary><strong>展开本组摘要</strong> · 520 篇</summary>
+<summary><strong>展开本组摘要</strong> · 522 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2612.46016">Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation</a><p>针对空中视觉语言导航中行为克隆仅监督专家单步动作、未充分利用后续轨迹意图与场景几何的问题，论文提出Patch2Fly框架，通过稠密动作监督将视觉token与候选飞行动作对齐。<br>
+◆ 利用相机几何将前视与下视图像的每个图像块映射为固定长度三维位移加偏航旋转的“块动作”，建立视觉token与候选飞行动作的一一对应关系。<br>
+◆ 训练时由专家轨迹前瞻点构建进度图、由同步深度观测构建净空图，对视野内每个候选动作同时监督任务进度与碰撞风险。<br>
+◆ 推理时仅输入两路RGB视图与语言指令，单次前向并行预测两张地图与到达概率，再由控制器在视野和净空约束下做闭环决策。<br>
+◆ 在UAV-Need-Help的Seen、Unseen Object、Unseen Map划分上闭环导航成功率分别为77.79%、74.88%、59.29%，净空尺度校准后最后一组升至66.18%。<br>
+◆ 在仅用离线专家演示训练的模仿学习方法中取得最高成功率。</p></td></tr>
+<tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2605.26503">Uncertainty-Aware Gaussian Map for Vision-Language Navigation</a><p>本文针对视觉语言导航中智能体常忽略感知不确定性（如证据不足、空间线索歧义）的问题，提出显式建模几何、语义和外观三种感知不确定性并融入观测空间以支持决策的方法。<br>
+◆ 构建语义高斯地图（SGM），由全景观测初始化的可微3D高斯基元组成，编码环境几何结构与语义内容。<br>
+◆ 几何不确定性通过高斯位置与尺度的变分扰动估计，评估结构可靠性；语义不确定性通过扰动高斯语义属性捕捉歧义解释；外观不确定性用Fisher信息度量渲染观测对高斯级变化的敏感性。<br>
+◆ 将三种不确定性融入SGM，扩展为统一的3D价值地图，把不确定性作为可供性与约束支撑可靠导航。<br>
+◆ 在多个VLN基准上开展综合评估，验证了该智能体的有效性。</p></td></tr>
+<tr><td>2026.12.28</td><td><a href="https://arxiv.org/pdf/2612.45603">GATOR: What Makes Conversations Successful in Collaborative Navigation?</a><p>论文针对双人协作导航中双方互不知位置时如何通过语言建立共享心智模型的问题，开发了GATOR游戏并收集475局对话数据进行分析。<br>
+◆ 方法上构建了曼哈顿街景虚拟环境中的向导-游客双人文本沟通导航游戏，限时8分钟，并分两阶段收集154名参与者的475局数据。<br>
+◆ 第一阶段对聊天消息按类型标注，用逻辑回归和SHAP值分析对话特征与导航成功速度的关系，发现前90秒的对话特征即可优于朴素基线预测游戏结果。<br>
+◆ 分析表明更快成功的游戏与更多地标引用、更长消息以及游客积极确认向导指令相关，并结合定性分析提炼出成功对话的三大要素：描述性语言、行动前主动澄清、积极参与如及时回应。<br>
+◆ 第二阶段让玩家遵循这些策略后，成功率从第一阶段的66%提升至78%，验证了策略有效性。<br>
+◆ 研究结论可为与人协作导航的AI智能体设计及未来视觉语言导航数据收集提供指导。</p></td></tr>
 <tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2609.33097">Query, Align, and Distill: Navigation-Aware Cross-Modal Interaction for Efficient Vision-and-Language Navigation</a><p>本文针对大规模视觉语言导航模型参数多、部署成本高的问题，提出先构建高性能教师模型、再通过蒸馏训练紧凑学生模型的两阶段高效导航方法。<br>
 ◆ 教师模型引入少量可学习查询槽，通过可导航查询生成器从全景观测中显式提取全局与局部可导航证据，使导航证据选择明确且可压缩。<br>
 ◆ 教师模型借助指令-查询对齐器将证据token逐步与指令接地，用于策略预测，形成显式的查询瓶颈。<br>
@@ -1647,11 +1664,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 ◆ TODO List Memory机制：每步重写待完成子目标的结构化清单，将未完成项重新送入智能体最近注意力窗口，缓解长程导航中的目标遗忘。<br>
 ◆ Second Chance Backtrack机制：将机器人回滚至出错前状态，并基于失败子轨迹条件化下一步规划，把单次导航转变为自纠错过程。<br>
 ◆ 实验结果：零训练条件下在VLN-CE R2R达60.7% SR、RxR达51.3%、HM3D-v2达77.7%、HM3D-OVON达60.0%、MP3D-EQA达54.7%、OpenUAV达40.0%，匹配甚至超越消耗数百万样本与数千GPU小时的近期导航基础模型。</p></td></tr>
-<tr><td>2026.05.26</td><td><a href="https://arxiv.org/pdf/2605.26503">Uncertainty-Aware Gaussian Map for Vision-Language Navigation</a><p>本文针对视觉语言导航中智能体常忽略感知不确定性（如证据不足、空间线索歧义）的问题，提出显式建模几何、语义和外观三种感知不确定性并融入观测空间以支持决策的方法。<br>
-◆ 构建语义高斯地图（SGM），由全景观测初始化的可微3D高斯基元组成，编码环境几何结构与语义内容。<br>
-◆ 几何不确定性通过高斯位置与尺度的变分扰动估计，评估结构可靠性；语义不确定性通过扰动高斯语义属性捕捉歧义解释；外观不确定性用Fisher信息度量渲染观测对高斯级变化的敏感性。<br>
-◆ 将三种不确定性融入SGM，扩展为统一的3D价值地图，把不确定性作为可供性与约束支撑可靠导航。<br>
-◆ 在多个VLN基准上开展综合评估，验证了该智能体的有效性。</p></td></tr>
 <tr><td>2026.05.26</td><td><a href="https://arxiv.org/pdf/2605.26500">3D Gaussian Map with Open-Set Semantic Grouping for Vision-Language Navigation</a><p>本文针对视觉语言导航中现有场景表示忽视复杂三维几何与丰富语义、难以泛化到未见环境的问题，提出一种以可微三维高斯集合表示环境的三维高斯地图及相应导航策略。<br>
 ◆ 在线构建自我中心场景地图：从稀疏伪激光雷达点云初始化三维高斯，为场景理解提供几何先验。<br>
 ◆ 提出开放集语义分组操作，按物体实例或开放世界中的stuff类别对高斯进行分组，形成统一的三维高斯地图。<br>
@@ -2883,13 +2895,16 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 68 篇</h2>
+<h2 id="m-2026-12">2026-12 · 71 篇</h2>
 
-[展开本月摘要 · 68 篇](./vln/摘要.md#m-2026-12)
+[展开本月摘要 · 71 篇](./vln/摘要.md#m-2026-12)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2612.46016">Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.46016">摘要</a></td></tr>
+<tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2605.26503">Uncertainty-Aware Gaussian Map for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2605.26503">摘要</a></td></tr>
+<tr><td>2026.12.28</td><td><a href="https://arxiv.org/pdf/2612.45603">GATOR: What Makes Conversations Successful in Collaborative Navigation?</a> · <a href="./vln/摘要.md#p-2612.45603">摘要</a></td></tr>
 <tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2609.33097">Query, Align, and Distill: Navigation-Aware Cross-Modal Interaction for Efficient Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.33097">摘要</a></td></tr>
 <tr><td>2026.12.27</td><td><a href="https://arxiv.org/pdf/2605.19600">FlyMirage: A Fully Automated Generation Pipeline for Diverse and Scalable UAV Flight Data via Generative World Model</a> · <a href="https://lij1500.github.io/flymirage_website/">代码</a> · <a href="./vln/摘要.md#p-2605.19600">摘要</a></td></tr>
 <tr><td>2026.12.26</td><td><a href="https://arxiv.org/pdf/2609.32292">Affordance-Conditioned Decision Making: Bridging the Semantic-Spatial Gap in Zero-Shot Cross-Floor Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2609.32292">摘要</a></td></tr>
@@ -3257,9 +3272,9 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [↑ 返回顶部](#top)
 
-<h2 id="m-2026-05">2026-05 · 27 篇</h2>
+<h2 id="m-2026-05">2026-05 · 26 篇</h2>
 
-[展开本月摘要 · 27 篇](./vln/摘要.md#m-2026-05)
+[展开本月摘要 · 26 篇](./vln/摘要.md#m-2026-05)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
@@ -3268,7 +3283,6 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 <tr><td>2026.05.29</td><td><a href="https://arxiv.org/pdf/2602.02459">TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic Environments</a> · <a href="https://ucla-mobility.github.io/TIC-VLA/">代码</a> · <a href="./vln/摘要.md#p-2602.02459">摘要</a></td></tr>
 <tr><td>2026.05.27</td><td><a href="https://arxiv.org/pdf/2605.28237">POINav: Benchmarking and Enhancing Final-Meters Arrival in Real-World Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2605.28237">摘要</a></td></tr>
 <tr><td>2026.05.26</td><td><a href="https://arxiv.org/pdf/2605.27582">Uni-LaViRA: Language-Vision-Robot Actions Translation for Unified Embodied Navigation</a> · <a href="./vln/摘要.md#p-2605.27582">摘要</a></td></tr>
-<tr><td>2026.05.26</td><td><a href="https://arxiv.org/pdf/2605.26503">Uncertainty-Aware Gaussian Map for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2605.26503">摘要</a></td></tr>
 <tr><td>2026.05.26</td><td><a href="https://arxiv.org/pdf/2605.26500">3D Gaussian Map with Open-Set Semantic Grouping for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2605.26500">摘要</a></td></tr>
 <tr><td>2026.05.25</td><td><a href="https://arxiv.org/pdf/2606.00095">Bridging the 2D-3D Gap: A Hierarchical Semantic-Geometric Map for Vision Language Navigation</a> · <a href="https://github.com/Teacher-Tom/HSGM_public">代码</a> · <a href="./vln/摘要.md#p-2606.00095">摘要</a></td></tr>
 <tr><td>2026.05.25</td><td><a href="https://arxiv.org/pdf/2605.25646">G-DRAGON: Geospatial Reasoning and Dynamic Planning for Retrieval-Augmented Outdoor Navigation</a> · <a href="./vln/摘要.md#p-2605.25646">摘要</a></td></tr>
