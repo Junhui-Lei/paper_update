@@ -1,13 +1,25 @@
 # SLAM
 
-[← 全部分组](../archive.md) · 共 **245** 篇
+[← 全部分组](../archive.md) · 共 **247** 篇
 
 <details>
-<summary><strong>展开本组摘要</strong> · 245 篇</summary>
+<summary><strong>展开本组摘要</strong> · 247 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47951">VON-LIO: Uncertainty-Aware Viewpoint-Oriented Normals for Indoor LiDAR-Inertial Odometry Under Structural Occlusion</a><p>本文针对室内薄结构（如墙体、楼板）两侧面靠近且朝向相反导致的遮挡面误匹配与地图面合并问题，提出VON-LIO激光雷达惯性里程计框架。<br>
+◆ 提出视点导向法向量不确定性量化方法，分两步分别量化邻域拟合平面的倾斜不确定性和平面朝向视点一侧的侧向不确定性。<br>
+◆ 仅当法向量可靠时才用于拒绝遮挡面误匹配，避免噪声点和掠射视角下不可靠法向量造成错误剔除。<br>
+◆ 地图中分别保留薄结构两个面的法向量，并利用后续扫描持续细化，防止两面合并。<br>
+◆ 在两个公开基准数据集上，多数环境下精度优于基线方法。<br>
+◆ 在楼梯间场景中地图成功保持楼板两面分离，绝对轨迹误差比最佳基线低43%。</p></td></tr>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47511">When Two Wrongs Almost Make a Right: Systematic Errors in the KITTI Odometry Benchmark</a><p>本文针对KITTI里程计基准数据中存在的系统性误差问题，通过从点云和轨迹中识别并量化多项误差源，提出了相应的校正方法并验证了其效果。<br>
+◆ 发现LiDAR方位角存在约0.035度的系统性偏差，该偏差在KITTI-360数据中复现，并推导出方位角误差导致估计旋转的规律，预测值与七种里程计方法的实测结果吻合。<br>
+◆ 揭示GPS/INS与LiDAR之间的已发布旋转关系在偏航角上存在约0.3度误差，且真值将椭球坐标按球面投影导致东西向距离偏短0.19%、南北向偏长0.10%。<br>
+◆ 指出接收机缺乏RTK校正时真值出现跳变，且已发布扫描的运动补偿取整GPS/INS采样数引入额外噪声。<br>
+◆ 校正方位角可使七种方法的绝对位置误差降低30%，反向校正则增加60%；同时校正前三项误差后，四种方法的平移误差从0.44-0.57%降至0.34-0.50%。<br>
+◆ 这些误差部分相互掩盖，仅校正方位角反而使基准评分变差，作者公开了校正数据与工具。</p></td></tr>
 <tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2611.22385">DGV-DLIVO: Degeneracy-Guided Visual Fusion for Direct LiDAR-Inertial-Visual Odometry in Degenerate Tunnel Environments</a> · <a href="https://github.com/0RayZhang0/DGV-DLIVO">代码</a><p>本文针对水电站泄洪隧洞等长距离地下设施中重复几何结构导致LiDAR沿隧道轴向约束不足、弱纹理与光照变化加剧视觉退化的问题，提出DGV-DLIVO——一种退化引导的视觉融合直接LiDAR-惯性-视觉里程计方法。<br>
 ◆ 创新性地将LiDAR退化方向作为主动引导信号，而非将视觉视为通用互补传感器，用于确定有效视觉区域并建立LiDAR锚定的视觉关联。<br>
 ◆ 提出子空间选择性融合策略，仅将视觉约束引入缺失的运动子空间，同时自适应抑制同方向上不可靠的LiDAR信息并保留可靠几何约束。<br>
@@ -1369,14 +1381,26 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 21 篇</h2>
+<h2 id="m-2026-12">2026-12 · 23 篇</h2>
 
 <details>
-<summary><strong>展开本月摘要</strong> · 21 篇</summary>
+<summary><strong>展开本月摘要</strong> · 23 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47951">VON-LIO: Uncertainty-Aware Viewpoint-Oriented Normals for Indoor LiDAR-Inertial Odometry Under Structural Occlusion</a><p>本文针对室内薄结构（如墙体、楼板）两侧面靠近且朝向相反导致的遮挡面误匹配与地图面合并问题，提出VON-LIO激光雷达惯性里程计框架。<br>
+◆ 提出视点导向法向量不确定性量化方法，分两步分别量化邻域拟合平面的倾斜不确定性和平面朝向视点一侧的侧向不确定性。<br>
+◆ 仅当法向量可靠时才用于拒绝遮挡面误匹配，避免噪声点和掠射视角下不可靠法向量造成错误剔除。<br>
+◆ 地图中分别保留薄结构两个面的法向量，并利用后续扫描持续细化，防止两面合并。<br>
+◆ 在两个公开基准数据集上，多数环境下精度优于基线方法。<br>
+◆ 在楼梯间场景中地图成功保持楼板两面分离，绝对轨迹误差比最佳基线低43%。</p></td></tr>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47511">When Two Wrongs Almost Make a Right: Systematic Errors in the KITTI Odometry Benchmark</a><p>本文针对KITTI里程计基准数据中存在的系统性误差问题，通过从点云和轨迹中识别并量化多项误差源，提出了相应的校正方法并验证了其效果。<br>
+◆ 发现LiDAR方位角存在约0.035度的系统性偏差，该偏差在KITTI-360数据中复现，并推导出方位角误差导致估计旋转的规律，预测值与七种里程计方法的实测结果吻合。<br>
+◆ 揭示GPS/INS与LiDAR之间的已发布旋转关系在偏航角上存在约0.3度误差，且真值将椭球坐标按球面投影导致东西向距离偏短0.19%、南北向偏长0.10%。<br>
+◆ 指出接收机缺乏RTK校正时真值出现跳变，且已发布扫描的运动补偿取整GPS/INS采样数引入额外噪声。<br>
+◆ 校正方位角可使七种方法的绝对位置误差降低30%，反向校正则增加60%；同时校正前三项误差后，四种方法的平移误差从0.44-0.57%降至0.34-0.50%。<br>
+◆ 这些误差部分相互掩盖，仅校正方位角反而使基准评分变差，作者公开了校正数据与工具。</p></td></tr>
 <tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2611.22385">DGV-DLIVO: Degeneracy-Guided Visual Fusion for Direct LiDAR-Inertial-Visual Odometry in Degenerate Tunnel Environments</a> · <a href="https://github.com/0RayZhang0/DGV-DLIVO">代码</a><p>本文针对水电站泄洪隧洞等长距离地下设施中重复几何结构导致LiDAR沿隧道轴向约束不足、弱纹理与光照变化加剧视觉退化的问题，提出DGV-DLIVO——一种退化引导的视觉融合直接LiDAR-惯性-视觉里程计方法。<br>
 ◆ 创新性地将LiDAR退化方向作为主动引导信号，而非将视觉视为通用互补传感器，用于确定有效视觉区域并建立LiDAR锚定的视觉关联。<br>
 ◆ 提出子空间选择性融合策略，仅将视觉约束引入缺失的运动子空间，同时自适应抑制同方向上不可靠的LiDAR信息并保留可靠几何约束。<br>
@@ -1505,6 +1529,18 @@ MarsLab 的核心价值是为火星车自主导航算法提供可复现、可扩
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47951">VON-LIO: Uncertainty-Aware Viewpoint-Oriented Normals for Indoor LiDAR-Inertial Odometry Under Structural Occlusion</a><details><summary>摘要</summary>本文针对室内薄结构（如墙体、楼板）两侧面靠近且朝向相反导致的遮挡面误匹配与地图面合并问题，提出VON-LIO激光雷达惯性里程计框架。<br>
+◆ 提出视点导向法向量不确定性量化方法，分两步分别量化邻域拟合平面的倾斜不确定性和平面朝向视点一侧的侧向不确定性。<br>
+◆ 仅当法向量可靠时才用于拒绝遮挡面误匹配，避免噪声点和掠射视角下不可靠法向量造成错误剔除。<br>
+◆ 地图中分别保留薄结构两个面的法向量，并利用后续扫描持续细化，防止两面合并。<br>
+◆ 在两个公开基准数据集上，多数环境下精度优于基线方法。<br>
+◆ 在楼梯间场景中地图成功保持楼板两面分离，绝对轨迹误差比最佳基线低43%。</details></td></tr>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47511">When Two Wrongs Almost Make a Right: Systematic Errors in the KITTI Odometry Benchmark</a><details><summary>摘要</summary>本文针对KITTI里程计基准数据中存在的系统性误差问题，通过从点云和轨迹中识别并量化多项误差源，提出了相应的校正方法并验证了其效果。<br>
+◆ 发现LiDAR方位角存在约0.035度的系统性偏差，该偏差在KITTI-360数据中复现，并推导出方位角误差导致估计旋转的规律，预测值与七种里程计方法的实测结果吻合。<br>
+◆ 揭示GPS/INS与LiDAR之间的已发布旋转关系在偏航角上存在约0.3度误差，且真值将椭球坐标按球面投影导致东西向距离偏短0.19%、南北向偏长0.10%。<br>
+◆ 指出接收机缺乏RTK校正时真值出现跳变，且已发布扫描的运动补偿取整GPS/INS采样数引入额外噪声。<br>
+◆ 校正方位角可使七种方法的绝对位置误差降低30%，反向校正则增加60%；同时校正前三项误差后，四种方法的平移误差从0.44-0.57%降至0.34-0.50%。<br>
+◆ 这些误差部分相互掩盖，仅校正方位角反而使基准评分变差，作者公开了校正数据与工具。</details></td></tr>
 <tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2611.22385">DGV-DLIVO: Degeneracy-Guided Visual Fusion for Direct LiDAR-Inertial-Visual Odometry in Degenerate Tunnel Environments</a> · <a href="https://github.com/0RayZhang0/DGV-DLIVO">代码</a><details><summary>摘要</summary>本文针对水电站泄洪隧洞等长距离地下设施中重复几何结构导致LiDAR沿隧道轴向约束不足、弱纹理与光照变化加剧视觉退化的问题，提出DGV-DLIVO——一种退化引导的视觉融合直接LiDAR-惯性-视觉里程计方法。<br>
 ◆ 创新性地将LiDAR退化方向作为主动引导信号，而非将视觉视为通用互补传感器，用于确定有效视觉区域并建立LiDAR锚定的视觉关联。<br>
 ◆ 提出子空间选择性融合策略，仅将视觉约束引入缺失的运动子空间，同时自适应抑制同方向上不可靠的LiDAR信息并保留可靠几何约束。<br>

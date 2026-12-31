@@ -1,13 +1,25 @@
 # VLN
 
-[← 全部分组](../archive.md) · 共 **522** 篇
+[← 全部分组](../archive.md) · 共 **524** 篇
 
 <details>
-<summary><strong>展开本组摘要</strong> · 522 篇</summary>
+<summary><strong>展开本组摘要</strong> · 524 篇</summary>
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.49133">Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation</a><p>本文针对现有具身视觉语言导航方法依赖测试时在线推理智能体进行规划、验证与纠偏的问题，提出A2G框架，将智能体推理从在线决策转移到离线策略构建，把导航经验编译为可复用的可执行策略图。<br>
+◆ 通过离线多智能体协作，将导航经验编译成可复用的可执行策略图，部署时策略图保持固定。<br>
+◆ 沿策略图依赖关系追踪失败，联合修订技能接口、完成判据和恢复分支，迭代优化图结构，同时保持底层模型冻结。<br>
+◆ 执行路径可根据实时观测自适应调整，但无需任何在线规划智能体调用。<br>
+◆ 仅使用R2R-CE训练集的5%，在单目R2R-CE Val-Unseen上达到82.1%成功率，超越此前所有方法。<br>
+◆ 论文将公开全部代码、编译后的策略图及Unitree G1人形机器人完整真实部署代码。</p></td></tr>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47997">RG-VLN: Benchmarking Underspecified Request Grounding in Vision-Language Navigation</a><p>本文提出请求定位视觉语言导航（Request Grounding VLN）新任务并构建RG-VLN基准，以解决用户请求信息不完整时需联合进行目标定位、空间推理与路径规划的问题。<br>
+◆ 构建RG-VLN基准，覆盖MP3D与HM3D场景共6000余条轨迹，包含VLM生成与人工撰写的请求。<br>
+◆ 每条轨迹关联详细路径指令、保持路径的改写及导航信息逐步减少的欠指定请求，支持对导航规范程度的受控分析。<br>
+◆ 实验显示，用欠指定请求替代详细指令使代表性VLN方法成功率下降68.5%至74.3%，而保持路径的改写影响很小。<br>
+◆ 导航细节密度越低性能越差，表明导航规范减少是主要难点来源。<br>
+◆ 提出层次化框架HiNav，通过闭环、场景接地的文本引导连接请求推理与导航执行，可将现有VLN策略作为即插即用执行器，在所有划分上取得最高成功率，相对最强基线提升7.2%至21.2%。</p></td></tr>
 <tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2612.46016">Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation</a><p>针对空中视觉语言导航中行为克隆仅监督专家单步动作、未充分利用后续轨迹意图与场景几何的问题，论文提出Patch2Fly框架，通过稠密动作监督将视觉token与候选飞行动作对齐。<br>
 ◆ 利用相机几何将前视与下视图像的每个图像块映射为固定长度三维位移加偏航旋转的“块动作”，建立视觉token与候选飞行动作的一一对应关系。<br>
 ◆ 训练时由专家轨迹前瞻点构建进度图、由同步深度观测构建净空图，对视野内每个候选动作同时监督任务进度与碰撞风险。<br>
@@ -2895,13 +2907,15 @@ SimpleUAV在UAV-ON和AerialDojo-200K上分别达到41.61%和11.98%成功率，�
 
 [2026-12](#m-2026-12) · [2026-11](#m-2026-11) · [2026-10](#m-2026-10) · [2026-09](#m-2026-09) · [2026-08](#m-2026-08) · [2026-07](#m-2026-07) · [2026-06](#m-2026-06) · [2026-05](#m-2026-05) · [2026-04](#m-2026-04) · [2026-03](#m-2026-03) · [2026-02](#m-2026-02) · [2026-01](#m-2026-01) · [2025-12](#m-2025-12) · [2025-11](#m-2025-11) · [2025-10](#m-2025-10) · [2025-09](#m-2025-09) · [2025-08](#m-2025-08) · [2025-07](#m-2025-07) · [2025-06](#m-2025-06) · [2025-05](#m-2025-05) · [2025-04](#m-2025-04) · [2025-03](#m-2025-03) · [2025-02](#m-2025-02) · [2025-01](#m-2025-01)
 
-<h2 id="m-2026-12">2026-12 · 71 篇</h2>
+<h2 id="m-2026-12">2026-12 · 73 篇</h2>
 
-[展开本月摘要 · 71 篇](./vln/摘要.md#m-2026-12)
+[展开本月摘要 · 73 篇](./vln/摘要.md#m-2026-12)
 
 <table>
 <thead><tr><th>日期</th><th>论文</th></tr></thead>
 <tbody>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.49133">Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.49133">摘要</a></td></tr>
+<tr><td>2026.12.30</td><td><a href="https://arxiv.org/pdf/2612.47997">RG-VLN: Benchmarking Underspecified Request Grounding in Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.47997">摘要</a></td></tr>
 <tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2612.46016">Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2612.46016">摘要</a></td></tr>
 <tr><td>2026.12.29</td><td><a href="https://arxiv.org/pdf/2605.26503">Uncertainty-Aware Gaussian Map for Vision-Language Navigation</a> · <a href="./vln/摘要.md#p-2605.26503">摘要</a></td></tr>
 <tr><td>2026.12.28</td><td><a href="https://arxiv.org/pdf/2612.45603">GATOR: What Makes Conversations Successful in Collaborative Navigation?</a> · <a href="./vln/摘要.md#p-2612.45603">摘要</a></td></tr>
