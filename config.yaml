@@ -22,6 +22,64 @@ md_wechat_path: './docs/wechat.md'
 
 # keywords to search
 keywords:
+    # A. 空间智能：看懂空间
+    "三维重建":
+        query: >-
+            ((((all:"feed-forward 3D reconstruction" OR all:"feed-forward reconstruction"
+            OR all:"geometry foundation model" OR all:"geometry foundation models"
+            OR all:"geometric foundation model" OR all:"geometric foundation models"
+            OR all:VGGT OR all:DUSt3R OR all:MASt3R)
+            AND (ti:reconstruction OR ti:geometry OR ti:VGGT OR ti:3D OR ti:SLAM)
+            AND (all:streaming OR all:online OR all:"real-time" OR all:robot OR all:robotics OR all:embodied OR all:indoor)))
+            OR ((all:"online 3D reconstruction" OR all:"streaming 3D reconstruction" OR all:"online reconstruction"
+            OR all:"streaming reconstruction" OR all:"real-time 3D reconstruction" OR all:"dense SLAM"
+            OR all:"Gaussian splatting SLAM" OR all:"active reconstruction" OR all:"incremental reconstruction")
+            AND (all:indoor OR all:robot OR all:robotics OR all:embodied)))
+            ANDNOT (all:surgical OR all:endoscopy OR all:endoscopic OR all:medical OR all:avatar
+            OR all:"head avatars" OR all:"hand motion" OR all:underwater)
+    "3D Grounding 与度量空间":
+        query: >-
+            (all:"3D grounding" OR all:"3D visual grounding" OR all:"3D object grounding" OR all:"metric spatial"
+            OR all:"metric-scale" OR all:"egomotion" OR all:"ego-motion" OR all:"relative camera pose"
+            OR all:"3D bounding box" OR all:"embodied spatial intelligence"
+            OR (all:"camera pose" AND (all:navigation OR all:"spatial reasoning")))
+            AND (all:"vision-language model" OR all:"vision-language models" OR all:"vision-language navigation"
+            OR all:VLM OR all:VLMs OR all:MLLM OR all:MLLMs OR all:"multimodal large language models")
+            ANDNOT (all:medical OR all:CAD OR all:"PET/CT")
+    "空间记忆与语义地图":
+        query: >-
+            (all:"spatial memory" OR all:"scene memory" OR all:"semantic map" OR all:"semantic mapping"
+            OR all:"3D scene graph" OR all:"topological memory" OR (all:"episodic memory" AND all:navigation))
+            AND (all:robot OR all:robotic OR all:robots OR all:"embodied agent" OR all:"embodied agents"
+            OR all:"embodied navigation" OR all:"vision-language navigation" OR all:"vision-and-language navigation")
+    "空间推理":
+        query: >-
+            (ti:"spatial intelligence" OR ti:"spatial reasoning" OR ti:"spatial understanding"
+            OR ti:"spatial cognition" OR ti:"spatial relations")
+            AND (all:"vision-language" OR all:VLM OR all:VLMs OR all:MLLM OR all:MLLMs
+            OR all:"multimodal large language models")
+
+    # B. 机器人导航：走过去
+    "VLN":
+        query: >-
+            (all:"vision-language navigation" OR all:"vision-and-language navigation"
+            OR all:"language-guided navigation" OR all:"language-conditioned navigation"
+            OR all:"instruction-following navigation" OR all:"VLN-CE"
+            OR (all:VLN AND all:navigation))
+    "人形导航与感知行走":
+        query: >-
+            (all:humanoid OR all:bipedal)
+            AND (all:"humanoid navigation" OR all:"visual navigation" OR all:"vision-language navigation"
+            OR all:"vision-and-language navigation" OR all:"robot navigation" OR all:"perceptive locomotion"
+            OR all:"visual locomotion" OR all:"obstacle avoidance" OR all:"collision avoidance"
+            OR all:"footstep planning" OR all:"stair climbing")
+    "社交导航":
+        query: >-
+            (all:"social navigation" OR all:"social robot navigation" OR all:"socially aware navigation"
+            OR all:"socially-aware navigation" OR all:"socially compliant navigation"
+            OR all:"crowd navigation" OR all:"human-aware navigation")
+
+    # C. 定位基础：我在哪
     "SLAM":
         query: >-
             (all:"LiDAR-inertial odometry" OR all:"LiDAR-inertial SLAM"
@@ -50,18 +108,6 @@ keywords:
             OR ((all:barometer OR all:barometric OR all:"barometric altimeter" OR all:"pressure sensor")
             AND (all:odometry OR all:SLAM OR all:"inertial navigation" OR all:"indoor localization"
             OR all:"pedestrian dead reckoning" OR all:"robot localization"))
-    "VLN":
-        query: >-
-            (all:"vision-language navigation" OR all:"vision-and-language navigation"
-            OR all:"language-guided navigation" OR all:"language-conditioned navigation"
-            OR all:"instruction-following navigation" OR all:"VLN-CE"
-            OR (all:VLN AND all:navigation))
-    "空间智能":
-        query: >-
-            (all:"spatial intelligence" OR all:"3D spatial reasoning" OR all:"visual spatial reasoning"
-            OR ((all:"spatial reasoning" OR all:"spatial understanding" OR all:"spatial memory"
-            OR all:"3D visual grounding")
-            AND (all:embodied OR all:robotics OR all:"vision-language" OR all:VLM OR all:MLLM)))
 
 # GitHub organizations to monitor
 github_orgs:
