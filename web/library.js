@@ -24,6 +24,9 @@ const icons = {
   nav: '<path d="m3 10 18-7-7 18-3-8z"/>',
   atom: '<ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
   user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.3A5 5 0 0 1 22 19v1"/>',
+  pin: '<path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  map: '<path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/>',
   bookmark: '<path d="M6 3a1 1 0 0 0-1 1v17l7-4 7 4V4a1 1 0 0 0-1-1Z"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   star: '<path d="m12 2 3 6.5 7 1-5 5 .9 7-5.9-3.2-6 3.2 1-7-5-5 7-1z"/>',
@@ -33,12 +36,13 @@ function icon(name) {
   return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML = icon(i.dataset.icon));
-const { topics, active, labs, slugs } = JSON.parse($('data').textContent);
+const { topics, categories, labs, slugs } = JSON.parse($('data').textContent);
 const groupNames = Object.keys(topics);
-const current = active.filter(name => topics[name]);
+const current = categories.flatMap(([, names]) => names).filter(name => topics[name]);
 const archived = groupNames.filter(name => !current.includes(name));
 const labNames = Object.keys(labs);
-const groupIcons = { 'SLAM':'cube', '几何退化与可观测性':'target', '滤波一致性与过度自信':'wave', '气压辅助导航与高度估计':'gauge', 'VLN':'nav', '空间智能':'atom' };
+const groupIcons = { 'SLAM':'cube', '几何退化与可观测性':'target', '滤波一致性与过度自信':'wave', '气压辅助导航与高度估计':'gauge', 'VLN':'nav',
+  '三维重建':'layers', '3D Grounding 与度量空间':'pin', '空间记忆与语义地图':'map', '空间推理':'atom', '人形导航与感知行走':'user', '社交导航':'people' };
 const saved = new Set(JSON.parse(localStorage.getItem('daily.saved') || '[]'));
 const unique = new Map();
 for (const group of [...current, ...archived]) {
@@ -82,7 +86,7 @@ function renderSidebar() {
     return rows ? `<details class="group-section" open><summary>${title}${icon('down')}</summary>${rows}</details>` : '';
   }
   $('sidebar').innerHTML = drawer + groupLink('', page === 'saved' ? '全部收藏' : '全部论文', source.length, page === 'saved' ? 'bookmark' : 'grid')
-    + section('订阅分组', current) + section('历史分组', archived);
+    + categories.map(([title, names]) => section(title, names.filter(name => topics[name]))).join('') + section('历史分组', archived);
 }
 
 function setMenu(open) {

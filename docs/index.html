@@ -99,7 +99,7 @@ aside {
 .group-section { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .group-section summary {
   display: flex; align-items: center; justify-content: space-between; list-style: none;
-  padding: 6px 12px 9px; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer;
+  padding: 6px 12px 9px; color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
 }
 summary::-webkit-details-marker { display: none; }
 summary .icon { width: 15px; height: 15px; }
@@ -348,18 +348,33 @@ article:not(.expanded) .abstract p+p { display: none; }
   <div id="shade" hidden></div>
   <button id="up" class="square" title="返回顶部" aria-label="返回顶部" hidden><i data-icon="up"></i></button>
   <script type="application/json" id="data">{
- "active": [
-  "三维重建",
-  "3D Grounding 与度量空间",
-  "空间记忆与语义地图",
-  "空间推理",
-  "VLN",
-  "人形导航与感知行走",
-  "社交导航",
-  "SLAM",
-  "几何退化与可观测性",
-  "滤波一致性与过度自信",
-  "气压辅助导航与高度估计"
+ "categories": [
+  [
+   "空间智能",
+   [
+    "三维重建",
+    "3D Grounding 与度量空间",
+    "空间记忆与语义地图",
+    "空间推理"
+   ]
+  ],
+  [
+   "机器人导航",
+   [
+    "VLN",
+    "人形导航与感知行走",
+    "社交导航"
+   ]
+  ],
+  [
+   "定位基础",
+   [
+    "SLAM",
+    "几何退化与可观测性",
+    "滤波一致性与过度自信",
+    "气压辅助导航与高度估计"
+   ]
+  ]
  ],
  "slugs": {
   "SLAM": "slam",
@@ -367,7 +382,7 @@ article:not(.expanded) .abstract p+p { display: none; }
   "滤波一致性与过度自信": "滤波一致性与过度自信",
   "气压辅助导航与高度估计": "气压辅助导航与高度估计",
   "VLN": "vln",
-  "空间智能": "空间智能",
+  "空间智能 · 旧检索": "空间智能-旧检索",
   "SLAM · 旧检索": "slam-旧检索",
   "几何退化与可观测性 · 旧检索": "几何退化与可观测性-旧检索",
   "气压辅助导航与高度估计 · 旧检索": "气压辅助导航与高度估计-旧检索",
@@ -13836,7 +13851,7 @@ article:not(.expanded) .abstract p+p { display: none; }
     "summary": "本文针对连续环境视觉语言导航中人类指令可能含错但现有基准均假设指令精确的问题，首次构建含多种指令错误的基准数据集，并形式化定义指令错误检测与定位任务，提出基于跨模态Transformer的检测定位方法。\n◆ 构建了考虑人类潜在失误成因、涵盖多种指令错误类型的新基准数据集，弥补现有VLN-CE基准不涉及错误指令的空白。\n◆ 形式化定义了指令错误检测与定位任务，并在该基准上建立了评估协议。\n◆ 提出基于跨模态Transformer架构的有效方法，在错误检测与定位上优于基线。\n◆ 实验显示现有最先进VLN-CE方法在该基准上成功率最多下降25%，暴露其对错误指令的脆弱性。\n◆ 所提方法还在R2R-CE和RxR-CE验证集中发现错误，证明其可推广用于其他任务。"
    }
   ],
-  "空间智能": [
+  "空间智能 · 旧检索": [
    {
     "id": "2612.44838",
     "date": "2026-12-29",
@@ -64960,6 +64975,9 @@ const icons = {
   nav: '<path d="m3 10 18-7-7 18-3-8z"/>',
   atom: '<ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
   user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.3A5 5 0 0 1 22 19v1"/>',
+  pin: '<path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  map: '<path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/>',
   bookmark: '<path d="M6 3a1 1 0 0 0-1 1v17l7-4 7 4V4a1 1 0 0 0-1-1Z"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   star: '<path d="m12 2 3 6.5 7 1-5 5 .9 7-5.9-3.2-6 3.2 1-7-5-5 7-1z"/>',
@@ -64969,12 +64987,13 @@ function icon(name) {
   return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML = icon(i.dataset.icon));
-const { topics, active, labs, slugs } = JSON.parse($('data').textContent);
+const { topics, categories, labs, slugs } = JSON.parse($('data').textContent);
 const groupNames = Object.keys(topics);
-const current = active.filter(name => topics[name]);
+const current = categories.flatMap(([, names]) => names).filter(name => topics[name]);
 const archived = groupNames.filter(name => !current.includes(name));
 const labNames = Object.keys(labs);
-const groupIcons = { 'SLAM':'cube', '几何退化与可观测性':'target', '滤波一致性与过度自信':'wave', '气压辅助导航与高度估计':'gauge', 'VLN':'nav', '空间智能':'atom' };
+const groupIcons = { 'SLAM':'cube', '几何退化与可观测性':'target', '滤波一致性与过度自信':'wave', '气压辅助导航与高度估计':'gauge', 'VLN':'nav',
+  '三维重建':'layers', '3D Grounding 与度量空间':'pin', '空间记忆与语义地图':'map', '空间推理':'atom', '人形导航与感知行走':'user', '社交导航':'people' };
 const saved = new Set(JSON.parse(localStorage.getItem('daily.saved') || '[]'));
 const unique = new Map();
 for (const group of [...current, ...archived]) {
@@ -65018,7 +65037,7 @@ function renderSidebar() {
     return rows ? `<details class="group-section" open><summary>${title}${icon('down')}</summary>${rows}</details>` : '';
   }
   $('sidebar').innerHTML = drawer + groupLink('', page === 'saved' ? '全部收藏' : '全部论文', source.length, page === 'saved' ? 'bookmark' : 'grid')
-    + section('订阅分组', current) + section('历史分组', archived);
+    + categories.map(([title, names]) => section(title, names.filter(name => topics[name]))).join('') + section('历史分组', archived);
 }
 
 function setMenu(open) {

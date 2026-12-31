@@ -540,7 +540,15 @@ def write_summary_page(folder, name, months, filename):
     return path.relative_to(folder)
 
 
-def json_to_md(filename, md_filename,
+def topic_categories(keywords):
+    """按配置顺序返回 {类别: [分组]}。"""
+    categories = {}
+    for name, settings in keywords.items():
+        categories.setdefault(settings.get('category', '其他'), []).append(name)
+    return categories
+
+
+def json_to_md(filename, md_filename, categories,
                task='',
                to_web=False,
                use_title=True,
@@ -550,11 +558,15 @@ def json_to_md(filename, md_filename,
                archive=None):
     """首页展示近期论文，每个分组链接到未裁剪的完整列表。"""
     today = datetime.date.today().strftime('%Y.%m.%d')
-    topics = {}
-    for name, papers in read_topics(filename).items():
-        recent = [p for p in papers if is_date_above_min(p['date'])]
-        if recent:
-            topics[name] = recent
+    stored = read_topics(filename)
+    topics, first_in_category = {}, {}
+    for category, names in categories.items():
+        for name in names:
+            recent = [p for p in stored.get(name, []) if is_date_above_min(p['date'])]
+            if recent:
+                if category not in first_in_category.values():
+                    first_in_category[name] = category
+                topics[name] = recent
     if archive is None:
         archive = read_topics(Path(filename).with_name('archive.json'))
     docs = '.' if to_web or Path(md_filename).parent == Path(filename).parent else './docs'
@@ -563,12 +575,13 @@ def json_to_md(filename, md_filename,
         f.write(f'更新于 {today} · [全部分组]({docs}/archive.md) · '
                 f'[离线网页版]({docs}/index.html) · [使用说明]({docs}/README.md#浏览论文)\n\n')
         if use_tc:
-            f.write('| 论文分组 | 本页速览 | 完整收录 |\n| --- | ---: | ---: |\n')
+            f.write('| 类别 | 论文分组 | 本页速览 | 完整收录 |\n| --- | --- | ---: | ---: |\n')
             for topic, papers in topics.items():
                 slug = topic_slug(topic)
                 count = len(archive.get(topic, []))
                 full = f'[查看全部 {count} 篇]({docs}/topics/{slug}.md)' if count else '—'
-                f.write(f'| {topic} | [{len(papers)} 篇](#{slug}) | {full} |\n')
+                category = f' **{first_in_category[topic]}**' if topic in first_in_category else ''
+                f.write(f'|{category} | {topic} | [{len(papers)} 篇](#{slug}) | {full} |\n')
             f.write('\n')
 
         if topics:
@@ -581,6 +594,8 @@ def json_to_md(filename, md_filename,
 
         for topic, papers in topics.items():
             slug = topic_slug(topic)
+            if topic in first_in_category:
+                f.write(f'<h1>{html.escape(first_in_category[topic])}</h1>\n\n')
             f.write(f'<h2 id="{slug}">{html.escape(topic)}</h2>\n\n')
             if topic in archive:
                 f.write(f'[查看全部 {len(archive[topic])} 篇 →]({docs}/topics/{slug}.md)\n\n')
@@ -593,20 +608,22 @@ def json_to_md(filename, md_filename,
     logging.info(f"{task} 已完成，保存到 {md_filename}")
 
 
-def archive_to_md(archive_json_path, archive_md_path, active_topics=None):
+def archive_to_md(archive_json_path, archive_md_path, categories):
     """每组一个独立文件，保留历史分组和按月导航。"""
     topics = read_topics(archive_json_path)
     if not topics:
         return {}
     folder = Path(archive_md_path).parent / 'topics'
     folder.mkdir(exist_ok=True)
-    active = [name for name in active_topics or [] if name in topics]
-    other = [name for name in topics if name not in active]
+    sections = [(f'当前订阅 · {category}', [name for name in names if name in topics])
+                for category, names in categories.items()]
+    active = {name for _, names in sections for name in names}
+    sections.append(('历史分组', [name for name in topics if name not in active]))
     with open(archive_md_path, 'w', encoding='utf-8') as f:
         f.write('# 论文归档\n\n')
         f.write(f'[← 近期论文](./index.md) · 共 {len(topics)} 个分组\n\n')
         f.write(f'当前订阅按 arXiv 最后更新时间收录，起始日为 {MIN_DATE}。同一篇论文可以属于多个分组。\n')
-        for heading, names in [('当前订阅', active), ('历史分组', other)]:
+        for heading, names in sections:
             if not names:
                 continue
             f.write('\n')
@@ -649,7 +666,7 @@ def archive_to_md(archive_json_path, archive_md_path, active_topics=None):
     return topics
 
 
-def build_library(topics, active_topics, repos_path, output):
+def build_library(topics, categories, repos_path, output):
     """将网页和数据打包为可直接离线打开的单个 HTML 文件。"""
     web = Path(__file__).parent / 'web'
     template = (web / 'index.html').read_text(encoding='utf-8')
@@ -657,7 +674,7 @@ def build_library(topics, active_topics, repos_path, output):
     if repos_path and Path(repos_path).exists():
         repos = json.loads(Path(repos_path).read_text(encoding='utf-8'))
     data = {
-        'active': list(active_topics),
+        'categories': list(categories.items()),
         'slugs': {name: topic_slug(name) for name in topics},
         'topics': topics,
         'labs': repos,
@@ -860,22 +877,22 @@ def demo(**config):
 
 def render_pages(config):
     """从同一份本地归档生成目录、分组页面和离线论文库。"""
-    active = config['keywords']
+    categories = topic_categories(config['keywords'])
     docs = Path(config.get('md_gitpage_path', 'docs/index.md')).parent
-    topics = archive_to_md(docs / 'archive.json', docs / 'archive.md', active)
+    topics = archive_to_md(docs / 'archive.json', docs / 'archive.md', categories)
     repos = config.get('github_repos_json_path', docs / 'github-repos.json') if config.get('github_orgs') else None
 
     for target in ('readme', 'gitpage', 'wechat'):
         if not config[f'publish_{target}']:
             continue
         md_file = config[f'md_{target}_path']
-        json_to_md(config[f'json_{target}_path'], md_file, task='更新论文列表',
+        json_to_md(config[f'json_{target}_path'], md_file, categories, task='更新论文列表',
                    to_web=target == 'gitpage', use_b2t=target != 'gitpage', archive=topics)
         if repos and target != 'wechat':
             append_github_repos_to_md(md_file, repos)
 
     if config['publish_gitpage'] and topics:
-        build_library(topics, active, repos, Path(config['md_gitpage_path']).with_suffix('.html'))
+        build_library(topics, categories, repos, Path(config['md_gitpage_path']).with_suffix('.html'))
 
 
 def is_date_above_min(date_str: str) -> bool:

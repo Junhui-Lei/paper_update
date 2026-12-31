@@ -93,7 +93,7 @@ aside {
 .group-section { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .group-section summary {
   display: flex; align-items: center; justify-content: space-between; list-style: none;
-  padding: 6px 12px 9px; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer;
+  padding: 6px 12px 9px; color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
 }
 summary::-webkit-details-marker { display: none; }
 summary .icon { width: 15px; height: 15px; }

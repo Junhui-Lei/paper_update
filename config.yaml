@@ -28,6 +28,7 @@ md_wechat_path: './docs/wechat.md'
 keywords:
     # A. 空间智能：看懂空间
     "三维重建":
+        category: "空间智能"
         query: >-
             ((((all:"feed-forward 3D reconstruction" OR all:"feed-forward reconstruction"
             OR all:"geometry foundation model" OR all:"geometry foundation models"
@@ -42,6 +43,7 @@ keywords:
             ANDNOT (all:surgical OR all:endoscopy OR all:endoscopic OR all:medical OR all:avatar
             OR all:"head avatars" OR all:"hand motion" OR all:underwater)
     "3D Grounding 与度量空间":
+        category: "空间智能"
         query: >-
             (all:"3D grounding" OR all:"3D visual grounding" OR all:"3D object grounding" OR all:"metric spatial"
             OR all:"metric-scale" OR all:"egomotion" OR all:"ego-motion" OR all:"relative camera pose"
@@ -51,12 +53,14 @@ keywords:
             OR all:VLM OR all:VLMs OR all:MLLM OR all:MLLMs OR all:"multimodal large language models")
             ANDNOT (all:medical OR all:CAD OR all:"PET/CT")
     "空间记忆与语义地图":
+        category: "空间智能"
         query: >-
             (all:"spatial memory" OR all:"scene memory" OR all:"semantic map" OR all:"semantic mapping"
             OR all:"3D scene graph" OR all:"topological memory" OR (all:"episodic memory" AND all:navigation))
             AND (all:robot OR all:robotic OR all:robots OR all:"embodied agent" OR all:"embodied agents"
             OR all:"embodied navigation" OR all:"vision-language navigation" OR all:"vision-and-language navigation")
     "空间推理":
+        category: "空间智能"
         query: >-
             (ti:"spatial intelligence" OR ti:"spatial reasoning" OR ti:"spatial understanding"
             OR ti:"spatial cognition" OR ti:"spatial relations")
@@ -65,12 +69,14 @@ keywords:
 
     # B. 机器人导航：走过去
     "VLN":
+        category: "机器人导航"
         query: >-
             (all:"vision-language navigation" OR all:"vision-and-language navigation"
             OR all:"language-guided navigation" OR all:"language-conditioned navigation"
             OR all:"instruction-following navigation" OR all:"VLN-CE"
             OR (all:VLN AND all:navigation))
     "人形导航与感知行走":
+        category: "机器人导航"
         query: >-
             (all:humanoid OR all:bipedal)
             AND (all:"humanoid navigation" OR all:"visual navigation" OR all:"vision-language navigation"
@@ -78,6 +84,7 @@ keywords:
             OR all:"visual locomotion" OR all:"obstacle avoidance" OR all:"collision avoidance"
             OR all:"footstep planning" OR all:"stair climbing")
     "社交导航":
+        category: "机器人导航"
         query: >-
             (all:"social navigation" OR all:"social robot navigation" OR all:"socially aware navigation"
             OR all:"socially-aware navigation" OR all:"socially compliant navigation"
@@ -85,6 +92,7 @@ keywords:
 
     # C. 定位基础：我在哪
     "SLAM":
+        category: "定位基础"
         query: >-
             (all:"LiDAR-inertial odometry" OR all:"LiDAR-inertial SLAM"
             OR all:"LiDAR-visual-inertial odometry" OR all:"LiDAR-visual-inertial SLAM"
@@ -92,12 +100,14 @@ keywords:
             OR (all:LiDAR AND ((all:inertial OR all:IMU) AND (all:odometry OR all:SLAM)
             OR all:LIO OR all:LIVO)))
     "几何退化与可观测性":
+        category: "定位基础"
         query: >-
             (all:degeneracy OR all:degenerate OR all:observability
             OR all:"weakly observable" OR all:"unobservable direction"
             OR all:localizability OR all:"ill-conditioned")
             AND (all:LiDAR OR all:"scan matching" OR all:"point cloud registration")
     "滤波一致性与过度自信":
+        category: "定位基础"
         query: >-
             (all:"estimator consistency" OR all:"filter consistency" OR all:"filter inconsistency"
             OR all:"estimation inconsistency" OR all:overconfidence OR all:overconfident
@@ -106,6 +116,7 @@ keywords:
             AND (all:odometry OR all:SLAM OR all:"visual-inertial"
             OR all:"LiDAR-inertial" OR all:"inertial navigation")
     "气压辅助导航与高度估计":
+        category: "定位基础"
         query: >-
             ((all:"vertical drift" OR all:"height drift" OR all:"altitude drift")
             AND (all:odometry OR all:SLAM OR all:"inertial navigation"))
