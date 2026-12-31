@@ -26,6 +26,9 @@ DEEPSEEK_MODEL = "deepseek-flash"
 # 存档和增量查询统一使用 arXiv 的最后更新时间（UTC）。
 MIN_DATE = datetime.date(2025, 1, 1)
 
+# 连续这么多篇新论文都无法生成摘要时，视为摘要服务故障，本次不再请求。
+MAX_CONSECUTIVE_FAILURES = 5
+
 def load_config(config_file: str) -> dict:
     '''
     config_file: 配置文件路径
@@ -265,21 +268,45 @@ def paper_cache(archive):
 
 
 def update_subscriptions(config):
+    """逐组收录并保存。达到摘要数量或运行时间上限后停止，下次从断点继续。"""
+    deadline = time.monotonic() + config.get('max_runtime_minutes', float('inf')) * 60
+    remaining = config.get('max_summaries_per_run', float('inf'))
+    failures = 0
     docs = Path(config['md_gitpage_path']).parent
     path = docs / 'archive.json'
     archive = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     summaries, codes = paper_cache(archive)
+    # 摘要生成失败的论文及其日期，下次从最早的一篇起重新获取。
+    pending_path = docs / 'pending.json'
+    pending = json.loads(pending_path.read_text(encoding='utf-8')) if pending_path.exists() else {}
     client = arxiv.Client(page_size=100, delay_seconds=4, num_retries=3)
-    for name, query in config['kv'].items():
+
+    def latest(name):
+        return max((get_paper_date(row) for row in archive.get(name, {}).values()), default=MIN_DATE)
+
+    # 先更新已跟上进度的分组，避免回填新分组时耽误每日论文。
+    for name in sorted(config['kv'], key=latest, reverse=True):
+        if time.monotonic() >= deadline:
+            logging.warning('已到运行时限，其余分组下次继续')
+            break
+        query = config['kv'][name]
         entries = archive.setdefault(name, {})
-        since = max((get_paper_date(row) for row in entries.values()), default=MIN_DATE)
+        since = latest(name)
+        since = min([since, *map(datetime.date.fromisoformat, pending.get(name, {}).values())])
         try:
             results = list(fetch_arxiv_results(client, query, max(MIN_DATE, since)))
         except (arxiv.ArxivError, requests.RequestException) as exc:
             logging.error('%s 获取失败: %s', name, exc)
             continue
-        # 从旧到新写入。若摘要服务中断，下次从最后成功收录的日期继续。
-        for result in reversed(results):
+        fetched = {result.get_short_id().split('v')[0] for result in results}
+        # 已不在检索结果中的论文无需再补。
+        waiting = {key: day for key, day in pending.get(name, {}).items() if key in fetched}
+        # 从旧到新写入，下次从最后成功收录的日期继续。上次失败的论文放到最后重试。
+        retries = set(waiting)
+        queue = sorted(reversed(results), key=lambda r: r.get_short_id().split('v')[0] in retries)
+        for result in queue:
+            if time.monotonic() >= deadline:
+                break
             identifier = result.get_short_id()
             key = identifier.split('v')[0]
             date = result.updated.date()
@@ -287,17 +314,29 @@ def update_subscriptions(config):
                 continue
             abstract = ' '.join(result.summary.split())
             if key not in summaries:
+                if remaining <= 0 or failures >= MAX_CONSECUTIVE_FAILURES:
+                    logging.warning('%s 停在 %s：%s，下次继续', name, date,
+                                    '已达本次摘要数量上限' if remaining <= 0 else '摘要服务连续失败')
+                    break
+                remaining -= 1
                 summary = get_paper_summary(result.title, abstract)
                 if not has_chinese_summary(summary) or not is_summary_complete(summary):
-                    logging.error('%s 未取得 %s 的完整中文摘要，下次继续', name, key)
-                    break
+                    logging.error('%s 未取得 %s 的完整中文摘要，先跳过，下次重试', name, key)
+                    waiting[key] = str(date)
+                    if key not in retries:
+                        failures += 1
+                    continue
+                failures = 0
                 summaries[key] = summary
             if key not in codes:
                 codes[key] = code_from_abstract(abstract) or get_official_code_link(identifier)
             entries[key] = paper_entry(key, date, result.title, get_authors(result.authors, True),
                                        summaries[key], codes[key])
+            waiting.pop(key, None)
         logging.info('%s 累计 %d 篇', name, len(entries))
-    save_paper_lists(config, archive)
+        pending[name] = waiting
+        write_json(pending_path, {group: papers for group, papers in pending.items() if papers})
+        save_paper_lists(config, archive)
 
 
 def update_paper_links(filename):
@@ -377,6 +416,13 @@ def update_paper_links(filename):
     with open(filename, "w") as f:
         json.dump(updated_data, f, indent=2)
 
+def write_json(path, data):
+    """先写临时文件再替换，运行中途被终止也不会留下损坏的存档。"""
+    temporary = path.with_name(path.name + '.tmp')
+    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
+    temporary.replace(path)
+
+
 def save_paper_lists(config, archive):
     """完整归档覆盖全部分组，首页只截取当前订阅的前 N 篇。"""
     docs = Path(config['md_gitpage_path']).parent
@@ -385,7 +431,7 @@ def save_paper_lists(config, archive):
         name: dict(list(ordered[name].items())[:config['max_results']])
         for name in config['keywords'] if ordered.get(name)
     }
-    (docs / 'archive.json').write_text(json.dumps(ordered, indent=2, ensure_ascii=False), encoding='utf-8')
+    write_json(docs / 'archive.json', ordered)
     for target in ('readme', 'gitpage', 'wechat'):
         if config[f'publish_{target}']:
             Path(config[f'json_{target}_path']).write_text(json.dumps(recent, indent=2), encoding='utf-8')

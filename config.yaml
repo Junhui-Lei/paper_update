@@ -7,6 +7,10 @@ show_links: True
 show_badge: True
 max_results: 15
 
+# 单次运行上限，用于控制 DeepSeek 费用和运行时长，未完成的部分下次继续
+max_summaries_per_run: 200
+max_runtime_minutes: 240
+
 publish_readme: True
 publish_gitpage: True
 publish_wechat: False

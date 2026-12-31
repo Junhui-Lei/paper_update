@@ -23,11 +23,13 @@ jobs:
           pip install arxiv PyYAML requests feedparser
 
       - name: Run daily_arxiv.py
+        timeout-minutes: 300
         env:
           DEEPSEEK_API_KEY: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
         run: python daily_arxiv.py
         
       - name: Commit changes
+        if: always()  # 运行中途出错时，也提交已保存的分组
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'Daily arXiv update'
