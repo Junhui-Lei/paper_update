@@ -229,6 +229,23 @@ def fetch_arxiv_results(client, query, since):
         yield result
 
 
+def is_on_topic(title, abstract, settings):
+    """arXiv 按词根匹配，顺带提到也算命中，这里用原文确认论文确实属于该分组。
+
+    match 须出现在标题或摘要首句，或在摘要中至少出现 mentions 次（默认 2）。
+    require 是另需满足的背景条件，出现一次即可。
+    """
+    pattern, context = settings.get('match'), settings.get('require')
+    if not pattern:
+        return True
+    if context and not re.search(context, f'{title} {abstract}', re.I):
+        return False
+    opening = re.split(r'(?<=[.!?])\s', abstract, maxsplit=1)[0]
+    if re.search(pattern, title, re.I) or re.search(pattern, opening, re.I):
+        return True
+    return sum(1 for _ in re.finditer(pattern, abstract, re.I)) >= settings.get('mentions', 2)
+
+
 def code_from_abstract(abstract):
     match = re.search(
         r'(?<![.\w])(?:https?://)?(?:github\.com|[a-zA-Z0-9-]+\.github\.io)/[^\s)\]}>]*',
@@ -298,6 +315,8 @@ def update_subscriptions(config):
         except (arxiv.ArxivError, requests.RequestException) as exc:
             logging.error('%s 获取失败: %s', name, exc)
             continue
+        results = [r for r in results
+                   if is_on_topic(r.title, ' '.join(r.summary.split()), config['keywords'][name])]
         fetched = {result.get_short_id().split('v')[0] for result in results}
         # 已不在检索结果中的论文无需再补。
         waiting = {key: day for key, day in pending.get(name, {}).items() if key in fetched}

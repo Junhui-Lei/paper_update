@@ -25,10 +25,13 @@ md_gitpage_path: './docs/index.md'
 md_wechat_path: './docs/wechat.md'
 
 # keywords to search
+# query 是 arXiv 检索式，负责尽量找全。arXiv 会按词根匹配（如 observability 会命中 observe），
+# 所以再用 match 和 require（正则，不分大小写）核对英文标题和摘要，规则见 is_on_topic。
 keywords:
     # A. 空间智能：看懂空间
     "三维重建":
         category: "空间智能"
+        match: 'reconstruct|VGGT|DUSt3R|MASt3R|\bSLAM\b|TSDF|3D geometry|(gaussian|photorealistic) (splatting )?mapping|geometr(y|ic) (foundation|transformer)'
         query: >-
             ((((all:"feed-forward 3D reconstruction" OR all:"feed-forward reconstruction"
             OR all:"geometry foundation model" OR all:"geometry foundation models"
@@ -44,6 +47,8 @@ keywords:
             OR all:"head avatars" OR all:"hand motion" OR all:underwater)
     "3D Grounding 与度量空间":
         category: "空间智能"
+        match: '3D[- ]?(\w+ )?ground|(object|spatial) grounding|to 3D masks|3D (\w+ )?(locali[sz]ation|bounding box|detection)|metric[- ](scale|spatial|depth|3D|distance|space|cognitive)|metric (reasoning|measurement|coordinates)|quantitative (spatial|kinematic)|ego-?motion|motion-geometry|camera-object|pose-aware|(relative|camera) pose|camera (motion|movement)|(metric|distance|depth) estimation|embodied spatial intelligence'
+        require: 'language model|VLM|LLM|vision[- ](and[- ])?language|GPT|multimodal'
         query: >-
             (all:"3D grounding" OR all:"3D visual grounding" OR all:"3D object grounding" OR all:"metric spatial"
             OR all:"metric-scale" OR all:"egomotion" OR all:"ego-motion" OR all:"relative camera pose"
@@ -54,6 +59,8 @@ keywords:
             ANDNOT (all:medical OR all:CAD OR all:"PET/CT")
     "空间记忆与语义地图":
         category: "空间智能"
+        match: 'memor(y|ies)|semantic[- ](\w+[- ])?map|language map|scene[- ]graph|cognitive map|topological map|open-vocabulary (3D )?map'
+        require: 'robot|embodied|navigat|agent'
         query: >-
             (all:"spatial memory" OR all:"scene memory" OR all:"semantic map" OR all:"semantic mapping"
             OR all:"3D scene graph" OR all:"topological memory" OR (all:"episodic memory" AND all:navigation))
@@ -61,6 +68,8 @@ keywords:
             OR all:"embodied navigation" OR all:"vision-language navigation" OR all:"vision-and-language navigation")
     "空间推理":
         category: "空间智能"
+        match: 'spatial(ly)?[- ](intelligen|reason|understand|cogniti|relation)'
+        require: 'language|VLM|LLM|multimodal'
         query: >-
             (ti:"spatial intelligence" OR ti:"spatial reasoning" OR ti:"spatial understanding"
             OR ti:"spatial cognition" OR ti:"spatial relations")
@@ -70,6 +79,7 @@ keywords:
     # B. 机器人导航：走过去
     "VLN":
         category: "机器人导航"
+        match: '(vision|visual)[- ](and[- ])?language[- ]navigation|\bVLN|(language|instruction)[- ](guided|conditioned|following|driven|goal)( \w+)? navigation|(embodied|generalist|general-purpose|language|semantic|object(-goal)?) navigation'
         query: >-
             (all:"vision-language navigation" OR all:"vision-and-language navigation"
             OR all:"language-guided navigation" OR all:"language-conditioned navigation"
@@ -77,6 +87,8 @@ keywords:
             OR (all:VLN AND all:navigation))
     "人形导航与感知行走":
         category: "机器人导航"
+        match: 'humanoid|biped'
+        require: 'navigat|locomotion|terrain|footstep|foothold|stair|obstacle|walking|parkour|collision avoid'
         query: >-
             (all:humanoid OR all:bipedal)
             AND (all:"humanoid navigation" OR all:"visual navigation" OR all:"vision-language navigation"
@@ -85,6 +97,8 @@ keywords:
             OR all:"footstep planning" OR all:"stair climbing")
     "社交导航":
         category: "机器人导航"
+        match: '\bsocially\b|social(ly)?[- ](\w+[- ])?(\w+ )?(navigat|compliant|aware|robot)|crowd|pedestrian|human[- ]aware|interaction-aware navigat|(among|around|near) (humans|people|pedestrians)|dynamic human'
+        require: 'navigat|motion planning|path planning'
         query: >-
             (all:"social navigation" OR all:"social robot navigation" OR all:"socially aware navigation"
             OR all:"socially-aware navigation" OR all:"socially compliant navigation"
@@ -93,6 +107,8 @@ keywords:
     # C. 定位基础：我在哪
     "SLAM":
         category: "定位基础"
+        match: '\b(slam|odometry|LIO|LIVO|LVIO)\b|LIO\b|lidar[- ](\w+[- ])*inertial|state estimation|simultaneous locali|locali[sz]ation|mapping'
+        require: 'lidar'
         query: >-
             (all:"LiDAR-inertial odometry" OR all:"LiDAR-inertial SLAM"
             OR all:"LiDAR-visual-inertial odometry" OR all:"LiDAR-visual-inertial SLAM"
@@ -101,6 +117,8 @@ keywords:
             OR all:LIO OR all:LIVO)))
     "几何退化与可观测性":
         category: "定位基础"
+        match: 'degenera|observability|unobservable|weakly observable|observable direction|localizab|ill-condition'
+        require: 'odometry|\bSLAM\b|registration|state estimation|locali[sz]ation|calibration'
         query: >-
             (all:degeneracy OR all:degenerate OR all:observability
             OR all:"weakly observable" OR all:"unobservable direction"
@@ -108,6 +126,9 @@ keywords:
             AND (all:LiDAR OR all:"scan matching" OR all:"point cloud registration")
     "滤波一致性与过度自信":
         category: "定位基础"
+        match: 'inconsisten|over-?confiden|\bNEES\b|\bconsistent (and|estimat|filter|aided|inertial)|consistency (analysis|improv)|consistency-|(estimator|filter|covariance|statistical|estimation) consistency\b|observability-constrained|first[- ]estimate|covariance underestimat'
+        require: 'odometry|slam|navigation|inertial|state estimat'
+        mentions: 1
         query: >-
             (all:"estimator consistency" OR all:"filter consistency" OR all:"filter inconsistency"
             OR all:"estimation inconsistency" OR all:overconfidence OR all:overconfident
@@ -117,6 +138,8 @@ keywords:
             OR all:"LiDAR-inertial" OR all:"inertial navigation")
     "气压辅助导航与高度估计":
         category: "定位基础"
+        match: 'baromet|altimet|(?<!hydraulic )pressure sensor|(vertical|height|altitude|elevation) (drift|error|estimat|bias)'
+        mentions: 1
         query: >-
             ((all:"vertical drift" OR all:"height drift" OR all:"altitude drift")
             AND (all:odometry OR all:SLAM OR all:"inertial navigation"))

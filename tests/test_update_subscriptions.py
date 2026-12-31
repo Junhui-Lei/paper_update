@@ -138,6 +138,20 @@ class UpdateSubscriptionsTest(unittest.TestCase):
             self.run_update('A', 'B')
         self.assertEqual(self.saved('B'), {'2602.00001'})
 
+    def test_only_papers_about_the_topic_are_collected(self):
+        def about(key, title, abstract):
+            return SimpleNamespace(**{**vars(paper(key, '2026-01-01')), 'title': 'Paper ' + key + '\n' + title,
+                                      'summary': abstract})
+        self.feeds = {'A': [
+            about('2601.00001', 'Humanoid Navigation', 'We walk. It works.'),
+            about('2601.00002', 'Walking', 'Humanoid navigation is hard. We solve it.'),
+            about('2601.00003', 'Walking', 'We study navigation. Our humanoid walks. The humanoid turns.'),
+            about('2601.00004', 'Visual Navigation', 'We plan paths. We also test on a humanoid.'),
+            about('2601.00005', 'Humanoid Hands', 'A humanoid grasps. The humanoid lifts.')]}
+        self.run_update('A', keywords={'A': {'match': 'humanoid', 'require': 'navigat'}})
+        self.assertEqual(self.saved('A'), {'2601.00001', '2601.00002', '2601.00003'})
+        self.assertEqual(set(self.requested), self.saved('A'))
+
 
 if __name__ == '__main__':
     unittest.main()
