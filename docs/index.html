@@ -407,6 +407,24 @@ article:not(.expanded) .abstract p+p { display: none; }
  "topics": {
   "SLAM": [
    {
+    "id": "2612.50035",
+    "date": "2026-12-31",
+    "title": "QR-DOV: A DeepONet-Aided Unscented Kalman Filter for Quadrupedal Robot Navigation",
+    "author": "Gal Versano等",
+    "pdf": "https://arxiv.org/pdf/2612.50035",
+    "code": "",
+    "summary": "针对GNSS不可用且相机、激光雷达等外部感知退化的四足机器人导航场景，本文提出QR-DOV框架，利用DeepONet辅助无迹卡尔曼滤波，在不依赖外部传感器的情况下提供速度更新以抑制腿式里程计的位置误差累积。\n◆ 方法上，分支网络编码关节状态、足端接触与惯性测量窗口，主干网络编码窗口内时间，使网络将机体速度表示为时间的连续函数。\n◆ 训练采用窗口末端Sobolev损失，同时匹配窗口末端的速度及其加速度，并引入速度约束，在横向与垂向速度较小时将其置零以进一步提升性能。\n◆ 在超过244分钟、5.6公里的真实数据上采用交叉验证评估，测试数据未参与训练。\n◆ 相比腿式里程计位置误差降低43.9%，相比学习型神经测量网络降低26.5%。\n◆ 结果表明，去除对外部感知的依赖后，该方法在标准传感管线失效的严重环境退化条件下仍能保持导航可靠性。"
+   },
+   {
+    "id": "2610.21199",
+    "date": "2026-12-31",
+    "title": "LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation",
+    "author": "Shiqi Che等",
+    "pdf": "https://arxiv.org/pdf/2610.21199",
+    "code": "",
+    "summary": "本文提出LIN-SLAM，一种将高频几何LiDAR-惯性估计与神经隐式跟踪、持续建图和全局优化耦合的轻量混合SLAM方法。\n◆ 提出几何LiDAR-惯性前端与神经隐式后端紧耦合的混合架构，在保持高效状态估计的同时获得连续地图表示和全局精化能力。\n◆ 实现轻量化神经隐式跟踪与持续建图后端，显著降低现有神经隐式SLAM的计算开销，支持实时在线运行。\n◆ 在三个数据集、十二个序列、32/64/128线LiDAR配置上取得最低整体ATE，定位精度优于现有几何和神经隐式SOTA方法。\n◆ 在Unitree Go2、Jetson Orin NX和16线LiDAR平台上完成1.47公里室内重复走廊实时定位与神经建图，端点闭合误差仅0.141米。\n◆ 据所知，这是首个在移动机器人平台上实时在线运行并保持SOTA定位精度的神经隐式后端LiDAR-惯性SLAM系统。"
+   },
+   {
     "id": "2612.47951",
     "date": "2026-12-30",
     "title": "VON-LIO: Uncertainty-Aware Viewpoint-Oriented Normals for Indoor LiDAR-Inertial Odometry Under Structural Occlusion",
@@ -927,15 +945,6 @@ article:not(.expanded) .abstract p+p { display: none; }
     "pdf": "https://arxiv.org/pdf/2610.22552",
     "code": "",
     "summary": "RTISSLAM-3D提出了一种面向轮式机器人的全6自由度声纳SLAM系统，突破了现有声纳SLAM仅估计2D轨迹、丢弃仰角信息的平面假设，可在森林地面等崎岖倾斜地形中工作。\n◆ 利用空中3D成像声纳获取整个前半球信息，并结合IMU与轮式编码器实现6自由度定位与建图。\n◆ 在球面上采用CFAR检测将声纳图像稀疏化为3D检测点，为后续声学里程计、地点识别和回环验证提供统一数据基础。\n◆ 提出建模声纳波束形状的3D声学里程计，提升声纳观测下的三维运动估计能力。\n◆ 采用极坐标子图描述子进行地点识别，并通过3D配准验证回环，将声学里程计、回环与姿态因子融合进6自由度位姿图。\n在545米森林行驶实验中，以3D激光雷达SLAM为参考，回环将水平误差从1.74米降至0.28米，高度误差为0.12米，且94.6%的3D声纳地图位于激光雷达地图0.3米范围内。"
-   },
-   {
-    "id": "2610.21199",
-    "date": "2026-10-15",
-    "title": "LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation",
-    "author": "Shiqi Che等",
-    "pdf": "https://arxiv.org/pdf/2610.21199",
-    "code": "",
-    "summary": "本文提出LIN-SLAM，一种将高频几何LiDAR-惯性估计与神经隐式跟踪、持续建图和全局优化耦合的轻量混合SLAM方法。\n◆ 提出几何LiDAR-惯性前端与神经隐式后端紧耦合的混合架构，在保持高效状态估计的同时获得连续地图表示和全局精化能力。\n◆ 实现轻量化神经隐式跟踪与持续建图后端，显著降低现有神经隐式SLAM的计算开销，支持实时在线运行。\n◆ 在三个数据集、十二个序列、32/64/128线LiDAR配置上取得最低整体ATE，定位精度优于现有几何和神经隐式SOTA方法。\n◆ 在Unitree Go2、Jetson Orin NX和16线LiDAR平台上完成1.47公里室内重复走廊实时定位与神经建图，端点闭合误差仅0.141米。\n◆ 据所知，这是首个在移动机器人平台上实时在线运行并保持SOTA定位精度的神经隐式后端LiDAR-惯性SLAM系统。"
    },
    {
     "id": "2608.25955",
@@ -47753,6 +47762,15 @@ article:not(.expanded) .abstract p+p { display: none; }
   ],
   "空间记忆与语义地图": [
    {
+    "id": "2612.49995",
+    "date": "2026-12-31",
+    "title": "MemoWrist: Spatial Memory for Real-Time Robot Manipulation with a Single Wrist Camera",
+    "author": "Hsuan-I Ho等",
+    "pdf": "https://arxiv.org/pdf/2612.49995",
+    "code": "",
+    "summary": "MemoWrist针对仅靠单一腕部相机因视野狭窄和遮挡导致上下文不足的问题，提出从执行前短扫描构建3D空间记忆来补足实时腕部观测并支持视野外规划的方法。\n◆ 核心洞察是场景上下文即使从视野中消失仍可保留在空间记忆中，记忆作为即插即用输入适配多种VLA骨干网络，微调和推理均只需单个腕部相机。\n◆ 在新构建的随机布局基准上，MemoWrist在环境不变时匹配外部相机策略，环境变化时更鲁棒，长时程任务上超越外部相机策略，并持续优于仅腕部和帧记忆基线。\n◆ 真实机器人实验中实现实时运行，在30个未见测试布局上成功率达93.3%，显著高于仅腕部基线的56.7%。\n◆ 还展示了与现成LLM智能体的零样本集成，后者基于同一空间记忆进行规划并由该策略执行，在未见环境中以低API成本完成部署。"
+   },
+   {
     "id": "2612.37020",
     "date": "2026-12-30",
     "title": "Situating Memory for Embodied Navigation",
@@ -51030,6 +51048,15 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "空间推理": [
+   {
+    "id": "2612.49811",
+    "date": "2026-12-31",
+    "title": "SCGNav: Spatial Cognition-Guided Object Goal Navigation with Vision-Language Models",
+    "author": "Wei Li等",
+    "pdf": "https://arxiv.org/pdf/2612.49811",
+    "code": "",
+    "summary": "本文针对未见环境中目标物体导航需将语义先验转化为可执行搜索决策的问题，提出SCGNav空间认知引导的视觉语言模型导航框架，将语义到行动的转换建模为闭环定位问题。\n◆ 提出目标条件证据先调度常规物体检测，再结合方位、可见性与路径约束将证据定位到前沿，以实现感知与动作的协调。\n◆ 采用分层语义优先级与同层几何选择确定探索目标，提升搜索决策的结构化与可解释性。\n◆ 设计实例锁定的主动复核机制，利用新观测评估类别、实例一致性与接近度，复核失败时可恢复有效探索任务。\n◆ 全部机制基于固定预训练模型实现，复用本地Qwen3-VL-8B-Instruct完成语义推理、候选验证与按需复核，无需额外ObjectNav策略训练，决策可追溯至支撑证据。\n◆ 在HM3D-v2上取得78.50%/40.10%的SR/SPL，在MP3D上取得47.56%/22.29%的SR/SPL。"
+   },
    {
     "id": "2612.47971",
     "date": "2026-12-30",
@@ -55064,6 +55091,15 @@ article:not(.expanded) .abstract p+p { display: none; }
    }
   ],
   "人形导航与感知行走": [
+   {
+    "id": "2612.51062",
+    "date": "2026-12-31",
+    "title": "CarryMPC: CBF-Based Nonlinear MPC for Cooperative Humanoid Loco-Manipulation",
+    "author": "Ruturaj S. Sambhus等",
+    "pdf": "https://arxiv.org/pdf/2612.51062",
+    "code": "",
+    "summary": "本文针对双人形机器人双手协同搬运共享负载的移动操作问题，提出基于控制障碍函数的非线性模型预测控制框架CarryMPC。\n◆ 将机器人与负载建模为带刚性抓取约束的网络化运动学系统，离散时间模型精确保持该约束，仅需负载参考即可集中协调两机器人的骨盆与手部运动。\n◆ 利用CBF促进负载、手部和基座的避障以及可行的臂部姿态，并由局部强化学习全身控制器跟踪指令。\n◆ 在双Unitree G1上实现负载跟踪（平均水平误差低于2.5 cm）、强推恢复及无需路径规划器的越障运输。\n◆ 仿真中20种随机障碍布局成功率达75%，远高于单步CBF二次规划的10%，平均RMS负载位置误差降低89%。\n◆ 消融实验验证了主要CBF类型的作用，并展示对最多8 kg未建模负载和200 ms指令延迟的鲁棒性，且可扩展至三台人形机器人。"
+   },
    {
     "id": "2612.44446",
     "date": "2026-12-28",
@@ -63580,7 +63616,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST_LIO": {
     "name": "FAST_LIO",
     "url": "https://github.com/hku-mars/FAST_LIO",
-    "stars": 5536,
+    "stars": 5537,
     "description": "A computationally efficient and robust LiDAR-inertial odometry (LIO) package",
     "created_at": "2020-10-12",
     "chinese_desc": "A computationally efficient and robust LiDAR-inert"
@@ -63588,7 +63624,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "FAST-LIVO2": {
     "name": "FAST-LIVO2",
     "url": "https://github.com/hku-mars/FAST-LIVO2",
-    "stars": 5018,
+    "stars": 5020,
     "description": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry",
     "created_at": "2024-04-22",
     "chinese_desc": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odo"
@@ -63604,7 +63640,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "loam_livox": {
     "name": "loam_livox",
     "url": "https://github.com/hku-mars/loam_livox",
-    "stars": 1635,
+    "stars": 1636,
     "description": "A robust LiDAR Odometry and Mapping (LOAM) package for Livox-LiDAR",
     "created_at": "2019-06-07",
     "chinese_desc": "A robust LiDAR Odometry and Mapping (LOAM) package"
@@ -63644,7 +63680,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "BALM": {
     "name": "BALM",
     "url": "https://github.com/hku-mars/BALM",
-    "stars": 966,
+    "stars": 967,
     "description": "An efficient and consistent bundle adjustment for lidar mapping",
     "created_at": "2020-10-15",
     "chinese_desc": "An efficient and consistent bundle adjustment for "
@@ -63716,7 +63752,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "Voxel-SLAM": {
     "name": "Voxel-SLAM",
     "url": "https://github.com/hku-mars/Voxel-SLAM",
-    "stars": 719,
+    "stars": 717,
     "description": "",
     "created_at": "2024-06-03",
     "chinese_desc": "Voxel-SLAM"
@@ -63852,7 +63888,7 @@ article:not(.expanded) .abstract p+p { display: none; }
    "UMI-3D": {
     "name": "UMI-3D",
     "url": "https://github.com/hku-mars/UMI-3D",
-    "stars": 286,
+    "stars": 284,
     "description": "UMI-3D SLAM and Data Processing Pipeline: https://umi-3d.github.io/",
     "created_at": "2026-04-16",
     "chinese_desc": "UMI-3D SLAM and Data Processing Pipeline: https://"
